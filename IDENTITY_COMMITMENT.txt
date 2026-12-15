@@ -1,0 +1,6 @@
+# Verifiable Research Alias Commitment — whetstone-math
+created_utc: 2026-12-03T04:31:35Z
+alias: whetstone-math
+ssh_signing_pubkey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMeTnGIBAG4M7f+2Q0YHqy15KKQPPF6/eZHfeRtPeP5 whetstone-math (verifiable research alias, 2026-12-03)
+commitment_scheme: SHA-256("whetstone-math:v1|claimant=<identity>|created=2026-12-03|salt=<64-hex>")
+identity_sha256: ee2c1eec300093b05b76bf00a57154c4fe6d465d73a50a618f21e97672070981

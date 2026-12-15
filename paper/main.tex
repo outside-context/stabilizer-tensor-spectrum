@@ -1,0 +1,1637 @@
+\pdfoutput=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\emergencystretch=1.5em
+\clubpenalty=10000
+\widowpenalty=10000
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_}
+\makeatother
+
+\hypersetup{
+  pdftitle={Stabilizer Restrictions, Operational Postselection, and Geometric Obstructions in the Asymptotic Spectrum of Tensors},
+  pdfauthor={whetstone-math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\newtheoremstyle{named}%
+  {\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{0.5em}{\thmnote{#3}}
+\theoremstyle{named}
+\newtheorem*{namedthm}{}
+
+\newtheoremstyle{nameddef}%
+  {\topsep}{\topsep}{\normalfont}{}{\bfseries}{.}{0.5em}{\thmnote{#3}}
+\theoremstyle{nameddef}
+\newtheorem*{nameddef}{}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\charf}{\operatorname{char}}
+\newcommand{\Ind}{\mathbf{1}}
+
+\title{\bfseries Stabilizer Restrictions, Operational Postselection, and Geometric Obstructions in the Asymptotic Spectrum of Tensors}
+
+\author{\texttt{whetstone-math}\thanks{Verifiable research alias; public cryptographic identity commitment SHA-256 \texttt{ee2c1eec300093b0\allowbreak 5b76bf00a57154c4\allowbreak fe6d465d73a50a61\allowbreak 8f21e97672070981} recorded in \texttt{IDENTITY\_COMMITMENT.txt}.}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study which five-point metrics arise as wire metrics $d_F(i,j)=\log_2 F(E_{ij}(2))$ of points $F$ in Strassen's asymptotic spectrum of tensors, over an arbitrary field $k$.
+
+\medskip
+\noindent\textbf{(A)} Using a $[[3,1,2]]_d$ stabilizer code and Weyl-operator maps indexed by a nonempty 3-AP-free set $G\subset\Z_d^2$ (for odd $d$), we prove an exact restriction $E_{01}(d)\otimes\GHZ_{234}(|G|)\le K_{2,3}(d)$. With Behrend sets and a finite-extension descent this yields, for every spectral point over every field, $d_{01}+2\delta_{234}\le\sum_{i\in\{0,1\},\,j\in\{2,3,4\}}d_{ij}$ and the $\omega_k$-deformed pentagonal inequality $d_{01}+\frac{2}{\omega_k}(d_{23}+d_{24}+d_{34})\le\sum d_{ij}$.
+
+\smallskip
+\noindent\textbf{(B)} We prove that every five points in every $\mathrm{CAT}(0)$ space satisfy $C\ge d(A,B)+\frac{2\sqrt{2}}{3}P$, with equality on an explicit configuration in the three-sheet open book $B_3=\R\times_{\ell_2}T_3$. Consequently no spectral point matches that configuration at scale $c>0$ with Steiner pricing of the triple ($\delta_{234}\le 8c<6\sqrt{2}\,c$, unconditionally). If $B_3$ is spectrally realizable over $k$ up to a common scale, then $\omega_k\ge 3/\sqrt{2}$. This is a barrier against realizing $B_3$, not a lower bound on $\omega_k$.
+
+\smallskip
+\noindent\textbf{(C)} On the Okamura--Seymour instance, the optimal asymptotic restriction rate satisfies $R^*_k\ge\frac{\omega_k}{2(\omega_k-1)}$ ($>0.86455$ whenever $\omega_k<2.371552$), whereas every standard-basis monomial scheme, even with cancellations and subexponential direct-sum overhead, is capped at $6/7$.
+
+\smallskip
+\noindent\textbf{(D)} We make the gap between restriction and physical conversion quantitative. For separable operations (hence LOCC) acting on $K_{2,3}(D)$ with target $E_{01}(Q)\otimes K_3(Q)$, success probability $p_{\mathrm{succ}}$ and squared fidelity $f$, we prove the one-shot bound $p_{\mathrm{succ}}f^2\le D^6/Q^8$, as a special case of exact and fixed-fidelity converses for arbitrary pure inputs. It follows that the optimal deterministic squared fidelity at rate $r\ge 3/4$ is $F^{\mathrm{opt}}_{\det}=D^{3-4r+o(1)}$. Conversely, for every odd $d\ge 3$ and nonempty 3-AP-free $G\subset\Z_d^2$, a normalized Fourier-phase stabilizer protocol extracts $E_{01}(d)\otimes\GHZ_{234}(|G|)$ from $K_{2,3}(d)$ with success probability exactly $|G|/d^4$, and composing it with Strassen's algorithm gives exact conversion at every rate $r<\log_2 7/(2(\log_2 7-1))\approx 0.7766$ ($>3/4$) with explicit success probability at least $D^{-5.301-o(1)}$. Hence $R_{\mathrm{LOCC,subexp\text{-}post}}=3/4<\omega/(2(\omega-1))\le R_{\mathrm{SLOCC}}$: above rate $3/4$, any separable protocol maintaining conditional fidelity bounded below by a positive constant must incur an exponentially small success probability in the number of copies.
+
+\smallskip
+\noindent\textbf{(E)} As a supporting result, we give a characteristic-free proof that laminar weighted flattening ranks extend from shared-index monomials to spectral points, so metric trees are spectrally realizable over every field.
+\end{abstract}
+
+\noindent\textbf{Keywords:} asymptotic spectrum of tensors; Strassen duality; stabilizer codes; $\mathrm{CAT}(0)$ geometry; open book; Okamura--Seymour instance; LOCC; separable operations; postselection; formal verification.\\
+\textbf{MSC 2020:} 15A69; 81P45; 53C23; 68Q17; 68V20.
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Setting}
+
+Fix a field $k$ and a finite site set $J$. Strassen's asymptotic spectrum $\Delta(\mathcal{T}_J(k))$ is the set of monotone, additive, multiplicative, normalized real functionals on $J$-party tensors. By Strassen's duality theorem~\cite{Str88} it characterizes asymptotic restriction. Each spectral point $F$ assigns to every pair of sites the \emph{wire distance} $d_F(i,j)=\log_2 F(E_{ij}(2))$, where $E_{ij}(2)$ is a two-level shared index (an EPR pair) between $i$ and $j$. To every subset $S$ with $|S|\ge 2$ it assigns the \emph{GHZ price} $\delta_S(F)=\log_2 F(\GHZ_S(2))$. Entanglement swapping makes $d_F$ a pseudometric.
+
+The guiding question is which finite metrics are wire metrics of spectral points.
+
+All spectral points we are aware of in the literature have wire metrics in the cut cone. These include flattening ranks, Strassen's support functionals (defined on oblique tensors)~\cite{Str91}, the complex quantum functionals of Christandl--Vrana--Zuiddam~\cite{CVZ}, and their block-grouped versions. The first nontrivial test is therefore the pentagonal inequality on five sites, which is the unit-rate inequality associated with the metric LP dual of the Okamura--Seymour multicommodity-flow instance on $K_{2,3}$~\cite{OS}.
+
+\paragraph{Spine of the paper.}
+Non-monomial quantum-code constructions impose new geometric constraints on asymptotic tensor spectra. They separate algebraic tensor restriction from combinatorial (monomial) protocols and from physical LOCC: LOCC with subexponential postselection, and separable operations with subexponential postselection and conditional fidelity bounded below by a positive constant, stop exactly at rate $3/4$, whereas normalized postselected protocols (explicitly Strassen's algorithm up to $\approx 0.7766$, and fixed-block algorithms up to $\omega/(2(\omega-1))$ with rate-dependent exponents) realize SLOCC rates above $3/4$ at inverse-polynomial probability in the bond dimension.
+
+\subsection{Notation for five sites}
+
+Sites are $\{0,1,2,3,4\}$. For a spectral point $F$ write $d_{ij}=d_F(i,j)$ and $\delta_{234}=\delta_{\{2,3,4\}}(F)$, and set
+\[
+C=\sum_{i\in\{0,1\},\,j\in\{2,3,4\}}d_{ij},\qquad P=d_{23}+d_{24}+d_{34}.
+\]
+$K_{2,3}(q)$ is the graph tensor with a $q$-level wire on each of the six edges $\{i,j\}$, $i\in\{0,1\}$, $j\in\{2,3,4\}$. $K_3(q)$ is the triangle on $\{2,3,4\}$, which is the matrix multiplication tensor $\langle q,q,q\rangle$. $\omega_k$ is the exponent of matrix multiplication over $k$.
+
+\subsection{Results}
+
+\begin{namedthm}[Theorem A1 (exact stabilizer restriction)]
+Let $d$ be odd, let $k$ contain a primitive $d$-th root of unity, and let $G\subset\Z_d^2$ be nonempty and 3-AP-free. Then
+\[
+E_{01}(d)\otimes\GHZ_{234}(|G|)\ \le\ K_{2,3}(d).
+\]
+\end{namedthm}
+
+\begin{namedthm}[Theorem A2 (spectral inequalities over every field)]
+For every field $k$ and every $F\in\Delta(\mathcal{T}_{\{0,\dots,4\}}(k))$:
+\[
+d_{01}+2\,\delta_{234}\ \le\ C,\qquad\qquad d_{01}+\frac{2}{\omega_k}\,P\ \le\ C.
+\]
+\end{namedthm}
+
+\begin{namedthm}[Theorem B1 (global $\mathrm{CAT}(0)$ five-point inequality)]
+For any points $A,B,p_1,p_2,p_3$ in any $\mathrm{CAT}(0)$ space,
+\[
+\sum_{j}\bigl(d(A,p_j)+d(B,p_j)\bigr)\ \ge\ d(A,B)+\frac{2\sqrt{2}}{3}\sum_{j<l}d(p_j,p_l).
+\]
+\end{namedthm}
+
+\begin{namedthm}[Theorem B2 (sharpness, Steiner no-go, conditional barrier)]
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{2pt}
+\item Equality holds in B1 for an explicit configuration in $B_3$ with $(d_{01},C,P)=(2,18,12\sqrt{2})$.
+\item Unconditionally, any spectral point matching this configuration up to a common scale $c>0$ has $\delta_{234}\le 8c<6\sqrt{2}\,c$. It therefore cannot price the triple at its Steiner length.
+\item If such a matching point exists over $k$, in particular if $B_3$ is spectrally realizable over $k$, then $\omega_k\ge 3/\sqrt{2}$.
+\item $B_3$ is $\mathrm{CAT}(0)$. The five-point witnesses are of negative type but not $L^1$-embeddable. The full space $B_3$ is not of negative type.
+\end{enumerate}
+\end{namedthm}
+
+\begin{namedthm}[Theorem C1 (beating routing)]
+For $X(Q)=E_{01}(Q)\otimes K_3(Q)$ and $Y(q)=K_{2,3}(q)$, the optimal rate satisfies $\frac{\omega_k}{2(\omega_k-1)}\le R^*_k\le 1$. This exceeds the routing value $3/4$ over every field, and is $>0.86455$ whenever $\omega_k<2.371552$~\cite{WXXZ}.
+\end{namedthm}
+
+\begin{namedthm}[Theorem C2 (monomial barrier)]
+If $X(Q)$ is a sum of $L$ standard-basis monomial images of $Y(q)$, cancellations allowed, then $Q^7\le q^6 L^3$. Hence monomial schemes with $L=2^{o(n)}$ have rate at most $6/7$.
+\end{namedthm}
+
+\begin{namedthm}[Theorem D (LOCC versus SLOCC; Section~\ref{sec:locc})]
+Let $\Phi$ be a pure $m$-partite state with local support dimensions $d_i$, $D_{\mathrm{in}}=\prod_i d_i$, and largest Schmidt coefficient $\sigma$ across a bipartition $L|R$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{(D.1, exact converse.)} If a separable operation maps $\Phi$ to a pure $L|R$-product state with one-site marginals $\rho_i$ with probability $p_{\mathrm{succ}}$, then $p_{\mathrm{succ}}\le\sigma^2 D_{\mathrm{in}}\exp(-\sum_i S(\rho_i))$.
+\item \emph{(D.2, fixed fidelity.)} For an arbitrary conditional output with squared fidelity $f$ to a pure $L|R$-product reference, $p_{\mathrm{succ}}f^{\kappa_{\max}}\le\sigma^2 D_{\mathrm{in}}\prod_i\|\rho_i\|_\infty$ with $\kappa_{\max}=\max(|L|,|R|)$, an exponent that is optimal in general for $\kappa_{\max}\ge 2$. If the reference is a product of EPR-network (graph) tensors with marginal ranks $r_i$, then $p_{\mathrm{succ}}f^2\le\sigma^2 D_{\mathrm{in}}/\prod_i r_i$.
+\item \emph{(D.3.)} For $K_{2,3}(D)\to E_{01}(Q)\otimes K_3(Q)$: $p_{\mathrm{succ}}f^2\le D^6/Q^8$. At rate $r=3/4+\delta$, fixed-fidelity conversion has $p_{\mathrm{succ}}\le D^{-8\delta+o(1)}$, and the optimal deterministic squared fidelity is $D^{3-4r+o(1)}$.
+\item \emph{(D.4.)} For odd $d\ge 3$ and nonempty 3-AP-free $G\subset\Z_d^2$, a one-way LOCC protocol with postselection converts $K_{2,3}(d)$ to $E_{01}(d)\otimes\GHZ_{234}(|G|)$ exactly with $p_{\mathrm{succ}}=|G|/d^4$. For Behrend sets this matches the converse $d^4/|G|^3$ at the leading exponent.
+\item \emph{(D.5.)} Composition with any exact rank-$\mathsf{R}$ algorithm for $h\times h$ matrix multiplication, $\tau=\log_h\mathsf{R}$, gives exact conversion at every rate $r<\tau/(2(\tau-1))$ with $p_{\mathrm{succ}}\ge D^{-O(1)}$. For Strassen's algorithm, $r<0.7766$ with $p_{\mathrm{succ}}\ge D^{-5.301-o(1)}$. Consequently
+\[
+R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\tfrac{3}{4}<\tfrac{\omega}{2(\omega-1)}\le R_{\mathrm{SLOCC}}=R^*_{\C}.
+\]
+\end{itemize}
+\end{namedthm}
+
+The deterministic rate $3/4$ also follows from an elementary entropy monotone (Section~\ref{subsec:multipartite}); the content of Theorem~D is the probability- and fidelity-sensitive statement. Its relation to the asymptotic LOCC spectrum of Jensen--Vrana~\cite{JV20} and the interpolating families of Vrana~\cite{Vra23} and Bug\'ar--Vrana~\cite{BV24} is analyzed in Section~\ref{subsec:multipartite}.
+
+\begin{namedthm}[Theorem E (supporting; laminar tree points)]
+Over every field, for every laminar family of cuts with nonnegative (or positive on active cuts) weights summing to $1$, there is a spectral point equal to the weighted geometric mean of flattening ranks on all products of shared indices. Consequently every metric tree is spectrally realizable, with Steiner (hull-length) GHZ prices.
+\end{namedthm}
+
+\subsection{Scope and honesty statement}
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item We do \textbf{not} prove that $B_3$ fails to be spectrally realizable. Theorems~A2 and~B2 show this would follow from $\omega_k<3/\sqrt{2}\approx 2.1213$. Conversely, realizing $B_3$ would prove $\omega_k\ge 3/\sqrt{2}$. Theorem~B1 shows that $3/\sqrt{2}$ is the best threshold obtainable from Theorem~A2(ii) on any $\mathrm{CAT}(0)$ space.
+\item No new unconditional bound on $\omega_k$ is claimed.
+\item The ingredients have clear precedents: Weyl error bases and three-share codes, AP-free diagonal extraction~\cite{Beh46,Str87}, graph-tensor restriction, and hypermetric inequalities~\cite{DL}. We have not found the simultaneous five-party statement of Theorem~A1 or the optimized five-point $\mathrm{CAT}(0)$ inequality of Theorem~B1 in the literature, but we have not carried out an exhaustive search and do not certify priority.
+\item Section~\ref{sec:lean} separates machine-checked statements from paper-level proofs.
+\end{itemize}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Tensors, restriction, spectrum}
+
+Throughout, $J$ is a finite site set with $|J|\ge 2$, and $[q]:=\{0,\dots,q-1\}$ for $q\ge 1$. A \emph{$J$-tensor} over $k$ is an element $T\in\bigotimes_{i\in J}V_i$ with $V_i$ finite-dimensional over $k$. Direct sum $\oplus$ and tensor product $\otimes$ are taken sitewise.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Restriction.} $T\le T'$ if there are linear maps $\varphi_i:V_i'\to V_i$ with $(\bigotimes_i\varphi_i)T'=T$.
+\item \textbf{Asymptotic restriction.} $T\lesssim T'$ if $T^{\otimes n}\le\langle 2^{o(n)}\rangle\otimes T'^{\otimes n}$. Whenever there exists $m\ge 1$ with $\langle 2\rangle\le T'^{\otimes m}$ (for example, when $T'$ contains a full-party shared index $\Delta_J(q)$ with $q\ge 2$ or a connected spanning wire network across $J$, such as $K_{2,3}(q)$ for $q\ge 2$), this is equivalent to $T^{\otimes n}\le T'^{\otimes(n+o(n))}$.
+\item \textbf{Shared indices.} For $S\subseteq J$ with $|S|\ge 2$ and $q\ge 1$, $\Delta_S(q)=\sum_{a=0}^{q-1}\bigotimes_{i\in S}e_a\otimes\bigotimes_{i\notin S}e_0$, with one-dimensional spaces at sites outside $S$. We write $E_{ij}(q)=\Delta_{\{i,j\}}(q)$ (for $i\ne j$), $\GHZ_S(q)=\Delta_S(q)$ and $\langle n\rangle=\Delta_J(n)$.
+\item \textbf{GHZ products.} A \emph{shared-index monomial} is a product $M=\bigotimes_\alpha\Delta_{S_\alpha}(q_\alpha)$ with $|S_\alpha|\ge 2$. Graph tensors are the case $|S_\alpha|=2$.
+\item \textbf{Flattening ranks.} For $\emptyset\ne A\subsetneq J$, $r_A(T)$ is the rank of $T$ as a bipartite tensor across $A\,|\,J\setminus A$. For a monomial, $r_A(M)=\prod_{\alpha:\,S_\alpha\text{ crosses }A}q_\alpha$.
+\end{itemize}
+
+The \emph{asymptotic spectrum} $\Delta(\mathcal{T}_J(k))$ is the set of maps $F$ from $J$-tensors to $\R_{\ge 0}$ satisfying four conditions:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $F(0)=0$ and $F(\langle n\rangle)=n$;
+\item $F(T\oplus T')=F(T)+F(T')$;
+\item $F(T\otimes T')=F(T)F(T')$;
+\item $T\le T'\Rightarrow F(T)\le F(T')$.
+\end{itemize}
+
+\begin{namedthm}[Theorem 2.1 (Strassen~\cite{Str88})]\label{thm:strassen}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item $T\lesssim T'$ if and only if $F(T)\le F(T')$ for all $F\in\Delta(\mathcal{T}_J(k))$.
+\item \emph{Extension.} Let $\mathcal{S}$ be a subsemiring of the semiring of $J$-tensors containing all $\langle n\rangle$, with the induced restriction preorder. Then every monotone semiring homomorphism $f:\mathcal{S}\to\R_{\ge 0}$ with $f(\langle n\rangle)=n$ extends to an element of $\Delta(\mathcal{T}_J(k))$.
+\end{enumerate}
+\end{namedthm}
+
+The \emph{matrix multiplication exponent} is $\omega_k=\lim_n\frac{1}{n}\log_2 R_k(\langle 2^n,2^n,2^n\rangle)$, where $R_k$ is tensor rank over $k$. We use $2\le\omega_k\le\log_2 7<3$ over every field.
+
+\subsection{Wire distances and GHZ prices}
+
+\begin{namedthm}[Lemma 2.2]\label{lem:2.2}
+Let $F\in\Delta(\mathcal{T}_J(k))$ and $S\subseteq J$, $|S|\ge 2$. Then $F(\Delta_S(q))=q^{\delta_S(F)}$ for all $q\ge 1$, where $\delta_S(F):=\log_2 F(\Delta_S(2))\in[0,1]$. Moreover $\delta_S\le\delta_{S'}$ for $S\subseteq S'$.
+\end{namedthm}
+
+\begin{proof}
+Put $g(q)=F(\Delta_S(q))$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $g$ is multiplicative, since $\Delta_S(q)\otimes\Delta_S(q')\cong\Delta_S(qq')$.
+\item $g$ is nondecreasing, since $\Delta_S(q)\le\Delta_S(q')$ for $q\le q'$.
+\item $g(1)=F(\langle 1\rangle)=1$.
+\end{itemize}
+For $q\ge 2$ and $n\ge 1$ choose $a$ with $2^a\le q^n<2^{a+1}$. Then $g(2)^a\le g(q)^n\le g(2)^{a+1}$. Taking logarithms, dividing by $n$ and letting $n\to\infty$ gives $\log_2 g(q)=\log_2 q\cdot\log_2 g(2)$.
+
+Applying the functional $\sum_a e_a^*$ at the sites of $S'\setminus S$ gives $\Delta_S(q)\le\Delta_{S'}(q)$. Hence $\delta_S\le\delta_{S'}\le\delta_J=1$.
+\end{proof}
+
+\begin{nameddef}[Definition 2.3]
+Set $d_F(i,i):=0$ and $d_F(i,j):=\delta_{\{i,j\}}(F)$ for $i\ne j$.
+\end{nameddef}
+
+\begin{namedthm}[Lemma 2.4]\label{lem:2.4}
+$d_F$ is a pseudometric on $J$ with $d_F\le 1$. For a monomial, $\log_2 F(M)=\sum_\alpha\delta_{S_\alpha}(F)\log_2 q_\alpha$.
+\end{namedthm}
+
+\begin{proof}
+Applying $\sum_a e_a^*\otimes e_a^*$ at site $j$ gives $E_{il}(q)\le E_{ij}(q)\otimes E_{jl}(q)$. Apply $F$ and Lemma~2.2. The rest is multiplicativity.
+\end{proof}
+
+\paragraph{Normalization.}
+Since $d_F\le 1$, no raw spectral point matches a metric of diameter greater than $1$. Matching is therefore always understood up to a positive scale common to all prices.
+
+\subsection{Scaled spectral price systems}
+
+\begin{nameddef}[Definition 2.5]\label{def:2.5}
+Let $(X,d_X)$ be a metric space and $x:J\to X$ an injective finite placement.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A \emph{spectral realization of $x$ over $k$} is a pair $(F,c)$ with $F\in\Delta(\mathcal{T}_J(k))$, $c>0$, and $d_F(i,j)=c\,d_X(x_i,x_j)$ for all $i,j$. Its \emph{price function} is $H(T)=c^{-1}\log_2 F(T)$ for $F(T)>0$ (with $H(T)=-\infty$ if $F(T)=0$), so $H(E_{ij}(2))=d_X(x_i,x_j)$.
+\item $(X,d_X)$ is \emph{spectrally realizable over $k$} if every injective finite placement has a spectral realization. A choice of realizations is a \emph{scaled spectral price system} $(X,d_X,H)$. We impose no compatibility between different placements. This makes the negative results below stronger and the positive result (Theorem~E) weaker.
+\item A realization is \emph{Steiner-priced on $S$} if $H(\GHZ_S(2))$ equals the infimal length of a connected subset of $X$ containing $x(S)$.
+\end{itemize}
+\end{nameddef}
+
+\begin{nameddef}[Remark 2.6 (universal constraints on three sites)]
+For sites $2,3,4$ and every $F$,
+\[
+\frac{P}{\omega_k}\ \le\ \delta_{234}\ \le\ \frac{P}{2}.
+\]
+The left inequality is proved in Section~\ref{subsec:spectral-ineq}. The right one follows from Strassen's theorem~\cite{Str87} that $\GHZ(q^2)\lesssim\langle q,q,q\rangle$. It is not used in our main theorems.
+\end{nameddef}
+
+\section{Theorem A: exact stabilizer-code restriction and arbitrary-field spectral inequalities}\label{sec:thmA}
+
+Throughout this section $d$ denotes a bond dimension. Wire distances carry two indices, $d_{ij}$.
+
+\subsection{The exact restriction}
+
+Let $d$ be odd, so that $2$ is invertible in $\Z_d$. We write $v/2$ for $2^{-1}v\in\Z_d$. A set $G\subset\Z_d^2$ is \emph{3-AP-free} if $p+p'=2p''$ with $p,p',p''\in G$ forces $p=p'=p''$.
+
+\begin{namedthm}[Theorem A1]\label{thm:A1}
+Let $d\ge 1$ be odd (with $d\ge 3$ for nontrivial stabilizer codes; $d=1$ is trivial) and let $k$ contain a primitive $d$-th root of unity $\zeta$. In particular $\charf k\nmid d$ and $d\in k^\times$, and characteristic $2$ is allowed. Let $G\subset\Z_d^2$ be nonempty and 3-AP-free. Then
+\[
+E_{01}(d)\otimes\GHZ_{234}(|G|)\ \le\ K_{2,3}(d).
+\]
+\end{namedthm}
+
+\begin{proof}
+Index the wires at site $0$ by $x=(x_2,x_3,x_4)\in\Z_d^3$ and those at site $1$ by $y=(y_2,y_3,y_4)$. Then
+\[
+K_{2,3}(d)=\sum_{x,y\in\Z_d^3}e_x^{(0)}\otimes e_y^{(1)}\otimes\bigotimes_{j=2,3,4}(e_{x_j}\otimes e_{y_j})^{(j)}.
+\]
+
+\emph{Sites $0$ and $1$.} For $v\in\Z_d$ let
+\[
+c_v=\sum_{t\in\Z_d}e_{t+v}\otimes e_t\otimes e_{t+v/2}\in(k^d)^{\otimes 3}.
+\]
+These are the basis states of the $[[3,1,2]]_d$ stabilizer code of $X\otimes X\otimes X$ and $Z\otimes Z\otimes Z^{-2}$. Site $0$ applies $\varphi_0:e_x\mapsto\sum_u (c_u)_x\,e_u$. Explicitly, $e_x\mapsto e_{x_2-x_3}$ if $x_2+x_3=2x_4$ and $e_x\mapsto 0$ otherwise. Site $1$ applies the same map to $y$.
+
+\emph{Sites $2, 3, 4$.} Let $Xe_x=e_{x+1}$ and $Ze_x=\zeta^x e_x$ on $k^d$. For $p=(\alpha,\beta)\in G$ put
+\[
+M_2^p=M_3^p=X^\alpha Z^\beta,\qquad M_4^p=X^\alpha Z^{-2\beta}.
+\]
+Site $j$ applies $\varphi_j(e_x\otimes e_y)=\sum_{p\in G}(M_j^p)_{x,y}\,e_p$, where $(M)_{x,y}$ is the coefficient of $e_x$ in $Me_y$.
+
+\emph{Image.} The image of $K_{2,3}(d)$ is $\sum_{u,v}\sum_{p,p',p''\in G}\Lambda\;e_u\otimes e_v\otimes e_p\otimes e_{p'}\otimes e_{p''}$ with
+\[
+\Lambda=\sum_{x,y}(c_u)_x(c_v)_y\prod_j(M_j)_{x_j,y_j}=c_u^{T}\bigl(M_2^{p}\otimes M_3^{p'}\otimes M_4^{p''}\bigr)c_v.
+\]
+
+\emph{Key computation.} Let $P=\bigotimes_{j=2,3,4}X^{a_j}Z^{b_j}$. Since $X^a Z^b e_x=\zeta^{bx}e_{x+a}$,
+\[
+Pc_v=\sum_t\zeta^{\,b_2(t+v)+b_3 t+b_4(t+v/2)}\;e_{t+v+a_2}\otimes e_{t+a_3}\otimes e_{t+v/2+a_4}.
+\]
+Pairing with $c_u=\sum_{t'}e_{t'+u}\otimes e_{t'}\otimes e_{t'+u/2}$ requires $t'=t+a_3$, $u=v+a_2-a_3$ and $a_3+u/2=v/2+a_4$. The last condition is $a_2+a_3=2a_4$. Hence
+\[
+c_u^T P c_v=[u=v+a_2-a_3]\,[a_2+a_3=2a_4]\;\zeta^{\,v(b_2+b_4/2)}\sum_{t}\zeta^{(b_2+b_3+b_4)t},
+\]
+and the last sum equals $d\,[b_2+b_3+b_4=0]$.
+
+\emph{Conclusion.} Write $p=(\alpha,\beta)$, $p'=(\alpha',\beta')$, $p''=(\alpha'',\beta'')$, and insert $a=(\alpha,\alpha',\alpha'')$, $b=(\beta,\beta',-2\beta'')$. The conditions $a_2+a_3=2a_4$ and $b_2+b_3+b_4=0$ become $\alpha+\alpha'=2\alpha''$ and $\beta+\beta'=2\beta''$, that is, $p+p'=2p''$. As $G$ is 3-AP-free, $p=p'=p''$. Then $u=v+\alpha-\alpha=v$ and the phase is $\zeta^{v(\beta-\beta)}=1$. Thus $\Lambda=d\,[u=v]\,[p=p'=p'']$. Rescaling one local map by $d^{-1}\in k$ gives the image
+\[
+\sum_{u}e_u\otimes e_u\otimes\sum_{p\in G}e_p\otimes e_p\otimes e_p=E_{01}(d)\otimes\GHZ_{234}(|G|).\qedhere
+\]
+\end{proof}
+
+\begin{nameddef}[Remarks 3.1]
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item The maps at sites $2,3,4$ are non-monomial in the standard basis whenever some displacement fiber $\{\beta:(\alpha,\beta)\in G\}$ contains at least two distinct frequencies (in particular whenever $|G|>d$), because the Weyl operators $X^\alpha Z^\beta$ superpose basis pairs $(x,y)$ with $x-y=\alpha$ (explicitly, $\varphi_j(e_x\otimes e_y)=\sum_{\beta:(x-y,\beta)\in G}\zeta^{\beta y}e_{(x-y,\beta)}$ for $j=2,3$, and with $\zeta^{-2\beta y}$ for $j=4$). The AP-free set lives in the Weyl-operator labels, not in the computational indices. Section~\ref{subsec:monomial} shows this non-monomiality is essential for the triangle-demand instance (an analogous entropy count for a standard-basis monomial simulation of $E_{01}(d)\otimes\GHZ_{234}(g)$ from $K_{2,3}(d)$ with overhead $L$ gives $g^3\le d^5 L^3$, barring $g=d^{2-o(1)}$ at subexponential overhead).
+\item \emph{Sanity checks.} The flattening ranks across $\{2\}$ and $\{0,2\}$ are $|G|\le d^2$ and $d|G|\le d^3$. They are asymptotically tight for $|G|=d^{2-o(1)}$. For $d=3$ and the explicit 3-AP-free set $G=\{0,1\}^2\subset\Z_3^2$ of size $4$, the theorem gives $E_{01}(3)\otimes\GHZ_{234}(4)\le K_{2,3}(3)$.
+\end{enumerate}
+\end{nameddef}
+
+\subsection{Large AP-free sets and finite-extension descent}
+
+\begin{namedthm}[Lemma 3.2 (Behrend)]\label{lem:3.2}
+For every odd $d$ there is a 3-AP-free $G\subset\Z_d^2$ with $|G|\ge d^{2-o(1)}$ as $d\to\infty$.
+\end{namedthm}
+
+\begin{proof}
+By~\cite{Beh46} there is $S\subset\{0,\dots,(d-1)/2\}$ without nontrivial integer three-term progressions and with $|S|\ge d^{1-o(1)}$. For $s,s',s''\in S$ both $s+s'$ and $2s''$ lie in $[0,d-1]$. So $s+s'\equiv 2s''\pmod d$ forces $s+s'=2s''$ in $\Z$, hence $s=s'=s''$. Take $G=S\times S$.
+\end{proof}
+
+This is a statement about index sets and is independent of $k$. Theorem~A1, by contrast, needs $\zeta_d\in k$. A fixed field such as $\F_q$ or $\Q$ contains $\zeta_d$ for only finitely many, or only special, $d$. The next lemma removes this restriction at the level of spectral values.
+
+\begin{namedthm}[Lemma 3.3 (finite-extension descent)]\label{lem:3.3}
+Let $L/k$ be a finite extension of degree $m$ and let $T,T'$ be $J$-tensors defined over $k$. If $T_L\le T'_L$ over $L$, then $F(T)\le F(T')$ for every $F\in\Delta(\mathcal{T}_J(k))$.
+\end{namedthm}
+
+\begin{proof}
+Let $n\ge 1$. Since $T_L^{\otimes n}\le T_L'^{\otimes n}$, there are matrices $A_i$ over $L$ with $(\bigotimes_{i\in J}A_i)\,T'^{\otimes n}=T^{\otimes n}$.
+
+Fix a $k$-basis $b_1,\dots,b_m$ of $L$ and a $k$-linear functional $\ell:L\to k$ with $\ell(1)=1$. Write $A_i=\sum_{a=1}^m b_a\,A_i^{(a)}$ with $A_i^{(a)}$ over $k$. Then
+\[
+T^{\otimes n}=\sum_{\mathbf{a}\in\{1,\dots,m\}^J}\Bigl(\prod_{i}b_{a_i}\Bigr)\Bigl(\bigotimes_i A_i^{(a_i)}\Bigr)T'^{\otimes n}.
+\]
+All tensors $(\bigotimes_i A_i^{(a_i)})T'^{\otimes n}$ and $T^{\otimes n}$ have entries in $k$. Applying $\ell$ entrywise gives
+\[
+T^{\otimes n}=\sum_{\mathbf{a}}\ell\Bigl(\prod_i b_{a_i}\Bigr)\Bigl(\bigotimes_i A_i^{(a_i)}\Bigr)T'^{\otimes n}\qquad\text{over }k.
+\]
+A sum of $N$ local images of a tensor is a restriction of $N$ direct-sum copies of it. Use block $\mathbf{a}$ for the $\mathbf{a}$-th term and absorb the scalar into one local map. Hence $T^{\otimes n}\le\langle m^{|J|}\rangle\otimes T'^{\otimes n}$ over $k$, and $F(T)^n\le m^{|J|}F(T')^n$. Take $n$-th roots and let $n\to\infty$.
+\end{proof}
+
+The overhead $m^{|J|}$ may depend on $L$, and so on $d$ below. This is harmless because the limit $n\to\infty$ is taken before $d\to\infty$. The lemma does not assert a restriction $T\le T'$ over $k$, and it does not extend spectral points to $L$.
+
+\subsection{The spectral inequalities}\label{subsec:spectral-ineq}
+
+\begin{namedthm}[Theorem A2]\label{thm:A2}
+Let $k$ be any field and $F\in\Delta(\mathcal{T}_{\{0,\dots,4\}}(k))$. Then
+\[
+\text{(i)}\quad d_{01}+2\,\delta_{234}\le C,\qquad\qquad\text{(ii)}\quad d_{01}+\frac{2}{\omega_k}\,(d_{23}+d_{24}+d_{34})\le C.
+\]
+\end{namedthm}
+
+\begin{proof}
+(i) Let $d$ be odd with $\charf k\nmid d$. There are infinitely many such $d$. Let $G$ be as in Lemma~3.2 and $L=k(\zeta_d)$. The tensors $E_{01}(d)\otimes\GHZ_{234}(|G|)$ and $K_{2,3}(d)$ are defined over $k$. By Theorem~A1 the first restricts from the second over $L$. By Lemma~3.3, Lemma~2.2 and Lemma~2.4,
+\[
+d_{01}\log_2 d+\delta_{234}\log_2|G|\ \le\ C\log_2 d.
+\]
+Divide by $\log_2 d$ and let $d\to\infty$, using $\log_2|G|/\log_2 d\to 2$.
+
+(ii) It suffices to show $P\le\omega_k\,\delta_{234}$. On sites $2,3,4$, with trivial factors at $0,1$, we have $K_3(2)^{\otimes n}=\langle 2^n,2^n,2^n\rangle\le\GHZ_{234}(R_n)$, where $R_n=R_k(\langle 2^n,2^n,2^n\rangle)$. Applying $F$ gives $nP\le\delta_{234}\log_2 R_n$. Divide by $n$ and let $n\to\infty$.
+\end{proof}
+
+\begin{namedthm}[Corollary 3.4]
+Over every field, $E_{01}(2)\otimes\GHZ_{234}(4)\lesssim K_{2,3}(2)$.
+\end{namedthm}
+
+\begin{proof}
+Theorem~A2(i) and Theorem~2.1(i).
+\end{proof}
+
+\begin{nameddef}[Remark 3.5]
+The pentagonal inequality $d_{01}+P\le C$ implies (ii) for every $\omega_k\ge 2$, since $2/\omega_k\le 1$ and $P\ge 0$. Conversely, when $\omega_k=2$, (ii) coincides with the pentagonal inequality. Thus a spectral violation of the pentagonal inequality would imply $\omega_k>2$.
+\end{nameddef}
+
+\section{Theorem B: the sharp \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} bound \texorpdfstring{$3/\sqrt{2}$}{3/sqrt(2)} and the three-sheet open book}\label{sec:thmB}
+
+In this section $d$ is a metric and $\kappa:=\frac{2\sqrt{2}}{3}$, so $\kappa^2=\frac{8}{9}$ and $1-\kappa^2=\frac{1}{9}$.
+
+\subsection{The global five-point inequality}
+
+A $\mathrm{CAT}(0)$ space is a geodesic metric space in which every geodesic triangle is at least as thin as its Euclidean comparison triangle~\cite{BH}.
+
+\begin{namedthm}[Theorem B1]\label{thm:B1}
+Let $A,B,p_1,p_2,p_3$ be points of a $\mathrm{CAT}(0)$ space. Put $P=\sum_{j<l}d(p_j,p_l)$ and $C=\sum_j\bigl(d(A,p_j)+d(B,p_j)\bigr)$. Then
+\begin{equation}\tag{4.1}\label{eq:4.1}
+C\ \ge\ d(A,B)+\kappa P.
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+If $A=B$, summing $d(p_j,p_l)\le d(A,p_j)+d(A,p_l)$ over the three pairs gives $P\le C$, and $\kappa<1$. Otherwise rescale so that $d(A,B)=2$ and fix a geodesic $[A,B]$.
+
+\paragraph{Step 1 (reduction to the plane).}
+For each $j$ take a comparison triangle with $\bar A=(-1,0)$, $\bar B=(1,0)$ and tip $z_j=(x_j,t_j)$, $t_j\ge 0$, so that $|z_j-\bar A|=d(A,p_j)$ and $|z_j-\bar B|=d(B,p_j)$. Thus $C=\sum_j(|z_j-\bar A|+|z_j-\bar B|)$.
+
+For $\beta\in[-1,1]$ let $m_\beta\in[A,B]$ be the point at distance $1+\beta$ from $A$. The $\mathrm{CAT}(0)$ inequality gives $d(p_j,m_\beta)\le|z_j-(\beta,0)|$. So for $j\ne l$,
+\begin{equation}\tag{4.2}\label{eq:4.2}
+d(p_j,p_l)\ \le\ \min_{\beta\in[-1,1]}\bigl(|z_j-(\beta,0)|+|z_l-(\beta,0)|\bigr).
+\end{equation}
+The minimum is over the segment, not the whole line. Reflecting across the full line would give a false bound when the straight path meets the line outside the segment.
+
+\paragraph{Step 2 (dual form of~\eqref{eq:4.2}).}
+For $u\in[-1,1]$ let $\nu(u)=(u,\sqrt{1-u^2})$. We claim that the right side of~\eqref{eq:4.2} equals
+\begin{equation}\tag{4.3}\label{eq:4.3}
+\max_{u,u'\in[-1,1]}\bigl(\nu(u)\cdot z_j+\nu(u')\cdot z_l-|u+u'|\bigr).
+\end{equation}
+Write each norm as $|w|=\max_{|\xi|\le 1}\xi\cdot w$. The right side of~\eqref{eq:4.2} is then $\min_\beta\max_{\xi,\eta}\bigl[\xi\cdot z_j+\eta\cdot z_l-\beta(\xi_x+\eta_x)\bigr]$, with $\xi,\eta$ in the closed unit disk. The bracket is affine in $\beta$ and linear in $(\xi,\eta)$ on compact convex sets. By von Neumann's minimax theorem, $\min$ and $\max$ may be exchanged. Then $\min_\beta[-\beta(\xi_x+\eta_x)]=-|\xi_x+\eta_x|$. For fixed horizontal components $\xi_x=u$, $\eta_x=u'$, the expression is maximized by taking the vertical components as large as possible, because $t_j,t_l\ge 0$. This gives~\eqref{eq:4.3}.
+
+\paragraph{Step 3 (bookkeeping).}
+For each pair $\{j,l\}$ choose maximizers in~\eqref{eq:4.3}, and denote by $u_{jl}$ the slope attached to tip $j$ and by $u_{lj}$ the slope attached to tip $l$. Each tip $j$ carries two slopes, $a_j$ and $b_j$, labelled so that $a_j\ge b_j$. Define
+\[
+\mu_j=\frac{\kappa}{2}\bigl(\nu(a_j)+\nu(b_j)\bigr),\qquad T=\sum_{j<l}|u_{jl}+u_{lj}|,\qquad D=\sum_j(a_j-b_j),\qquad M=\max_{j\ne l}|u_{jl}|.
+\]
+Summing~\eqref{eq:4.2}--\eqref{eq:4.3} over the three pairs,
+\begin{equation}\tag{4.4}\label{eq:4.4}
+\kappa P\ \le\ 2\sum_j\mu_j\cdot z_j-\kappa T.
+\end{equation}
+
+\paragraph{Step 4 (odd-cycle inequality).}
+We claim
+\begin{equation}\tag{4.5}\label{eq:4.5}
+D+T\ \ge\ 2M.
+\end{equation}
+Consider the cyclic sequence $u_{12},u_{21},u_{23},u_{32},u_{31},u_{13}$, and set
+\[
+s_0=u_{12},\ s_1=-u_{21},\ s_2=-u_{23},\ s_3=u_{32},\ s_4=u_{31},\ s_5=-u_{13},\ s_6=-u_{12}.
+\]
+The six increments $|s_{i+1}-s_i|$ are, in order, $|u_{12}+u_{21}|$, $|u_{21}-u_{23}|$, $|u_{23}+u_{32}|$, $|u_{32}-u_{31}|$, $|u_{31}+u_{13}|$, $|u_{13}-u_{12}|$. These are the three summands of $T$ and the three summands of $D$. Hence $D+T\ge|s_6-s_0|=2|u_{12}|$. The same argument started at any of the six slopes gives~\eqref{eq:4.5}. The sign is kept at each tip and reversed across each of the three edges, so it flips an odd number of times.
+
+\paragraph{Step 5 (lower bound for $C$).}
+Let $\phi_j=\max\{h_x:\ h\in\R^2,\ |\mu_j+h|\le 1,\ |\mu_j-h|\le 1\}$. For admissible $h$,
+\[
+|z_j-\bar A|+|z_j-\bar B|\ \ge\ (\mu_j+h)\cdot(z_j-\bar A)+(\mu_j-h)\cdot(z_j-\bar B)=2\mu_j\cdot z_j+2h_x.
+\]
+Hence $C\ge 2\sum_j(\mu_j\cdot z_j+\phi_j)$. With~\eqref{eq:4.4}, $C-\kappa P\ge 2\sum_j\phi_j+\kappa T$. It therefore suffices to prove
+\begin{equation}\tag{4.6}\label{eq:4.6}
+2\sum_j\phi_j+\kappa T\ \ge\ 2.
+\end{equation}
+
+\paragraph{Step 6 (case $M\le\kappa$).}
+Write $a_j=\sin\theta$, $b_j=\sin\theta'$ with $\theta,\theta'\in[-\frac{\pi}{2},\frac{\pi}{2}]$, and put $\sigma=\frac{\theta+\theta'}{2}$, $\psi=\frac{\theta-\theta'}{2}$. Then $\nu(a_j)+\nu(b_j)=2\cos\psi\,(\sin\sigma,\cos\sigma)$, so $\mu_j=\kappa\cos\psi\,(\sin\sigma,\cos\sigma)$ and $|\mu_j|=\kappa\cos\psi$.
+
+Let $h=\sqrt{1-\kappa^2\cos^2\psi}\,(\cos\sigma,-\sin\sigma)$. Then $h\perp\mu_j$ and $|\mu_j\pm h|^2=|\mu_j|^2+|h|^2=1$, so $h$ is admissible. If $\mu_j=0$ the same $h$ is a unit vector and is admissible. Therefore, with $\eta(u)=\sqrt{1-u^2}$,
+\[
+2\phi_j\ \ge\ 2\cos\sigma\sqrt{1-\tfrac{8}{9}\cos^2\psi}=\sqrt{\tfrac{1}{9}\bigl(\eta(a_j)+\eta(b_j)\bigr)^2+(a_j-b_j)^2}.
+\]
+The equality uses $\eta(a_j)+\eta(b_j)=2\cos\sigma\cos\psi$, $a_j-b_j=2\cos\sigma\sin\psi$ and $\frac{1}{9}\cos^2\psi+\sin^2\psi=1-\frac{8}{9}\cos^2\psi$.
+
+Project the vector $\bigl(\frac{1}{3}(\eta(a_j)+\eta(b_j)),\,a_j-b_j\bigr)$ onto the unit vector $(\sqrt{1-M^2},M)$. Since all six slopes satisfy $\eta\ge\sqrt{1-M^2}$,
+\[
+2\phi_j\ \ge\ \tfrac{2}{3}(1-M^2)+M(a_j-b_j).
+\]
+Summing over $j$ and using $\kappa\ge M$ and~\eqref{eq:4.5},
+\[
+2\sum_j\phi_j+\kappa T\ \ge\ 2(1-M^2)+M(D+T)\ \ge\ 2(1-M^2)+2M^2=2.
+\]
+
+\paragraph{Step 7 (case $M>\kappa$).}
+Let $s=\sqrt{1-\kappa^2+\kappa^2 M^2}-\kappa M\ge 0$, so that $s^2+2\kappa Ms+\kappa^2=1$. For any slope $u$ with $|u|\le M$,
+\[
+|\kappa\nu(u)\pm s(1,0)|^2=\kappa^2\pm 2\kappa su+s^2\ \le\ \kappa^2+2\kappa sM+s^2=1.
+\]
+Thus $\kappa\nu(a_j)+s(1,0)$ and $\kappa\nu(b_j)-s(1,0)$ lie in the unit disk. Their mean is $\mu_j$, so $h=\frac{\kappa}{2}(\nu(a_j)-\nu(b_j))+s(1,0)$ is admissible and $2\phi_j\ge\kappa(a_j-b_j)+2s$. By~\eqref{eq:4.5},
+\[
+2\sum_j\phi_j+\kappa T\ \ge\ \kappa(D+T)+6s\ \ge\ 2\kappa M+6s.
+\]
+With $z=\kappa M$, the inequality $2z+6s\ge 2$ reads $3\sqrt{\tfrac{1}{9}+z^2}\ge 1+2z$. Squaring, this is $5z^2\ge 4z$, which holds because $z>\kappa^2=\frac{8}{9}>\frac{4}{5}$.
+
+This proves~\eqref{eq:4.6} and hence~\eqref{eq:4.1}.
+\end{proof}
+
+The proof makes no assumption on the position of the five points. It does not classify equality cases.
+
+\subsection{The open book \texorpdfstring{$B_3$}{B3}}
+
+Let $T_3$ be the metric star with three rays $\rho_1,\rho_2,\rho_3$ glued at a vertex $o$ (the infinite-leg $K_{1,3}$). Let
+\[
+B_3=\R\times_{\ell_2}T_3,\qquad d\bigl((s,x),(s',x')\bigr)=\sqrt{(s-s')^2+d_{T_3}(x,x')^2}.
+\]
+We write $(s;j,t)$ for the point with spine coordinate $s$ at distance $t$ along $\rho_j$, and $(s;o)$ for spine points.
+
+\paragraph{Two five-point configurations.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Extremizer} (formalized as \code{b3Extremizer}): $A=(-1;o)$, $B=(1;o)$, $p_j=(0;j,2\sqrt{2})$ for $j=1,2,3$. Then $d(A,B)=2$, $d(A,p_j)=d(B,p_j)=3$ and $d(p_j,p_l)=4\sqrt{2}$. So $(d_{01},C,P)=(2,18,12\sqrt{2})$.
+\item \emph{First witness} (formalized as \code{b3Five}): $A=(0;o)$, $B=(1;o)$, $p_1=(0;1,1)$, $p_2=(0;2,1)$, $p_3=(1;3,1)$. Then $d_{01}=1$, $C=3+3\sqrt{2}$ and $P=2+2\sqrt{5}$.
+\end{itemize}
+
+\begin{namedthm}[Theorem B2]\label{thm:B2}
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{3pt}
+\item \textbf{Sharpness.} The extremizer attains equality in~\eqref{eq:4.1}: $2+\frac{2\sqrt{2}}{3}\cdot 12\sqrt{2}=18$.
+\item \textbf{Steiner no-go (unconditional).} Let $k$ be any field. Suppose $(F,c)$ is a spectral realization over $k$ of the extremizer, with sites $0,1\mapsto A,B$ and $2,3,4\mapsto p_1,p_2,p_3$. Then
+\[
+\delta_{234}(F)\ \le\ 8c\ <\ 6\sqrt{2}\,c.
+\]
+The minimal length of a connected subset of $B_3$ containing $p_1,p_2,p_3$ is $6\sqrt{2}$. Hence no spectral realization of the extremizer is Steiner-priced on $\{2,3,4\}$. Equivalently, none attains the upper bound $\delta_{234}=P/2$ of Remark~2.6.
+\item \textbf{Conditional barrier.} If a spectral realization of the extremizer exists over $k$, in particular if $B_3$ is spectrally realizable over $k$, then $\omega_k\ge\frac{3}{\sqrt{2}}\approx 2.1213$.
+\item \textbf{Geometric status.}
+\begin{enumerate}\renewcommand{\labelenumi}{\arabic{enumi}.}\setlength{\itemsep}{1pt}
+\item $B_3$ is $\mathrm{CAT}(0)$.
+\item Both five-point configurations are of negative type. Both violate the pentagonal inequality, with slack $C-d_{01}-P$ equal to $16-12\sqrt{2}<0$ and $\sqrt{18}-\sqrt{20}<0$ respectively. Hence neither embeds isometrically in $L^1$, at any scale.
+\item The full space $B_3$ is \textbf{not} of negative type.
+\end{enumerate}
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+(a) Direct computation.
+
+(b) Theorem~A2(i) gives $2\delta_{234}\le C-d_{01}=c(18-2)$. For the Steiner length, the projection $B_3\to\{0\}\times T_3$ is 1-Lipschitz. A connected subset of $T_3$ containing the three points at distance $2\sqrt{2}$ on the three rays contains the tripod they span, which has length $6\sqrt{2}$. That tripod is itself a connected set in $B_3$.
+
+(c) By Section~\ref{subsec:spectral-ineq}, $P\le\omega_k\delta_{234}$. With~(b), $12\sqrt{2}\,c\le 8c\,\omega_k$.
+
+(d1) $\R$ and metric trees are $\mathrm{CAT}(0)$, and $\ell_2$-products of $\mathrm{CAT}(0)$ spaces are $\mathrm{CAT}(0)$~\cite[II.1.16]{BH}.
+
+(d2) \emph{Pentagonal inequality.} The inequality $d_{01}+d_{23}+d_{24}+d_{34}\le C$ is the hypermetric inequality with coefficients $(1,1,-1,-1,-1)$. It holds for every cut semimetric, and hence, by integration, for every $L^1$ metric~\cite{DL}. It is homogeneous, so scaling does not help.
+
+\emph{Negative type, extremizer.} The form $q(c)=\sum_{i,j}c_i c_j d_{ij}$ on $\{c:\sum c_i=0\}$ is invariant under $S_2\times S_3$. It therefore splits over the three invariant subspaces below.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Spanned by $(1,-1;0,0,0)$: $q=-4$.
+\item $\{(0,0;\gamma):\sum\gamma_j=0\}$: $q=-4\sqrt{2}\sum\gamma_j^2$.
+\item Spanned by $(3,3;-2,-2,-2)$: $q=2(18-108+48\sqrt{2})<0$.
+\end{itemize}
+
+\emph{Negative type, first witness.} With base point $A$, the Gram matrix $G_{ij}=\frac{1}{2}(d_{Ai}+d_{Aj}-d_{ij})$ on $(B,p_1,p_2,p_3)$ has diagonal $(1,1,1,\sqrt{2})$. Its off-diagonal entries are
+\[
+G_{Bp_1}=G_{Bp_2}=1-\tfrac{\sqrt{2}}{2},\quad G_{Bp_3}=\tfrac{\sqrt{2}}{2},\quad G_{p_1 p_2}=0,\quad G_{p_1 p_3}=G_{p_2 p_3}=\tfrac{1}{2}(1+\sqrt{2}-\sqrt{5}).
+\]
+On the antisymmetric vector $e_{p_1}-e_{p_2}$ the form equals $2$. In the orthonormal symmetric basis $\{e_B,\,(e_{p_1}+e_{p_2})/\sqrt{2},\,e_{p_3}\}$, the three leading principal minors are exact: $1$, $2\sqrt{2}-2\approx 0.8284$, and $\frac{1}{2}-3\sqrt{2}+2\sqrt{5}\approx 0.7295$, all strictly positive (for the last, $(\frac{1}{2}+2\sqrt{5})^2=\frac{81}{4}+2\sqrt{5}>18=(3\sqrt{2})^2$). So $G$ is positive definite.
+
+(d3) For $N\ge 1$ and $j=0,\dots,N-1$ place four points at spine position $2j$: the spine point $(2j;o)$ with weight $-3$, and the three points $(2j;i,1)$, $i=1,2,3$, with weight $+1$. This gives $4N$ points with total weight $0$. Two groups at spine separation $h$ contribute
+\[
+K(h)=\underbrace{9h}_{\text{spine--spine}}+\underbrace{3h}_{\text{same ray}}+\underbrace{6\sqrt{h^2+4}}_{\text{different rays}}-\underbrace{18\sqrt{h^2+1}}_{\text{spine--ray}}=12h+6\sqrt{h^2+4}-18\sqrt{h^2+1},
+\]
+with $K(0)=-6$ and $K(h)=\frac{3}{h}+O(h^{-3})$ (note $K(1)\approx -0.039<0$, with a single positive zero at $h_0=5/(2\sqrt{6})\approx 1.02$, so $K(2m)>0$ for all $m\ge 1$). The quadratic form is
+\[
+Q(N)=\sum_{j,j'=0}^{N-1}K(2|j-j'|)=-6N+2\sum_{m=1}^{N-1}(N-m)\,K(2m).
+\]
+Negative type requires $Q(N)\le 0$ for all $N$. We show this fails.
+
+For $x\ge 0$ we have $\sqrt{1+x}\ge 1+\frac{x}{2}-\frac{x^2}{8}$, and for $0\le x\le 1$ we have $\sqrt{1+x}\le 1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}$. These give $K(h)\ge\frac{3}{h}-\frac{39}{4h^3}-\frac{9}{8h^5}\ge\frac{1}{4h}$ for $h\ge 2$. Hence
+\[
+Q(N+1)-Q(N)=-6+2\sum_{m=1}^{N}K(2m)\ \ge\ -6+\frac{1}{4}\sum_{m=1}^N\frac{1}{m}\ \longrightarrow\ +\infty,
+\]
+so $Q(N)>0$ for all large $N$.
+
+Numerically (verified to high precision), $Q(21)\approx +1.5481$ (84 points, first positive at spacing $2$), $Q(25)\approx +14.0820$ (100 points), and $Q(32)\approx +40.4856$ (128 points, whose positivity $Q(32)\ge 9.032>0$ is formally certified in Lean~4); at unit spine spacing $L=1$, positivity already occurs at $N=15$ ($60$ points, $Q\approx +0.2105$). We make no global minimality claim. (Note also that $B_3$ is neither Hilbertian nor a metric tree, and within the symmetric one-parameter family $p_j=(0;j,x)$ the choice $x=2\sqrt{2}$ uniquely maximizes $P/(C-d_{01})=3x/(3\sqrt{1+x^2}-1)$ at $3/(2\sqrt{2})$.)
+\end{proof}
+
+\begin{namedthm}[Corollary 4.1 (sharpness of the threshold)]
+Let $x$ be a five-point configuration in a $\mathrm{CAT}(0)$ space and let $\omega>0$. Then $x$ violates the inequality $d_{01}+\frac{2}{\omega}P\le C$ for some assignment of the roles $0,\dots,4$ only if $\omega<3/\sqrt{2}$. For every $\omega\in(0,3/\sqrt{2})$ the extremizer in $B_3$ violates it. Thus Theorem~A2(ii) obstructs some $\mathrm{CAT}(0)$ space over $k$ if and only if $\omega_k<3/\sqrt{2}$.
+\end{namedthm}
+
+\begin{proof}
+If $P=0$, then $d_{01}\le C$ by the triangle inequality, so no violation occurs. When $P>0$, Theorem~B1 gives $C-d_{01}\ge\frac{2\sqrt{2}}{3}P>0$, hence $P/(C-d_{01})\le\frac{3}{2\sqrt{2}}$, whereas a violation requires $P/(C-d_{01})>\omega/2$.
+\end{proof}
+
+\begin{nameddef}[Remarks 4.2 (exact scope)]
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item Part~(c) is a barrier against \emph{realizing} $B_3$. Exhibiting a spectral price system on $B_3$ over $k$ would prove $\omega_k\ge 3/\sqrt{2}>2$. It is not an unconditional lower bound on $\omega_k$.
+\item Both factors $\R$ and $T_3$ are spectrally realizable over every field with Steiner-priced realizations (Theorem~E). Part~(b) shows unconditionally that Steiner pricing does not pass to the $\ell_2$-product $B_3$. Whether the wire metric of $B_3$ alone is spectrally realizable is open; by~(c) and Corollary~4.1, Theorem~A2(ii) obstructs $B_3$ over $k$ if and only if $\omega_k<3/\sqrt{2}$.
+\item We do not claim that the value $\delta_{234}=8c$ is attained.
+\item Failure of $L^1$-embeddability or of negative type is not by itself a contradiction to spectral matching. Whether negative type is necessary is Problem~2 in Section~\ref{sec:lean}.
+\end{enumerate}
+\end{nameddef}
+
+\begin{nameddef}[Remark 4.3 (Global geometry of $B_3$ and negative type)]
+(i) \emph{(Product dichotomy.)} The computation in Theorem~B2(d3) is an instance of a general fact: for a metric space $(Y,\rho)$, the product $\R\times_{\ell_2}Y$ has a metric of negative type if and only if $Y$ embeds isometrically in a Hilbert space (equivalently, $\rho^2$ is of negative type by Schoenberg's criterion~\cite{DL}). If $Y$ is Hilbertian, so is the product. Otherwise, there are zero-sum weights $c$ on a finite subset of $Y$ with $\delta:=\sum_{u,v}c_u c_v\rho(u,v)^2>0$. Stacking $N$ copies at spacing $L$ gives the interaction $K(h)=\sum_{u,v}c_u c_v\sqrt{h^2+\rho(u,v)^2}=\delta/(2h)+O(h^{-3})$, and therefore
+\[
+Q(N)=\frac{\delta}{L}\,N\ln N+O(N)\ \longrightarrow\ +\infty.
+\]
+For the tripod, $\delta=6$ and $L=2$; the same argument shows that $\R\times_{\ell_2}\HH^2$ fails negative type as well (formalized in Lean~4). Thus $B_3=\R\times_{\ell_2}K_{1,3}$ fails negative type precisely because the tripod is not Hilbertian.
+
+\smallskip
+(ii) \emph{($L^1$ closure of model spaces.)} Negative type and isometric $L^1$-embeddability are both preserved by one-point wedges, hence by trees of spaces. For negative type, the form of $X_1\vee_p X_2$ splits as the sum of the forms of $X_1$ and $X_2$ with the weight of $p$ adjusted to restore zero sum. For $L^1$, map $x\in X_i$ to $f_i(x)-f_i(p)$ in the $i$-th summand of $L^1\oplus_1 L^1$. As established here, the flat cones $C_\theta$ ($\theta\ge 2\pi$) embed isometrically in $L^1$ via the half-planes $H_{p,\varphi}=\{(\rho,\psi):d_{\R/\theta\Z}(\psi,\varphi)<\pi/2,\ \rho\cos d_{\R/\theta\Z}(\psi,\varphi)>p\}$ indexed by $(p,\varphi)\in[0,\infty)\times\R/\theta\Z$ with measure $\mu=\frac{1}{2}\,dp\,d\varphi$: for two points at angular separation $\ge\pi$, no half-plane contains both, so the separating measure is $\frac{1}{2}\int_{-\pi/2}^{\pi/2}(\rho+\rho')\cos t\,dt=\rho+\rho'=d$; for separation $<\pi$, the relevant angular window of width $<2\pi\le\theta$ develops injectively onto the Euclidean plane, where the standard Crofton formula gives $d$. Consequently Hilbert spaces, metric trees, the cones $C_\theta$ ($\theta\ge 2\pi$) and all wedges of these are $L^1$-embeddable, hence hypermetric and of negative type. $B_3$ is not, although it is a complete $\mathrm{CAT}(0)$ space.
+
+\smallskip
+(iii) \emph{(What negative type would require.)} For an integer zero-sum weight $c$ on a finite site set $J$, define over unordered pairs $\{u,v\}\in\binom{J}{2}$:
+\[
+X_c:=\bigotimes_{\{u,v\}:c_u c_v>0}E_{uv}(2)^{\otimes c_u c_v},\qquad Y_c:=\bigotimes_{\{u,v\}:c_u c_v<0}E_{uv}(2)^{\otimes|c_u c_v|}.
+\]
+By homogeneity and density of rational zero-sum vectors in the real zero-sum hyperplane, negative type is determined by integer zero-sum weights $c$; hence, by monotonicity and multiplicativity in one direction and Strassen duality in the other, \emph{every spectral wire metric is of negative type if and only if $X_c\lesssim Y_c$ for all integer zero-sum $c$.} No flattening rank obstructs these asymptotic restrictions: across every cut $A|A^c$ the exponent gap is $(\sum_{u\in A}c_u)^2\ge 0$, reflecting that cut metrics are of negative type.
+
+Routing alone does not prove them: for $c=(1,1,1,-1,-1,-1)$ the restriction is $K_{3,3}\to K_3\sqcup K_3$, whose routing rate is $3/4$. Interestingly, Theorem~A2(ii) \emph{does} beat routing on this six-site instance: padding the five-site restriction of Theorem~A1 (or Corollary~3.4) with a one-dimensional trivial factor at the sixth site---and using Lemma~3.3 with full six-site direct-sum overhead $\langle m^6\rangle$---shows that every six-site spectral point satisfies Theorem~A2(ii) on each of the three left pairs $\{a,b\}$ against the right triple; summing yields $P_L+\frac{6}{\omega_k}P_R\le 2C$, and symmetrically $P_R+\frac{6}{\omega_k}P_L\le 2C$; adding gives $(1+\frac{6}{\omega_k})(P_L+P_R)\le 4C$, so the asymptotic rate of $K_{3,3}\to K_3\sqcup K_3$ lies in $[\frac{\omega_k+6}{4\omega_k},1]$ ($>0.8824$ when $\omega_k<2.371552$~\cite{WXXZ}, and equal to $1$ when $\omega_k=2$, making $c=(1,1,1,-1,-1,-1)$ a theorem if $\omega_k=2$).
+
+By contrast, as a restricted computational-basis linear-code obstruction on $n$ copies of $K_{m,m}$ ($m\ge 2$)---where the ambient $\F_p$-edge register space has dimension $m^2 n$, each site $s$ enforces linear constraints $C_s$ and applies linear output maps in the computational basis to produce an exact, surjective target label space on $E=C_{\mathrm{Tanner}}^\perp$ ($C_{\mathrm{Tanner}}=C_L+C_R$, $C_L=\sum_{s\in L}C_s$, $C_R=\sum_{s\in R}C_s$)---let $e:=\binom{m}{2}r_{\mathrm{out}}$ be the number of target edge registers per side. On $E$, each left target edge equates its two endpoint functionals, giving $e$ difference functionals in $C_{\mathrm{Tanner}}$ that are linearly independent modulo $C_L$ (since any combination in $C_L$ decomposes sitewise and vanishes on $E$, forcing its target-coordinate coefficients to vanish); hence $\dim(C_{\mathrm{Tanner}}/C_L)\ge e$ and symmetrically $\dim(C_{\mathrm{Tanner}}/C_R)\ge e$, so $\dim C_L\ge e$ and $\dim C_{\mathrm{Tanner}}=\dim C_L+\dim(C_{\mathrm{Tanner}}/C_L)\ge 2e$. Surjectivity onto all $2e$ independent output labels gives $\dim E\ge 2e$, so $m^2 n=\dim C_{\mathrm{Tanner}}+\dim E\ge 4e=2m(m-1)r_{\mathrm{out}}$, capping this linear model at the routing rate $r_{\mathrm{out}}/n\le\frac{m}{2(m-1)}$ (which does not constrain general CSS, Clifford, or non-linear tensor restrictions). Whether every spectral wire metric must be of negative type---in particular whether $X_c\lesssim Y_c$ holds for all integer zero-sum $c$ or for the $B_3$ witness weights---remains open; thus the failure of negative type does not by itself obstruct spectral realizability of $B_3$, and our obstruction remains the conditional bound $\omega_k\ge 3/\sqrt{2}$ of this section.
+\end{nameddef}
+
+\section{Theorem C: beating routing and monomial restrictions on the Okamura--Seymour instance}\label{sec:thmC}
+
+\subsection{The instance}
+
+Let $X(Q)=E_{01}(Q)\otimes K_3(Q)$ (demands $01,23,24,34$) and $Y(q)=K_{2,3}(q)$ (supply). Define
+\[
+R^*_k=\sup\Bigl\{\frac{\log Q}{\log q}:\ Q,q\ge 2,\ X(Q)\lesssim Y(q)\text{ over }k\Bigr\}.
+\]
+By Theorem~2.1(i) and Lemma~2.4, $X(Q)\lesssim Y(q)$ if and only if $(d_{01}+P)\log Q\le C\log q$ for all $F$. Hence
+\begin{equation}\tag{5.1}\label{eq:5.1}
+R^*_k=\inf_F\frac{C}{d_{01}+P},
+\end{equation}
+the infimum being over spectral points with $d_{01}+P>0$. This is the dual of the multicommodity-flow LP with ``all metrics'' replaced by ``spectral wire metrics''.
+
+\paragraph{Benchmarks.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Routing.} Entanglement swapping along paths gives $X(q)^{\otimes 6}\le Y(q)^{\otimes 8}$. Per $8$ copies, route $2$ units of the $01$-demand through each of $2,3,4$, and $3$ units of each triangle demand through each of $0,1$. Every edge then carries exactly $8$ units. Since each demand unit consumes two edges, pure routing cannot exceed rate $3/4$~\cite{OS}.
+\item \emph{Flattening.} The cut $\{2\}$ gives $Q^2\le q^2$, so $R^*_k\le 1$.
+\end{itemize}
+
+\subsection{Beating routing}
+
+\begin{namedthm}[Lemma 5.1 (two-copy routing of the triangle)]
+$K_3(q)^{\otimes 2}\le K_{2,3}(q)^{\otimes 2}$ for all $q$. Consequently $P\le C$ for every spectral point.
+\end{namedthm}
+
+\begin{proof}
+For each pair $\{j,l\}\subset\{2,3,4\}$, swap one $q$-level wire through site $0$ and one through site $1$. Edge $\{0,j\}$ is used by the two pairs containing $j$, and two copies are available. The same holds at site $1$. Spectrally, sum $d_{jl}\le d_{0j}+d_{0l}$ and $d_{jl}\le d_{1j}+d_{1l}$ over the three pairs.
+\end{proof}
+
+\begin{nameddef}[Remark 5.2 (one copy does not suffice)]
+$K_3(2)\not\le K_{2,3}(2)$ over any field.
+\end{nameddef}
+
+\begin{proof}
+Suppose $K_3(2)=(\alpha\otimes\beta\otimes\varphi_2\otimes\varphi_3\otimes\varphi_4)K_{2,3}(2)$, with functionals $\alpha,\beta$ at sites $0,1$. We may assume the $\varphi_j$ map into the $4$-dimensional local supports of $K_3(2)$. Extend scalars to $\bar k$.
+
+Applying $\alpha,\beta$ yields $\mathcal{A}\otimes\mathcal{B}$ with $\mathcal{A},\mathcal{B}\in(\bar k^2)^{\otimes 3}$, and $K_3(2)=(\varphi_2\otimes\varphi_3\otimes\varphi_4)(\mathcal{A}\otimes\mathcal{B})$. Since $K_3(2)$ has flattening rank $4$ at each site, each $\varphi_j$ is an invertible $4\times 4$ matrix.
+
+Every nonzero site-2 slice of $K_3(2)=\sum e_{ab}\otimes e_{bc}\otimes e_{ca}$ is permutation-equivalent to $\phi^T\otimes I_2$, of rank $2\rk\phi\ge 2$. This property is invariant under invertible local maps.
+
+On the other hand, $\det\mathcal{A}(\psi)$ is a binary quadratic form in $\psi\in(\bar k^2)^*$, so it has a nontrivial zero $\psi$. Likewise there is $\psi'\ne 0$ with $\det\mathcal{B}(\psi')=0$. The slice $\mathcal{A}(\psi)\otimes\mathcal{B}(\psi')$ of $\mathcal{A}\otimes\mathcal{B}$ along $\psi\otimes\psi'\ne 0$ has rank at most $1$. This is a contradiction.
+\end{proof}
+
+\begin{namedthm}[Theorem C1]\label{thm:C1}
+For every field $k$,
+\[
+\frac{\omega_k}{2(\omega_k-1)}\ \le\ R^*_k\ \le\ 1.
+\]
+In particular:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $R^*_k>\frac{3}{4}$ over every field, since $\omega_k<3$. So the graph metric of $K_{2,3}$, scaled, is not a spectral wire metric.
+\item $R^*_k>0.86455$ whenever $\omega_k<2.371552$~\cite{WXXZ}.
+\item $R^*_k>0.86460$ whenever $\omega_k<2.371339$~\cite{ADWXXZ}.
+\item $R^*_k=1$ if $\omega_k=2$.
+\end{itemize}
+\end{namedthm}
+
+\begin{proof}
+Let $F$ be a spectral point. By Theorem~A2(ii) and Lemma~5.1,
+\[
+C\ \ge\ d_{01}+\tfrac{2}{\omega_k}P,\qquad C\ \ge\ P.
+\]
+Take $\lambda=\frac{\omega_k}{2(\omega_k-1)}\in(\frac{3}{4},1]$. It is the solution of $\lambda=\frac{2\lambda}{\omega_k}+1-\lambda$. Then $\lambda$ times the first inequality plus $(1-\lambda)$ times the second gives $C\ge\lambda(d_{01}+P)$. Now apply~\eqref{eq:5.1}.
+
+For the numerical values, $\frac{\omega}{2(\omega-1)}=\frac{1}{2}+\frac{1}{2(\omega-1)}$ is decreasing in $\omega$. It equals $0.864550\ldots$ at $\omega=2.371552$ and $0.864607\ldots$ at $\omega=2.371339$.
+\end{proof}
+
+\noindent\emph{Operational reading.} Use a fraction $\lambda$ of the copies of $Y$ for the stabilizer protocol of Theorem~A1 (together with finite-extension descent and asymptotic overhead absorption over general fields), followed by conversion of the GHZ states into triangles at rate $2/\omega_k$. Use the remaining copies for Lemma~5.1.
+
+\subsection{The monomial barrier}\label{subsec:monomial}
+
+Write the standard monomials of the two tensors as
+\[
+X(Q)=\sum_{u,a,b,c\in[Q]}e_u\otimes e_u\otimes e_{(a,b)}\otimes e_{(b,c)}\otimes e_{(c,a)},\qquad Y(q)=\sum_{x,y\in[q]^3}e_x\otimes e_y\otimes\bigotimes_{j=2,3,4}e_{(x_j,y_j)}.
+\]
+A linear map is \emph{monomial} if it sends each standard basis vector to a scalar multiple of a standard basis vector or to $0$. A \emph{monomial simulation of $X(Q)$ by $Y(q)$ with overhead $L$} is an identity
+\[
+X(Q)=\sum_{\ell=1}^{L}\Bigl(\bigotimes_{i=0}^4\varphi_i^{(\ell)}\Bigr)Y(q),\qquad\varphi_i^{(\ell)}\ \text{monomial}.
+\]
+Equivalently, $X(Q)$ is a monomial restriction of $\langle L\rangle\otimes Y(q)$. Coefficients of the individual images may cancel.
+
+\begin{namedthm}[Theorem C2]\label{thm:C2}
+If $X(Q)$ has a monomial simulation by $Y(q)$ with overhead $L$, then
+\[
+Q^7\ \le\ q^6 L^3.
+\]
+Since $X(Q)^{\otimes n}=X(Q^n)$ and $Y(q)^{\otimes m}=Y(q^m)$ in the standard product bases, every asymptotic monomial scheme with overhead $L=2^{o(n)}$ has rate $R_{\mathrm{mon}}\le\frac{6}{7}\approx 0.8571$.
+\end{namedthm}
+
+\begin{proof}
+Each $\varphi_i^{(\ell)}$ induces a partial map $f_i^{(\ell)}$ on basis labels. Every monomial $(u,a,b,c)$ of $X(Q)$ has nonzero coefficient on the right side. So for some $\ell$ and some $(x,y)$ in the domain,
+\[
+f_0^{(\ell)}(x)=u,\quad f_1^{(\ell)}(y)=u,\quad f_2^{(\ell)}(x_2,y_2)=(a,b),\quad f_3^{(\ell)}(x_3,y_3)=(b,c),\quad f_4^{(\ell)}(x_4,y_4)=(c,a).
+\]
+Fix one such choice for each $(u,a,b,c)$. This is the only property used, so cancellations are irrelevant.
+
+Let $(U,A,B,C)$ be uniform on $[Q]^4$ and let $Z_j=(\ell,x_j,y_j)$ for $j=2,3,4$. Then $H(Z_j)\le\log L+2\log q$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $(A,B)$, $(B,C)$, $(C,A)$ are functions of $Z_2,Z_3,Z_4$ respectively.
+\item $U=f_0^{(\ell)}(x_2,x_3,x_4)$ is a function of $(Z_2,Z_3,Z_4)$.
+\item $H(Z_2\mid ABC)\le H(Z_2\mid AB)=H(Z_2)-H(AB)\le\log L+2\log q-2\log Q$, and likewise for $Z_3$, $Z_4$.
+\end{itemize}
+Therefore
+\[
+4\log Q=H(UABC)\le H(Z_2 Z_3 Z_4)\le H(ABC)+\sum_j H(Z_j\mid ABC)\le 3\log Q+3\bigl(\log L+2\log q-2\log Q\bigr).\qedhere
+\]
+\end{proof}
+
+\begin{nameddef}[Remarks 5.3]
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item The proof applies verbatim to monomial degenerations and to combinatorial degenerations in the standard basis. In each case every monomial of $X(Q)$ is the image of a monomial of the source under sitewise partial label maps.
+\item \emph{Separation.} $\frac{\omega}{2(\omega-1)}>\frac{6}{7}$ if and only if $\omega<\frac{12}{5}$. So Theorem~C1 exceeds every monomial scheme for every field with $\omega_k<2.4$, and in particular under~\cite{WXXZ}. The margin is small ($0.8645$ versus $0.8571$) and reflects the current upper bound on $\omega$. The scheme of Theorem~A1 escapes Theorem~C2 because its maps at sites $2,3,4$ are not monomial (Remark~3.1(i)). Any Salem--Spencer or Behrend thinning performed in the computational basis is subject to the $6/7$ cap.
+\item Routing is monomial, so $\frac{3}{4}\le R_{\mathrm{mon}}\le\frac{6}{7}$. We do not determine $R_{\mathrm{mon}}$.
+\end{enumerate}
+\end{nameddef}
+
+\section{Theorem D: operational LOCC versus SLOCC postselection}\label{sec:locc}
+
+A restriction $T\ge T'$ says that $T'$ is obtained from $T$ by local operations and classical communication with \emph{some} nonzero probability (SLOCC). The restriction preorder does not see the value of that probability. This section makes it quantitative. We prove one-shot converses for separable operations, exact (Theorem~D.1) and at fixed fidelity (Theorem~D.2), and apply them to $K_{2,3}(D)\to E_{01}(Q)\otimes K_3(Q)$ (Corollary~D.3). We then give normalized protocols with explicit success probabilities (Theorems~D.4 and~D.5). The outcome is that rate $3/4$ is the exact threshold for LOCC with subexponential postselection, while every rate below $\omega/(2(\omega-1))$ is attained by SLOCC ($R_{\mathrm{SLOCC}}=R^*_{\C}$) at an inverse-polynomial probability in the bond dimension (with an explicit exponent for Strassen's algorithm, and rate-dependent exponents in general; see Remark~6.6). We refer to these results collectively as Theorem~D.
+
+\paragraph{Conventions.}
+All Hilbert spaces are finite-dimensional. In this section graph tensors denote \emph{unit vectors}:
+\[
+E_{uv}(Q)=Q^{-1/2}\sum_{x\in[Q]}|x\rangle_u|x\rangle_v,\qquad \GHZ_S(g)=g^{-1/2}\sum_{x\in[g]}|x\rangle^{\otimes S},
+\]
+\[
+K_3(Q)=E_{23}(Q)\otimes E_{34}(Q)\otimes E_{24}(Q),\qquad K_{2,3}(D)=\bigotimes_{a\in\{0,1\}}\ \bigotimes_{j\in\{2,3,4\}}E_{aj}(D).
+\]
+Sites $0,1$ are the \emph{hubs} and $2,3,4$ the \emph{leaves}. Restriction is insensitive to normalization; probabilities are not. We write $\|\cdot\|_\infty$ for the operator norm, $\|\cdot\|_F$ for the Frobenius norm, $\|\cdot\|_q$ for Schatten norms, $S(\rho)=-\Tr\rho\ln\rho$, and $H_q(\rho)=(1-q)^{-1}\ln\Tr\rho^q$ with $H_\infty(\rho)=-\ln\|\rho\|_\infty$. The symbol $\omega$ is reserved for the exponent of matrix multiplication over $\C$, and $\zeta_d:=e^{2\pi i/d}$.
+
+\subsection{Setup and the exact converse}\label{subsec:locc-setup}
+
+Let $|\Phi\rangle\in\bigotimes_{i=1}^m\mathcal{H}_i$ be a unit vector with one-site marginals $\Phi_i$. Put $\Sigma_i:=\supp(\Phi_i)$, $d_i:=\dim\Sigma_i$ and $D_{\mathrm{in}}:=\prod_{i=1}^m d_i$; then $\Phi\in\bigotimes_i\Sigma_i$. Fix a bipartition $L\sqcup R=\{1,\dots,m\}$ into nonempty sets and let
+\[
+\sigma:=\sigma^{L|R}_{\max}(\Phi)=\|\Phi_L\|_\infty^{1/2}
+\]
+be the largest Schmidt coefficient of $\Phi$ across $L|R$. Equivalently, for all vectors $\xi_L\in\mathcal{H}_L$, $\xi_R\in\mathcal{H}_R$,
+\begin{equation}\tag{6.1}\label{eq:6.1}
+|\langle\xi_L\otimes\xi_R|\Phi\rangle|\le\sigma\,\|\xi_L\|\,\|\xi_R\|.
+\end{equation}
+
+A \emph{trace-nonincreasing separable operation} is a map
+\begin{equation}\tag{6.2}\label{eq:6.2}
+\Lambda(\rho)=\sum_\lambda K_\lambda\,\rho\,K_\lambda^\dagger,\qquad K_\lambda=\bigotimes_{i=1}^m K_{i,\lambda},\qquad \sum_\lambda K_\lambda^\dagger K_\lambda\le I,
+\end{equation}
+with arbitrary (rectangular, non-Hermitian) $K_{i,\lambda}:\mathcal{H}_i\to\mathcal{H}_i'$. Its success probability on $\Phi$ is $p_{\mathrm{succ}}=\Tr\Lambda(|\Phi\rangle\langle\Phi|)=\sum_\lambda p_\lambda$ with $p_\lambda:=\|K_\lambda\Phi\|^2$. Every success event of an LOCC protocol is of this form~\cite{CG19}. The scope of~\eqref{eq:6.2} is as follows.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Countable families.} The index set may be countably infinite; every argument below is termwise in $\lambda$.
+\item \textbf{Closure.} In finite dimension the cone of separable completely positive maps is closed, and by Carath\'eodory each element has a finite representation~\eqref{eq:6.2}. Limits of LOCC operations and success events of instruments with general outcome spaces are therefore covered.
+\item \textbf{Local ancillas.} A local ancilla in a pure state is an isometry $\mathcal{H}_i\to\mathcal{H}_i\otimes\mathcal{A}_i$ composed into $K_{i,\lambda}$. A mixed ancilla is a mixture of pure ones (equivalently, a purification held and discarded at the same site), and discarding refines the family while preserving product form. In all cases the resulting operators act on $\mathcal{H}_i$, so $\Sigma_i$ and $d_i$ are unchanged.
+\item \textbf{Randomness and catalysts.} Shared classical randomness is free, since separable operations form a convex set. Pre-shared entanglement is not free: it must be included in $\Phi$ and is counted in $d_i$ and $\sigma$.
+\end{itemize}
+
+Branches with $p_\lambda=0$ are discarded. For the retained branches define
+\[
+\widetilde K_{i,\lambda}:=K_{i,\lambda}|_{\Sigma_i},\qquad M_{i,\lambda}:=\widetilde K_{i,\lambda}\widetilde K_{i,\lambda}^\dagger,\qquad t_{i,\lambda}:=\Tr M_{i,\lambda},\qquad N_{i,\lambda}:=M_{i,\lambda}/t_{i,\lambda},\qquad T_\lambda:=\prod_{i=1}^m t_{i,\lambda}.
+\]
+If some $\widetilde K_{i,\lambda}$ vanished then $K_\lambda\Phi=0$, so $t_{i,\lambda}>0$ on retained branches. Compressing the inequality in~\eqref{eq:6.2} to $\bigotimes_i\Sigma_i$ and taking the trace gives the \emph{trace budget}
+\begin{equation}\tag{6.3}\label{eq:6.3}
+\sum_\lambda T_\lambda=\sum_\lambda\prod_{i=1}^m\Tr\big(\widetilde K_{i,\lambda}^\dagger\widetilde K_{i,\lambda}\big)\le D_{\mathrm{in}}.
+\end{equation}
+
+\begin{namedthm}[Theorem D.1 (exact separable converse)]\label{thm:D1}
+Let $\Phi$, $L\sqcup R$, $\sigma$, $D_{\mathrm{in}}$ be as above, and let $|\psi\rangle=|\alpha\rangle_L\otimes|\beta\rangle_R$ be a unit vector with one-site marginals $\rho_i$. If a trace-nonincreasing separable operation satisfies $\Lambda(|\Phi\rangle\langle\Phi|)=p_{\mathrm{succ}}|\psi\rangle\langle\psi|$ with $p_{\mathrm{succ}}>0$, then
+\begin{equation}\tag{6.4}\label{eq:6.4}
+p_{\mathrm{succ}}\le\min\Big(1,\ \sigma^2 D_{\mathrm{in}}\exp\Big(-\sum_{i=1}^m S(\rho_i)\Big)\Big)\le\min\Big(1,\ \sigma^2 D_{\mathrm{in}}\prod_{i=1}^m\|\rho_i\|_\infty\Big).
+\end{equation}
+In particular, if each $\rho_i$ is maximally mixed of rank $r_i$, then $p_{\mathrm{succ}}\le\min\big(1,\sigma^2 D_{\mathrm{in}}/\prod_i r_i\big)$.
+\end{namedthm}
+
+\begin{proof}
+Since $\sum_\lambda|K_\lambda\Phi\rangle\langle K_\lambda\Phi|=p_{\mathrm{succ}}|\psi\rangle\langle\psi|$ has rank one, each retained branch satisfies $K_\lambda\Phi=c_\lambda\psi$ with $|c_\lambda|^2=p_\lambda$. Fix such a branch and drop $\lambda$. For $S\in\{L,R\}$ write $\widetilde K_S=\bigotimes_{i\in S}\widetilde K_i$, $\psi_L=\alpha$, $\psi_R=\beta$.
+
+\emph{Step 1 (pseudoinverse).} Since $(\widetilde K_L\otimes\widetilde K_R)\Phi=c\,\alpha\otimes\beta$, we have $\alpha\in\ran\widetilde K_L$ and $\beta\in\ran\widetilde K_R$. Hence
+\begin{equation}\tag{6.5}\label{eq:6.5}
+\supp\rho_i\subseteq\ran\widetilde K_i=\supp M_i\quad\text{for all }i.
+\end{equation}
+Let $\widetilde K_S^+$ be the Moore--Penrose pseudoinverse. Then $P_S:=\widetilde K_S^+\widetilde K_S$ is the orthogonal projector onto $(\ker\widetilde K_S)^\perp$, and
+\[
+(P_L\otimes P_R)\Phi=c\,\widetilde K_L^+\alpha\otimes\widetilde K_R^+\beta=:\xi_L\otimes\xi_R.
+\]
+By~\eqref{eq:6.1}, $\|\xi_L\otimes\xi_R\|^2=\langle P_L\xi_L\otimes P_R\xi_R|\Phi\rangle\le\sigma\|\xi_L\|\|\xi_R\|$, so $\|\xi_L\otimes\xi_R\|\le\sigma$. Using $(A^+)^\dagger A^+=(AA^\dagger)^+$ and $(A\otimes B)^+=A^+\otimes B^+$,
+\begin{equation}\tag{6.6}\label{eq:6.6}
+p\ \langle\alpha|\textstyle\bigotimes_{i\in L}M_i^+|\alpha\rangle\ \langle\beta|\bigotimes_{i\in R}M_i^+|\beta\rangle\le\sigma^2.
+\end{equation}
+
+\emph{Step 2 (Jensen).} Let $M_i=\sum_j\mu_{i,j}|e_{i,j}\rangle\langle e_{i,j}|$ with $\mu_{i,j}>0$ be the spectral decomposition on $\supp M_i$. By~\eqref{eq:6.5}, $\pi_S(\mathbf{j}):=|\langle\bigotimes_{i\in S}e_{i,j_i}|\psi_S\rangle|^2$ is a probability distribution whose $i$-th marginal is $\langle e_{i,j}|\rho_i|e_{i,j}\rangle$. Convexity of $\exp$ gives
+\[
+\langle\psi_S|\textstyle\bigotimes_{i\in S}M_i^+|\psi_S\rangle=\mathbb{E}_{\pi_S}\exp\Big(-\sum_{i\in S}\ln\mu_{i,j_i}\Big)\ge\exp\Big(-\sum_{i\in S}\Tr\rho_i\ln M_i\Big),
+\]
+with $\ln M_i$ taken on $\supp M_i$. By~\eqref{eq:6.5} and Klein's inequality,
+\[
+-\Tr\rho_i\ln M_i=S(\rho_i)+D(\rho_i\|N_i)-\ln t_i\ \ge\ S(\rho_i)-\ln t_i.
+\]
+
+\emph{Step 3 (summation).} Inserting Step~2 into~\eqref{eq:6.6} gives $p_\lambda\le\sigma^2 T_\lambda\exp(-\sum_i S(\rho_i))$ on every retained branch. Summing over $\lambda$ with~\eqref{eq:6.3} gives the first bound in~\eqref{eq:6.4}; the second follows from $S(\rho_i)\ge-\ln\|\rho_i\|_\infty$.
+\end{proof}
+
+\begin{nameddef}[Remark 6.1 (general pure targets and mixed targets)]
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Non-product pure targets.} If $|\psi\rangle$ is an arbitrary pure state (not necessarily a product across $L|R$) with cut marginal $\psi_L=\Tr_R|\psi\rangle\langle\psi|$ and compact singular-value decomposition $X_\psi=U\Sigma V^\dagger$ ($\Tr\Sigma^2=1$, strictly positive $\Sigma$, distinct from $X=K\Phi$ in Lemma~6.2), write $N_L=\bigotimes_{i\in L}N_i$ and $N_R=\bigotimes_{i\in R}N_i$ on a retained exact branch ($p_\lambda=p$, $T_\lambda=T$, where $\supp\rho_i\subseteq\supp N_i$ as in~\eqref{eq:6.5}) and consider $g(z):=\Tr[V\Sigma^{1+z}U^\dagger N_L^{-z/2}X_\psi(N_R^{-z/2})^T]$ on $0\le\operatorname{Re} z\le 1$ (with powers taken on the respective supports, as in Lemma~6.2). Hilbert--Schmidt Cauchy--Schwarz gives $|g(i\eta)|\le 1$; at $\operatorname{Re} z=1$, the partial-isometry factorization of Lemma~6.2 and Schatten $1$--$\infty$ duality (with $\|\Sigma^{2+i\eta}\|_1=1$) give $|g(1+i\eta)|\le\sigma\sqrt{T/p}$. Hadamard's three-lines theorem yields $|g(\theta)|\le(\sigma\sqrt{T/p})^\theta$; since $g(0)=1$ and $\operatorname{Re} g'(0)=\frac{1}{2}\big(-S(\psi_L)-\sum_i\Tr(\rho_i\ln N_i)\big)=\frac{1}{2}\big(\sum_i(S(\rho_i)+D(\rho_i\|N_i))-S(\psi_L)\big)\ge\frac{1}{2}(\sum_i S(\rho_i)-S(\psi_L))$, differentiating at $\theta=0^+$ and summing over $\lambda$ with~\eqref{eq:6.3} yields $p_{\mathrm{succ}}\le\min\big(1,\,\sigma^2 D_{\mathrm{in}}\exp(S(\psi_L)-\sum_{i=1}^m S(\rho_i))\big)$. The term $S(\psi_L)$ is necessary (for $|\Phi\rangle=|\psi\rangle=E_{12}(d)$ it gives $1$) and vanishes for cut-product targets, recovering~\eqref{eq:6.4}.
+\item \emph{Mixed targets.} A bound in terms of output marginals alone fails for mixed targets. Local randomization prepares $\tfrac{1}{2}I_2\otimes\tfrac{1}{2}I_2$ from $|00\rangle$ with $p_{\mathrm{succ}}=1$, while $\sigma^2 D_{\mathrm{in}}\prod_i\|\rho_i\|_\infty=1/4$. The correct replacement measures the output against a pure reference vector and leaves the conditional output state otherwise arbitrary; this is Theorem~D.2.
+\end{itemize}
+\end{nameddef}
+
+\subsection{Fixed-fidelity converses}
+
+An \emph{EPR-network state} on a finite vertex set $S$ is a state
+\[
+|H\rangle=\bigotimes_{e\in H}|E_e(\chi_e)\rangle,
+\]
+where $H$ is a loopless multigraph on $S$ whose edges $e=\{i,i'\}$ carry bond dimensions $\chi_e\ge 1$. The vertex space is $V_i=\bigotimes_{e\in\partial i}\C^{\chi_e}$, with $\partial i$ the set of edges at $i$; the marginal at $i$ is maximally mixed of rank $r_i=\prod_{e\in\partial i}\chi_e$, and $\prod_{i\in S}r_i=\prod_{e\in H}\chi_e^2$. Multi-edges are allowed; hyperedges (GHZ factors) are not. These are the normalized graph tensors of Sections~\ref{sec:intro}--\ref{sec:thmC}; they are not stabilizer graph states.
+
+\begin{namedthm}[Theorem D.2 (fixed-fidelity separable converse)]\label{thm:D2}
+Let $\Phi$, $L\sqcup R$, $\sigma$, $D_{\mathrm{in}}$ be as in Section~\ref{subsec:locc-setup}. Let $\Lambda$ be any trace-nonincreasing separable operation with $p_{\mathrm{succ}}>0$, and put $\rho_{\mathrm{cond}}:=\Lambda(|\Phi\rangle\langle\Phi|)/p_{\mathrm{succ}}$. No assumption is made on $\rho_{\mathrm{cond}}$: it may be mixed, of full support, and entangled across $L|R$. Let $|\psi\rangle=|\alpha\rangle_L\otimes|\beta\rangle_R$ be a unit reference vector with one-site marginals $\rho_i$, let
+\[
+f:=\langle\psi|\rho_{\mathrm{cond}}|\psi\rangle\in[0,1]
+\]
+be the squared fidelity, and let $\kappa_{\max}:=\max(|L|,|R|)$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{3pt}
+\item \textbf{Universal bound.} One has
+\begin{equation}\tag{6.7}\label{eq:6.7}
+p_{\mathrm{succ}}\,f^{\kappa_{\max}}\le\sigma^2 D_{\mathrm{in}}\prod_{i=1}^m\|\rho_i\|_\infty.
+\end{equation}
+More generally, for every $\theta\in(0,1/\kappa_{\max}]$,
+\begin{equation}\tag{6.8}\label{eq:6.8}
+p_{\mathrm{succ}}\,f^{1/\theta}\le\sigma^2 D_{\mathrm{in}}\exp\Big(-\sum_{i=1}^m H_{q_i(\theta)}(\rho_i)\Big),\qquad q_i(\theta):=\big(1-\theta|S(i)|\big)^{-1},
+\end{equation}
+where $S(i)\in\{L,R\}$ is the side containing $i$ and $q_i=\infty$ if $\theta|S(i)|=1$.
+\item \textbf{EPR-network bound.} If $\alpha$ and $\beta$ are EPR-network states on $L$ and $R$ (possibly embedded in larger local spaces) with one-site marginal ranks $r_i$, then
+\begin{equation}\tag{6.9}\label{eq:6.9}
+p_{\mathrm{succ}}\,f^2\le\frac{\sigma^2 D_{\mathrm{in}}}{\prod_{i=1}^m r_i}.
+\end{equation}
+\end{enumerate}
+\end{namedthm}
+
+The proof rests on two lemmas. Fix a retained branch, drop $\lambda$, and put $X:=K\Phi=(\bigotimes_i\widetilde K_i)\Phi$, so that $\|X\|^2=p$ and $X\in\bigotimes_i\supp N_i$. Let $f_{\mathrm{br}}:=|\langle\psi|X\rangle|^2/p$ be the branch fidelity. For $\theta>0$ and $S\in\{L,R\}$ set
+\[
+\mathcal{B}_S(\theta):=\langle\psi_S|\textstyle\bigotimes_{i\in S}N_i^{\theta}|\psi_S\rangle,
+\]
+with the convention $0^\theta:=0$: powers of $N_i$ are taken on $\supp N_i$ and vanish on $\ker N_i$. The reference $\psi$ may have weight on $\ker N_i$; this only lowers $\mathcal{B}_S$.
+
+\begin{namedthm}[Lemma 6.2 (branch interpolation)]
+For every $\theta\in(0,1]$,
+\begin{equation}\tag{6.10}\label{eq:6.10}
+p\,f_{\mathrm{br}}^{1/\theta}\le\sigma^2\,T\,\big[\mathcal{B}_L(\theta)\,\mathcal{B}_R(\theta)\big]^{1/\theta}.
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+For $z\in\C$ let $N_i^{-z/2}:=\sum_{\nu}\nu^{-z/2}P_{i,\nu}$, the sum over the nonzero eigenvalues $\nu$ of $N_i$ with spectral projectors $P_{i,\nu}$, and
+\[
+X(z):=\Big(\bigotimes_{i=1}^m N_i^{-z/2}\Big)X.
+\]
+This is an entire vector-valued function. Since $0<\nu\le 1$, it is bounded on the strip $0\le\operatorname{Re} z\le 1$ by $\prod_i\nu_{i,\min}^{-1/2}\|X\|$, where $\nu_{i,\min}>0$ denotes the smallest nonzero eigenvalue of $N_i$. Fix unit vectors $\xi_L,\xi_R$ and let $g(z):=\langle\xi_L\otimes\xi_R|X(z)\rangle$.
+
+\emph{Line $\operatorname{Re} z=0$.} Each $N_i^{-i\eta/2}$ is unitary on $\supp N_i$ and $X\in\bigotimes_i\supp N_i$. So $|g(i\eta)|\le\|X(i\eta)\|=\sqrt{p}$.
+
+\emph{Line $\operatorname{Re} z=1$.} Since $N_i^{-z/2}=t_i^{z/2}M_i^{-z/2}$ on the support, $X(1+i\eta)=\sqrt{T}\,(\bigotimes_i W_i)\Phi$ with $W_i:=t_i^{i\eta/2}M_i^{-i\eta/2}M_i^{-1/2}\widetilde K_i$. Here $W_i W_i^\dagger$ is the projector onto $\supp M_i$, so $W_i$ is a partial isometry. By~\eqref{eq:6.1},
+\[
+|g(1+i\eta)|=\sqrt{T}\,|\langle W_L^\dagger\xi_L\otimes W_R^\dagger\xi_R|\Phi\rangle|\le\sqrt{T}\,\sigma.
+\]
+
+The boundary constants $\sqrt{p}$ and $\sigma\sqrt{T}$ are positive. Hadamard's three-lines theorem~\cite[App.\ to~IX.4]{RS75} gives $|g(\theta)|\le p^{(1-\theta)/2}(\sigma\sqrt{T})^\theta$ for all unit $\xi_L,\xi_R$. Finally $X=(\bigotimes_i N_i^{\theta/2})X(\theta)$, so
+\[
+|\langle\psi|X\rangle|=\big|\big\langle\big(\textstyle\bigotimes_{i\in L}N_i^{\theta/2}\alpha\big)\otimes\big(\bigotimes_{i\in R}N_i^{\theta/2}\beta\big)\big|X(\theta)\big\rangle\big|\le\big[\mathcal{B}_L(\theta)\mathcal{B}_R(\theta)\big]^{1/2}p^{(1-\theta)/2}(\sigma\sqrt{T})^\theta.
+\]
+Squaring, dividing by $p^{1-\theta}$ and raising to the power $1/\theta$ gives~\eqref{eq:6.10}.
+\end{proof}
+
+\begin{namedthm}[Lemma 6.3 (EPR-network moment lemma)]
+Let $|H\rangle$ be an EPR-network state on $S$ with one-site ranks $r_i$. For arbitrary operators $A_i$ on the vertex spaces $V_i$,
+\begin{equation}\tag{6.11}\label{eq:6.11}
+\Big|\langle H|\bigotimes_{i\in S}A_i|H\rangle\Big|\le\prod_{i\in S}r_i^{-1/2}\ \prod_{i\in S}\|A_i\|_F.
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+Write $z_e=(x_e,y_e)\in[\chi_e]^2$ and $a_i(z_{\partial i}):=\langle x_{\partial i}|A_i|y_{\partial i}\rangle$, so that $\|a_i\|_{\ell^2}=\|A_i\|_F$. Expanding,
+\[
+\langle H|\textstyle\bigotimes_i A_i|H\rangle=\prod_e\chi_e^{-1}\sum_{z}\prod_{i\in S}a_i(z_{\partial i}),\qquad\prod_e\chi_e^{-1}=\prod_i r_i^{-1/2}.
+\]
+Each index $z_e$ occurs in exactly two factors. We claim $|\sum_z\prod_i a_i|\le\prod_i\|a_i\|_{\ell^2}$, by induction on the number of edges; with no edges it is trivial. Pick an edge $e=\{i,i'\}$. Cauchy--Schwarz in $z_e$ at fixed remaining indices gives $|\sum_{z_e}a_i a_{i'}|\le a_i' a_{i'}'$, where $a_i':=(\sum_{z_e}|a_i|^2)^{1/2}$ no longer depends on $z_e$ and $\|a_i'\|_{\ell^2}=\|a_i\|_{\ell^2}$. Replacing the other factors by their moduli reduces the claim to the multigraph $H-e$ with the same norms.
+\end{proof}
+
+Positivity of the $A_i$ is not used. Inequality~\eqref{eq:6.11} is a special case of Finner's generalized H\"older inequality~\cite{Fin92}, which we cite as background only. Equality holds for $A_i=I$.
+
+\begin{proof}[Proof of Theorem~D.2]
+For each retained branch let $f_\lambda$ be its branch fidelity. Since $\psi$ is pure, $p_{\mathrm{succ}}f=\sum_\lambda|\langle\psi|K_\lambda\Phi\rangle|^2=\sum_\lambda p_\lambda f_\lambda$. For $\theta\in(0,1]$, convexity of $x\mapsto x^{1/\theta}$ gives
+\begin{equation}\tag{6.12}\label{eq:6.12}
+p_{\mathrm{succ}}f^{1/\theta}\le\sum_\lambda p_\lambda f_\lambda^{1/\theta}.
+\end{equation}
+
+\emph{(a)} Fix a branch, a side $S$ with $|S|=\ell$, and $\theta\le 1/\ell$. Let $\{e_{i,j}\}_j$ be an orthonormal eigenbasis of $N_i$ on the whole local space with eigenvalues $\nu_{i,j}\in[0,1]$, and $\pi_S(\mathbf{j}):=|\langle\bigotimes_{i\in S}e_{i,j_i}|\psi_S\rangle|^2$. By H\"older's inequality with $\ell$ factors, then the Schatten--H\"older inequality with exponents $q_i$ and $1/(\theta\ell)$,
+\[
+\mathcal{B}_S(\theta)=\mathbb{E}_{\pi_S}\prod_{i\in S}\nu_{i,j_i}^{\theta}\le\prod_{i\in S}\big(\Tr\rho_i N_i^{\theta\ell}\big)^{1/\ell}\le\prod_{i\in S}\|\rho_i\|_{q_i}^{1/\ell},
+\]
+because $\|N_i^{\theta\ell}\|_{1/(\theta\ell)}=(\Tr N_i)^{\theta\ell}=1$. Since $\|\rho\|_q=\exp(-\theta\ell H_q(\rho))$ for $q=(1-\theta\ell)^{-1}$, we get $\mathcal{B}_S(\theta)^{1/\theta}\le\exp(-\sum_{i\in S}H_{q_i}(\rho_i))$. For $\theta\le 1/\kappa_{\max}$ this applies to both sides. Then~\eqref{eq:6.10}, \eqref{eq:6.12} and~\eqref{eq:6.3} give~\eqref{eq:6.8}, and~\eqref{eq:6.7} follows at $\theta=1/\kappa_{\max}$ from $H_q\ge H_\infty$.
+
+\emph{(b)} Let $\Pi_i$ be the projector onto the local support of the target at site $i$, identified with the vertex space $V_i$. Since $\psi_S=(\bigotimes_{i\in S}\Pi_i)\psi_S$, Lemma~6.3 with $A_i:=\Pi_i N_i^{1/2}\Pi_i$ gives $\mathcal{B}_S(1/2)\le\prod_{i\in S}r_i^{-1/2}\prod_{i\in S}\|A_i\|_F$. Moreover $N_i^{1/2}\Pi_i N_i^{1/2}\le N_i$ and $\Pi_i\ge 0$, so
+\[
+\|A_i\|_F^2=\Tr\big(\Pi_i N_i^{1/2}\Pi_i N_i^{1/2}\big)\le\Tr(\Pi_i N_i)\le 1.
+\]
+Hence $[\mathcal{B}_L(1/2)\mathcal{B}_R(1/2)]^2\le\prod_i r_i^{-1}$ on every branch, and~\eqref{eq:6.10} at $\theta=1/2$, \eqref{eq:6.12} and~\eqref{eq:6.3} give~\eqref{eq:6.9}.
+\end{proof}
+
+\begin{nameddef}[Remark 6.4]
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Sharpness of $\kappa_{\max}$ (for $\kappa_{\max}\ge 2$).} When $\kappa_{\max}=|R|\ge 2$, let $\Phi=|0\rangle^{\otimes m}$, $\Lambda=\mathrm{id}$, and $\psi=|0\rangle^{\otimes L}\otimes\GHZ_R(r)$. Then $p_{\mathrm{succ}}=1$, $f=1/r$, $\sigma^2 D_{\mathrm{in}}=1$ and $\prod_i\|\rho_i\|_\infty=r^{-\kappa_{\max}}$, so~\eqref{eq:6.7} is an equality. The exponent $\kappa_{\max}$ is therefore optimal over all targets with given $(|L|,|R|)$ whenever $\kappa_{\max}\ge 2$ (when $|L|=|R|=1$, any $L|R$-product target is a pure product state with $\|\rho_i\|_\infty=1$ and $\sigma^2 D_{\mathrm{in}}\ge 1$, making the bound trivial); it is not optimal for every target, as~(b) shows.
+\item \textbf{Why two-party edges.} In Lemma~6.3 each summation index is shared by exactly two factors, which is what Cauchy--Schwarz needs. A GHZ hyperedge places an index in three factors and forces exponent $3$, as in~\eqref{eq:6.7} and Theorem~D.4 below.
+\item \textbf{Exact case.} At $f=1$, \eqref{eq:6.9} reduces to the flat-marginal case of Theorem~D.1 and~\eqref{eq:6.7} to its $\|\cdot\|_\infty$ form. Although these isolated endpoint inequalities do not generally imply the entropy bound~\eqref{eq:6.4}, taking $\theta\downarrow 0$ in the full R\'enyi family~\eqref{eq:6.8} sends $q_i(\theta)\downarrow 1$ and $H_{q_i(\theta)}(\rho_i)\to S(\rho_i)$, recovering~\eqref{eq:6.4}.
+\end{itemize}
+\end{nameddef}
+
+\subsection{Strong converse and deterministic fidelity for \texorpdfstring{$K_{2,3}(D)\to E_{01}(Q)\otimes K_3(Q)$}{K\_\{2,3\}(D) -> E\_\{01\}(Q) x K\_3(Q)}}
+
+We use four standard deterministic LOCC primitives.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{(P1) Truncation.} $\GHZ_S(g)\to\GHZ_S(g')$ for $g'\le g$, and in particular $E_{uv}(D)\to E_{uv}(D')$ for $D'\le D$. One site measures with $\{g'^{-1/2}P_j\}_{j\in\Z_g}$, where $P_j$ projects onto the cyclic window $\{j,\dots,j+g'-1\}$, and broadcasts $j$; all sites relabel $x\mapsto x-j$. Each outcome has probability $1/g$ and yields $\GHZ_S(g')$ exactly.
+\item \textbf{(P2) Splitting.} $E_{uv}(D_1 D_2)=E_{uv}(D_1)\otimes E_{uv}(D_2)$ up to relabelling.
+\item \textbf{(P3) Swapping.} $E_{iu}(c)\otimes E_{ui'}(c)\to E_{ii'}(c)$ by a generalized Bell measurement at $u$ and a Weyl correction at $i'$.
+\item \textbf{(P4) Hub-GHZ.} $E_{u2}(c)\otimes E_{u3}(c)\otimes E_{u4}(c)\to\GHZ_{234}(c)$ by preparing $\GHZ(c)$ at $u$ and teleporting its three shares.
+\end{itemize}
+
+We consider families of operations on $K_{2,3}(D)$ with targets $E_{01}(Q)\otimes K_3(Q)$, $Q=Q(D)\ge D^{r-o(1)}$, as $D\to\infty$. Define four rates, each the supremum of achievable $r$:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rate & Class & Success probability & Squared fidelity \\
+\midrule
+$R_{\mathrm{LOCC,det}}$ & LOCC & $p_{\mathrm{succ}}=1$ & $f=1$ \\
+$R_{\mathrm{LOCC,subexp\text{-}post}}$ & LOCC & $p_{\mathrm{succ}}\ge D^{-o(1)}$ & $f=1$ \\
+$R_{\mathrm{SEP,fixed\text{-}fid}}$ & separable & $p_{\mathrm{succ}}\ge D^{-o(1)}$ & $\liminf f>0$ \\
+$R_{\mathrm{SLOCC}}$ & LOCC & $p_{\mathrm{succ}}>0$ & $f=1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last is the restriction rate $R_{\mathrm{SLOCC}}=R^*_{\C}$. If $D=d_0^{\,n}$ is the bond dimension of $n$ copies of $K_{2,3}(d_0)$, then $D^{-o(1)}=d_0^{-o(n)}$ is subexponential in $n$ and $D^{-c}$ is exponential in $n$.
+
+\begin{namedthm}[Corollary D.3]\label{cor:D3}
+Let $\Lambda$ be a trace-nonincreasing separable operation on $K_{2,3}(D)$ with success probability $p_{\mathrm{succ}}>0$, and let $f$ be the squared fidelity of its conditional output with $E_{01}(Q)\otimes K_3(Q)$. Then
+\begin{equation}\tag{6.13}\label{eq:6.13}
+p_{\mathrm{succ}}\,f^2\le\frac{D^6}{Q^8}.
+\end{equation}
+Consequently, for $Q=D^{r+o(1)}$ with $r=3/4+\delta$, $\delta>0$:
+\begin{enumerate}\renewcommand{\labelenumi}{\arabic{enumi}.}\setlength{\itemsep}{2pt}
+\item \emph{(Strong converse.)} If $f\ge 1-\varepsilon>0$, then $p_{\mathrm{succ}}\le(1-\varepsilon)^{-2}D^{-8\delta+o(1)}$, which is exponentially small in $n$ when $D=d_0^{\,n}$.
+\item \emph{(Deterministic fidelity.)} If $p_{\mathrm{succ}}=1$, or more generally $p_{\mathrm{succ}}\ge D^{-o(1)}$, then $f\le D^{3-4r+o(1)}$. This is attained: the optimal deterministic squared fidelity is
+\[
+F^{\mathrm{opt}}_{\det}(D,Q)=D^{3-4r+o(1)},
+\]
+for LOCC and for separable operations alike.
+\item \emph{(Rates.)} $R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=3/4$.
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+Take $L=\{0,1\}$, $R=\{2,3,4\}$. All six edges of $K_{2,3}(D)$ cross the cut, so the Schmidt spectrum is flat of rank $D^6$ and $\sigma^2=D^{-6}$. The local supports have dimensions $D^3,D^3,D^2,D^2,D^2$, so $D_{\mathrm{in}}=D^{12}$. The target is a product of EPR-network states on $L$ and $R$ with ranks $Q,Q,Q^2,Q^2,Q^2$, so $\prod_i r_i=Q^8$. Theorem~D.2(b) gives~\eqref{eq:6.13}; (1) and the upper bound in~(2) follow.
+
+\emph{Achievability in~(2).} Let $c:=\lfloor D^{1/8}\rfloor$ and $Q_0:=c^6=D^{3/4-o(1)}$. Truncate each input edge to $E(c^8)=E(c^2)\otimes E(c^3)\otimes E(c^3)$ by~(P1), (P2). At each leaf $j$, swap the two $E(c^2)$ factors to obtain $E_{01}(c^2)$; the three leaves together give $E_{01}(Q_0)$. At each hub $a$, swap $E(c^3)$ factors pairwise to obtain $K_3(c^3)$; the two hubs together give $K_3(Q_0)$. Each input edge $\{a,j\}$ carries one $E(c^2)$ and two $E(c^3)$ factors (one for each triangle edge at $j$), which is exactly $c^8\le D$. This prepares $E_{01}(Q_0)\otimes K_3(Q_0)$ deterministically. Setting $Q':=\min(Q,Q_0)$ (truncating by~(P1) if $Q_0>Q$, which handles the endpoint $r=3/4$ cleanly, and embedding $[Q']\subset[Q]$), each of the four target edges has overlap $\langle E(Q')|E(Q)\rangle=(Q'/Q)^{1/2}$, giving squared overlap
+\[
+f=(Q'/Q)^4=D^{\min(0,\,3-4r)+o(1)}=D^{3-4r+o(1)}\qquad(r\ge 3/4).
+\]
+Here $f=\langle\psi|\rho|\psi\rangle$ is the \emph{squared} overlap; in terms of the root fidelity $\sqrt{f}$ the exponent is $(3-4r)/2$.
+
+\emph{(3)} The same routing with $Q=Q_0$ gives $R_{\mathrm{LOCC,det}}\ge 3/4$. By inclusion of the operation classes, $R_{\mathrm{LOCC,det}}\le\allowbreak R_{\mathrm{LOCC,subexp\text{-}post}}\le\allowbreak R_{\mathrm{SEP,fixed\text{-}fid}}$ (and separately $R_{\mathrm{LOCC,subexp\text{-}post}}\le R_{\mathrm{SLOCC}}$, while $R_{\mathrm{SEP,fixed\text{-}fid}}$ and $R_{\mathrm{SLOCC}}$ are incomparable by definition). Equation~\eqref{eq:6.13} with $p_{\mathrm{succ}}\ge D^{-o(1)}$ and $\liminf f>0$ forces $6-8r\ge 0$, giving $R_{\mathrm{SEP,fixed\text{-}fid}}\le 3/4$.
+\end{proof}
+
+\subsection{A normalized stabilizer protocol and an explicit Strassen certificate}
+
+A set $G\subset\Z_d^2$ is \emph{3-AP-free} if $g+g''=2g'$ with $g,g',g''\in G$ implies $g=g'=g''$. For odd $d$ we write $u/2:=2^{-1}u\in\Z_d$.
+
+\begin{namedthm}[Theorem D.4 (normalized simultaneous protocol)]\label{thm:D4}
+Let $d\ge 3$ be odd and $G\subset\Z_d^2$ be nonempty and 3-AP-free. There is a one-way LOCC protocol with postselection that converts $K_{2,3}(d)$ into $E_{01}(d)\otimes\GHZ_{234}(|G|)$ with fidelity $1$ and success probability exactly
+\begin{equation}\tag{6.14}\label{eq:6.14}
+p_{\mathrm{succ}}=\frac{|G|}{d^4}.
+\end{equation}
+It consists of a complete projective measurement at each hub, one classical message from the hubs to leaves $3,4$, a local unitary at each of these leaves, and a local filter at each leaf (requiring no quantum or classical feedback to the hubs; heralding joint filter success across the three leaves is classical postselection). Conversely, every separable operation with conditional squared fidelity $f$ to this target satisfies
+\begin{equation}\tag{6.15}\label{eq:6.15}
+p_{\mathrm{succ}}\,f^3\le\frac{d^4}{|G|^3}.
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+Write the hub-$a$ register as $|x_2,x_3,x_4\rangle_a$ (ordered by leaf) and the leaf-$j$ register as $|x,x'\rangle_j$ (ordered by hub), so that
+\[
+K_{2,3}(d)=d^{-3}\sum_{\mathbf{x},\mathbf{x}'\in\Z_d^3}|\mathbf{x}\rangle_0|\mathbf{x}'\rangle_1|x_2,x_2'\rangle_2|x_3,x_3'\rangle_3|x_4,x_4'\rangle_4.
+\]
+
+\emph{Step 1 (Fourier-phase syndrome measurement).} For $u,s,\ell\in\Z_d$ let
+\[
+|c_{u;s,\ell}\rangle:=d^{-1/2}\sum_{y\in\Z_d}\zeta_d^{\ell y}\,|y+u,\ y,\ y+u/2+s\rangle.
+\]
+The register triple determines $(u,y,s)$, and the sum over $y$ of $\zeta_d^{(\ell'-\ell)y}$ is $d\,\delta_{\ell\ell'}$. So these $d^3$ vectors form an orthonormal basis of $\C^{d^3}$. Each hub measures with $\Gamma_{s,\ell}:=\sum_u|u\rangle\langle c_{u;s,\ell}|$, for which $\sum_{s,\ell}\Gamma_{s,\ell}^\dagger\Gamma_{s,\ell}=I$, and retains a register $|u\rangle$. For outcomes $(s_0,\ell_0)$ at hub $0$ and $(s_1,\ell_1)$ at hub $1$ the unnormalized post-measurement vector is
+\[
+d^{-4}\sum_{u_0,u_1,y_0,y_1}\zeta_d^{-\ell_0 y_0-\ell_1 y_1}|u_0\rangle_0|u_1\rangle_1\,|y_0+u_0,\ y_1+u_1\rangle_2\,|y_0,y_1\rangle_3\,|y_0+\tfrac{u_0}{2}+s_0,\ y_1+\tfrac{u_1}{2}+s_1\rangle_4.
+\]
+Its $d^4$ terms are orthonormal, so each of the $d^4$ syndrome pairs occurs with probability $d^{-4}$.
+
+\emph{Step 2 (one-way correction).} The hubs send $(s_0,\ell_0,s_1,\ell_1)$ to leaves $3$ and $4$. Leaf $4$ applies the shift $|x,x'\rangle\mapsto|x-s_0,x'-s_1\rangle$ and leaf $3$ the diagonal phase $|x,x'\rangle\mapsto\zeta_d^{\ell_0 x+\ell_1 x'}|x,x'\rangle$. Every outcome is mapped to the same unit vector
+\[
+|\Omega_d\rangle:=d^{-2}\sum_{u_0,u_1,y_0,y_1}|u_0\rangle_0|u_1\rangle_1\,|y_0+u_0,\ y_1+u_1\rangle_2\,|y_0,y_1\rangle_3\,|y_0+\tfrac{u_0}{2},\ y_1+\tfrac{u_1}{2}\rangle_4.
+\]
+
+\emph{Step 3 (coisometric filters).} Define $W_2,W_3,W_4:\C^{d^2}\to\C^{|G|}$ by their rows, for $g=(v,w)\in G$:
+\[
+\langle g|W_2=\langle g|W_3=d^{-1/2}\sum_x\zeta_d^{wx}\langle x,x+v|,\qquad\langle g|W_4=d^{-1/2}\sum_x\zeta_d^{-2wx}\langle x,x+v|.
+\]
+The rows are orthonormal (for $W_4$ because $2$ is a unit in $\Z_d$). Hence $W_j W_j^\dagger=I_{|G|}$ and $W_j^\dagger W_j\le I_{d^2}$: the $W_j$ are coisometries, and $\{W_j,(I-W_j^\dagger W_j)^{1/2}\}$ is a local instrument. Postselect on the first outcome at all three leaves. For $g_j=(v_j,w_j)\in G$ and $\Delta:=u_1-u_0$, the amplitude $\langle u_0,u_1;g_2,g_3,g_4|(I\otimes W_2\otimes W_3\otimes W_4)|\Omega_d\rangle$ equals
+\[
+d^{-7/2}\sum_{y_0,y_1}\zeta_d^{\,w_2(y_0+u_0)+w_3 y_0-2w_4(y_0+u_0/2)}\,\Ind\big[y_1-y_0=v_3,\ v_2=v_3+\Delta,\ v_4=v_3+\Delta/2\big].
+\]
+The sum over $y_0$ gives $d\,\zeta_d^{(w_2-w_4)u_0}\Ind[w_2+w_3=2w_4]$, and the constraints give $v_2+v_3=2v_4$. So the amplitude vanishes unless $g_2+g_3=2g_4$. By 3-AP-freeness, $g_2=g_3=g_4=:g$; then $\Delta=0$, the residual phase is $1$, and the amplitude is $d^{-5/2}$. Therefore
+\[
+(I_{01}\otimes W_2\otimes W_3\otimes W_4)|\Omega_d\rangle=d^{-5/2}\sum_{u\in\Z_d}\sum_{g\in G}|u,u\rangle_{01}|g,g,g\rangle_{234}=\Big(\frac{|G|}{d^4}\Big)^{1/2}E_{01}(d)\otimes\GHZ_{234}(|G|).
+\]
+Since Steps~1--2 reach $\Omega_d$ with probability $1$, this proves~\eqref{eq:6.14} with fidelity $1$.
+
+\emph{Converse.} Apply Theorem~D.2(a) with $L=\{0,1\}$, $R=\{2,3,4\}$, $\kappa_{\max}=3$: $\sigma^2 D_{\mathrm{in}}=d^6$ and $\prod_i\|\rho_i\|_\infty=d^{-2}|G|^{-3}$.
+\end{proof}
+
+\begin{nameddef}[Remark 6.5 (collective execution and optimality)]
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Behrend sets.} By Behrend's construction~\cite{Beh46} there is a progression-free $B\subset[0,d/2)\cap\Z$ with $|B|=d^{1-o(1)}$. Since $x+x''$ and $2x'$ lie in $[0,d)$ for $x,x',x''\in B$, no wrap-around occurs, and $G=B\times B\subset\Z_d^2$ is 3-AP-free with $|G|=d^{2-o(1)}$.
+\item \textbf{Collective, not fixed-block copy-wise.} Tensoring $n$ copies of the protocol for a fixed finite $d$ gives only $|G|^n=D^{2-c}$ with a constant $c>0$. Achieving $|G|=D^{2-o(1)}$ requires a growing block modulus, for instance running collectively on $\Z_D$ (or on $\Z_{D-1}$ after truncating $D\to D-1$ by~(P1) when $D$ is even).
+\item \textbf{Leading-order optimality.} With $|G|=d^{2-o(1)}$, \eqref{eq:6.14} gives $p_{\mathrm{succ}}=d^{-2-o(1)}$ at $f=1$, and~\eqref{eq:6.15} gives $p_{\mathrm{succ}}\le d^{-2+o(1)}$. The ratio of the two sides is $(|G|/d^2)^4$.
+\item \textbf{Intermediate GHZ dimensions.} For asymptotic targets $E_{01}(D^{1-o(1)})\otimes\GHZ_{234}(D^{\gamma-o(1)})$ with $4/3<\gamma<2$, set $t=(3\gamma-4)/2\in(0,1)$, choose the largest odd integer $a\le D^t$, let $b:=\lfloor D/a\rfloor$ and $c:=\lfloor b^{1/3}\rfloor$, and truncate $K_{2,3}(D)\to K_{2,3}(a)\otimes K_{2,3}(c^3)$ by~(P1)--(P2) (which handles arbitrary large $D$, including prime $D$, with $ac^3=D^{1-o(1)}$). Run Theorem~D.4 on $K_{2,3}(a)$ to obtain $E_{01}(a)\otimes\GHZ_{234}(a^{2-o(1)})$ with probability $a^{-2-o(1)}=D^{4-3\gamma-o(1)}$. On $K_{2,3}(c^3)$, split each edge as $E(c)\otimes E(c^2)$, swap $E(c)$ through each of the three leaves by~(P3) to produce $E_{01}(c^3)$, and teleport $\GHZ_{234}(c^2)$ through each of the two hubs by~(P4) to produce $\GHZ_{234}(c^4)$ deterministically. The product output is $E_{01}(ac^3)\otimes\GHZ_{234}(a^{2-o(1)}c^4)=E_{01}(D^{1-o(1)})\otimes\GHZ_{234}(D^{\gamma-o(1)})$ with $p_{\mathrm{succ}}=D^{4-3\gamma-o(1)}$, matching the Theorem~D.2(a) converse $p_{\mathrm{succ}}f^3\le D^6/((ac^3)^2 g^3)=D^{4-3\gamma+o(1)}$ (generalizing~\eqref{eq:6.15} to EPR dimension $ac^3$) at $f=1$ across the closed asymptotic rate interval $\gamma\in[4/3,2]$. \emph{(Finite-size endpoint caveat: at any finite $d>1$, exact conversion to $E_{01}(d)\otimes\GHZ_{234}(d^2)$ has $p_{\mathrm{succ}}=0$: any product branch $(A_0\otimes A_1\otimes A_2\otimes A_3\otimes A_4)K_{2,3}(d)$ achieving marginal rank $d^2$ on each leaf $2,3,4$ must have invertible $A_2,A_3,A_4$ on $\C^{d^2}$ and $\rk(A_0),\rk(A_1)\ge d$, so across $01|234$ the output has Schmidt rank $\rk(A_0)\rk(A_1)\ge d^2>1$, contradicting a product state across $01|234$. Matching therefore holds at $g=d^{2-o(1)}$, not exact $g=d^2$.)}
+\end{itemize}
+\end{nameddef}
+
+\begin{namedthm}[Theorem D.5 (normalized composition, Strassen certificate, phase transition)]\label{thm:D5}
+Let $h\ge 2$ and suppose the $h\times h$ matrix multiplication tensor has an exact decomposition of rank $\mathsf{R}$,
+\[
+\sum_{l=1}^{\mathsf{R}}\alpha_l\otimes\beta_l\otimes\gamma_l=\sum_{i,j,k\in[h]}e_{ij}\otimes e_{jk}\otimes e_{ki}=h^{3/2}K_3(h).
+\]
+Put $\mathsf{B}_2:=\sum_l|\alpha_l\rangle\langle l|$, $\mathsf{B}_3:=\sum_l|\beta_l\rangle\langle l|$, $\mathsf{B}_4:=\sum_l|\gamma_l\rangle\langle l|$, $b_j:=\|\mathsf{B}_j\|_\infty$, $F_j:=\mathsf{B}_j/b_j$ and $\tau:=\log_h\mathsf{R}$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{3pt}
+\item \textbf{Normalized block multiplication.} The contractions $F_2\otimes F_3\otimes F_4$ convert $\GHZ_{234}(\mathsf{R})$ into $K_3(h)$ with fidelity $1$ and success probability exactly
+\begin{equation}\tag{6.16}\label{eq:6.16}
+q_h=\frac{h^3}{\mathsf{R}\,b_2^2\,b_3^2\,b_4^2}.
+\end{equation}
+\item \textbf{Composition.} For every $0\le r<\dfrac{\tau}{2(\tau-1)}$ there are LOCC protocols with postselection converting $K_{2,3}(D)$ into $E_{01}(Q)\otimes K_3(Q)$, $Q\ge D^{r}$, for all large $D$, with fidelity $1$ and
+\begin{equation}\tag{6.17}\label{eq:6.17}
+p_{\mathrm{succ}}\ge D^{-2t-(2t/\tau)\log_h(1/q_h)-o(1)}\quad\text{for every fixed }t>r\text{ sufficiently close to }r.
+\end{equation}
+\item \textbf{Strassen certificate.} For Strassen's decomposition ($h=2$, $\mathsf{R}=7$) one has $b_2^2=b_3^2=b_4^2=5$ and $q_2=8/875$. Hence every rate
+\[
+r<\frac{\log_2 7}{2(\log_2 7-1)}\approx 0.7766\quad(>3/4)
+\]
+is achieved exactly with $p_{\mathrm{succ}}\ge D^{-5.301-o(1)}$.
+\item \textbf{Phase transition.}
+\begin{equation}\tag{6.18}\label{eq:6.18}
+R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\frac{3}{4}\ <\ \frac{\omega}{2(\omega-1)}\ \le\ R_{\mathrm{SLOCC}},
+\end{equation}
+with $\omega/(2(\omega-1))>0.86455$ by $\omega<2.371552$~\cite{WXXZ} (and $>0.86460$ by $\omega<2.371339$~\cite{ADWXXZ}).
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+\emph{(i)} $(\mathsf{B}_2\otimes\mathsf{B}_3\otimes\mathsf{B}_4)\sqrt{\mathsf{R}}\,\GHZ(\mathsf{R})=h^{3/2}K_3(h)$. So $(F_2\otimes F_3\otimes F_4)\GHZ(\mathsf{R})$ is $K_3(h)$ times $h^{3/2}/(\sqrt{\mathsf{R}}\,b_2 b_3 b_4)$, and each $F_j$ is a contraction, completed to a local instrument by $(I-F_j^\dagger F_j)^{1/2}$.
+
+\emph{(ii)} Fix $t\in(r,1)$. Let $d$ be the largest odd integer $\le D^t$ and $d':=\lfloor D/d\rfloor$, and truncate $K_{2,3}(D)\to K_{2,3}(d)\otimes K_{2,3}(d')$ by~(P1), (P2).
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item On the first factor run Theorem~D.4 with a Behrend set, obtaining $E_{01}(d)\otimes\GHZ_{234}(|G|)$ with probability $|G|/d^4=D^{-2t-o(1)}$.
+\item For large $D$ we have $|G|\ge\mathsf{R}$, so $s:=\lfloor\log_{\mathsf{R}}|G|\rfloor\ge 1$. Truncate $\GHZ(|G|)\to\GHZ(\mathsf{R}^s)=\GHZ(\mathsf{R})^{\otimes s}$ by~(P1) and apply $F_2^{\otimes s}\otimes F_3^{\otimes s}\otimes F_4^{\otimes s}$, a product of contractions. By~(i) this yields $K_3(h^s)$ with probability $q_h^s\ge D^{-(2t/\tau)\log_h(1/q_h)}$, and $h^s\ge|G|^{1/\tau}/h=D^{2t/\tau-o(1)}$.
+\item On the second factor, with $c:=\lfloor\sqrt{d'}\rfloor$, each hub swaps $E(c)$ factors pairwise by~(P3) to produce $K_3(c)$; the two hubs give $K_3(c^2)$ deterministically, with $c^2=D^{1-t-o(1)}$.
+\end{itemize}
+The output is $E_{01}(d)\otimes K_3(h^s c^2)$ with $d\ge D^r$ and $h^s c^2=D^{2t/\tau+1-t-o(1)}$. This exceeds $D^r$ for large $D$ provided $2t/\tau+1-t>r$, which holds for $t$ close to $r$ because $r<\tau/(2(\tau-1))$ is equivalent to $2r/\tau+1-2r>0$. A final truncation by~(P1) gives the target exactly.
+
+\emph{(iii)} In the bases $(e_{11},e_{12},e_{21},e_{22})$, Strassen's seven products~\cite{Str69} correspond to the following vectors.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$l$ & $\alpha_l$ & $\beta_l$ & $\gamma_l$ \\
+\midrule
+$1$ & $(1,0,0,1)$ & $(1,0,0,1)$ & $(1,0,0,1)$ \\
+$2$ & $(0,0,1,1)$ & $(1,0,0,0)$ & $(0,1,0,-1)$ \\
+$3$ & $(1,0,0,0)$ & $(0,1,0,-1)$ & $(0,0,1,1)$ \\
+$4$ & $(0,0,0,1)$ & $(-1,0,1,0)$ & $(1,1,0,0)$ \\
+$5$ & $(1,1,0,0)$ & $(0,0,0,1)$ & $(-1,0,1,0)$ \\
+$6$ & $(-1,0,1,0)$ & $(1,1,0,0)$ & $(0,0,0,1)$ \\
+$7$ & $(0,1,0,-1)$ & $(0,0,1,1)$ & $(1,0,0,0)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A direct summation shows that the three left Gram matrices $\mathsf{B}_j\mathsf{B}_j^T$ coincide (while $\mathsf{B}_j^T\mathsf{B}_j$ differ):
+\[
+\mathsf{B}_j\mathsf{B}_j^{T}=\begin{pmatrix}4&1&-1&1\\1&2&0&-1\\-1&0&2&1\\1&-1&1&4\end{pmatrix}=:\mathsf{M}\qquad(j=2,3,4).
+\]
+One checks $\mathsf{M}(1,0,0,1)^T=5\,(1,0,0,1)^T$ and $\mathsf{M}(0,1,1,0)^T=2\,(0,1,1,0)^T$. On the orthogonal complement, spanned by $(1,0,0,-1)^T$ and $(0,1,-1,0)^T$, $\mathsf{M}$ acts as $\begin{pmatrix}3&2\\2&2\end{pmatrix}$, with eigenvalues $(5\pm\sqrt{17})/2$. The characteristic polynomial is therefore $(x-5)(x-2)(x^2-5x+2)$ (trace $12$, determinant $20$), and the largest eigenvalue is exactly $5$, since $(5+\sqrt{17})/2\approx 4.562$. So $b_j^2=5$, and
+\[
+q_2=\frac{8}{7\cdot 125}=\frac{8}{875}.
+\]
+With $\tau=\log_2 7\approx 2.80735$, the rate bound is $\tau/(2(\tau-1))\approx 0.77665$. The exponent in~\eqref{eq:6.17} at $t=\tau/(2(\tau-1))$ is
+\[
+\frac{\tau}{\tau-1}+\frac{\log_2(875/8)}{\tau-1}\approx 1.55329+0.55329\times 6.77314\approx 5.30084.
+\]
+
+\emph{(iv)} The equalities are Corollary~D.3(3). For every $\tau>\omega$ there exist $h$ and an exact decomposition with $\mathsf{R}\le h^\tau$, so~(ii) gives exact conversion with nonzero probability at every rate below $\omega/(2(\omega-1))$. Since $\tau\mapsto\tau/(2(\tau-1))$ is decreasing and $\omega<3$, the strict inequality holds; $2.371552/(2\times 1.371552)>0.86455$.
+\end{proof}
+
+\begin{nameddef}[Remark 6.6 (what Theorem~D.5 does and does not assert)]
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{No optimality of $q_h$ is claimed.} It is the success probability of this particular filter. In general it depends on the diagonal scaling gauge $\alpha_l\mapsto x_l\alpha_l$, $\beta_l\mapsto y_l\beta_l$, $\gamma_l\mapsto(x_l y_l)^{-1}\gamma_l$ of the decomposition.
+\item \textbf{The exponent is non-uniform.} Letting $t\downarrow r$ in~\eqref{eq:6.17} gives the limiting exponent $2r(1+\tau^{-1}\log_h(1/q_h))$. It depends on the chosen algorithm, and we have no uniform control on it as $r\to\omega/(2(\omega-1))$, where the required block dimensions may grow without bound and the operator norms $b_j$ of the underlying constructions are not controlled.
+\item \textbf{Polynomial in $D$ is exponential in $n$.} For $D=d_0^{\,n}$, $D^{-O(1)}$ is $d_0^{-O(n)}$. This is consistent with Corollary~D.3(1), which shows that an exponential penalty in $n$ is unavoidable above rate $3/4$. At the Strassen rate the two bounds read $D^{-5.301-o(1)}\le p_{\mathrm{succ}}\le D^{6-8r+o(1)}\approx D^{-0.213}$; we do not know the optimal exponent.
+\item \textbf{Above rate $3/4$ the conversion is pure postselection.} Any $\tau<3$ suffices to exceed $3/4$, and Strassen's algorithm is the smallest explicit instance.
+\end{itemize}
+\end{nameddef}
+
+\subsection{Multipartite nature, an elementary monotone, and prior art}\label{subsec:multipartite}
+
+\paragraph{No bipartition obstructs rate one.}
+Let $A\subsetneq\{0,\dots,4\}$ be nonempty, containing $a$ hubs and $b$ leaves. Across $A|A^c$, $K_{2,3}(D)$ is maximally entangled of Schmidt rank $D^{c_{\mathrm{in}}}$, and the two targets have flat Schmidt spectra of ranks $Q^{c_{\mathrm{out}}}$ and $D^{c'_{\mathrm{out}}}$, with
+\[
+c_{\mathrm{in}}=3a+2b-2ab,\qquad c_{\mathrm{out}}=\Ind[a=1]+b(3-b),\qquad c'_{\mathrm{out}}=\Ind[a=1]+2\cdot\Ind[1\le b\le 2],
+\]
+for $E_{01}(Q)\otimes K_3(Q)$ and $E_{01}(D)\otimes\GHZ_{234}(D^2)$ respectively. Up to complement there are $15$ cuts:
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(a,b)$ & number of cuts & $c_{\mathrm{in}}$ & $c_{\mathrm{out}}$ & $c'_{\mathrm{out}}$ \\
+\midrule
+$(0,1)$ & $3$ & $2$ & $2$ & $2$ \\
+$(0,2)$ & $3$ & $4$ & $2$ & $2$ \\
+$(0,3)$ & $1$ & $6$ & $0$ & $0$ \\
+$(1,0)$ & $2$ & $3$ & $1$ & $1$ \\
+$(1,1)$ & $6$ & $3$ & $3$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In every case $c_{\mathrm{out}},c'_{\mathrm{out}}\le c_{\mathrm{in}}$, with equality on the cuts of type $(0,1)$ and $(1,1)$. By bipartite majorization~\cite{Nie99,Vid99,LP01}, across every single bipartition the conversions at $r=1$ and at the pair $(1,2)$ are possible deterministically, and all flattening ranks are compatible with $r=1$. The threshold $3/4$ is therefore invisible to every bipartite coarse-graining. Once the cut-product target structure is fixed across $L|R$, the numerical bound~\eqref{eq:6.9} depends on the bipartition only through $\sigma$ (with $D_{\mathrm{in}}$ and $r_i$ single-site data), making the $3/4$ obstruction genuinely five-partite.
+
+\paragraph{An elementary monotone and its limits.}
+For a pure state $\phi$ set
+\[
+\mathcal{M}_{L|R}(\phi):=\sum_{i=1}^m S(\phi_i)-S(\phi_L)=\mathrm{TC}(\phi_L)+\mathrm{TC}(\phi_R)+S(\phi_L),
+\]
+where $\mathrm{TC}$ denotes total correlation. $\mathcal{M}_{L|R}\ge 0$ by subadditivity, and it is nonincreasing on average under LOCC with pure branches. Indeed, for a measurement at a site $j\in L$ with pure post-measurement states $\phi_\lambda$ and probabilities $p_\lambda$, let $\chi_A$ be the Holevo quantity of the ensemble $\{p_\lambda,(\phi_\lambda)_A\}$ for $A\not\ni j$, whose average is $\phi_A$. Using $S(\phi_j)=S(\phi_{\{1,\dots,m\}\setminus\{j\}})$ and $S(\phi_L)=S(\phi_R)$ on pure states,
+\[
+\mathcal{M}_{L|R}(\phi)-\sum_\lambda p_\lambda\mathcal{M}_{L|R}(\phi_\lambda)=\sum_{i\ne j}\chi_i+\chi_{\{1,\dots,m\}\setminus\{j\}}-\chi_R\ \ge 0,
+\]
+since $\chi_{\{1,\dots,m\}\setminus\{j\}}\ge\chi_R$ by monotonicity of the Holevo quantity under partial trace. With $L=\{0,1\}$ one finds $\mathcal{M}(K_{2,3}(D))=6\ln D$ and $\mathcal{M}(E_{01}(Q)\otimes K_3(Q))=8\ln Q$. So an exact LOCC conversion with probability $p$ satisfies $p\le\frac{6\ln D}{8\ln Q}$ (hence $p\le\frac{3}{4r}+o(1)$ for $Q=D^{r+o(1)}$); in particular the deterministic rate is at most $3/4$, and likewise $\gamma\le 4/3$ for $E_{01}(D)\otimes\GHZ_{234}(D^\gamma)$.
+
+The deterministic exact rate $3/4$ therefore does not require Theorem~D, and we claim no novelty for it. The monotone argument has four limits:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item it is a round-by-round LOCC argument and does not cover separable operations;
+\item it applies to pure states with fine-grained pure branches;
+\item it gives only the constant bound $p\le 6/(8r)$ above rate $3/4$, with no exponential suppression of postselection;
+\item it gives no fixed-error strong converse and not the deterministic fidelity exponent $D^{3-4r}$.
+\end{itemize}
+
+For flat spectra Theorem~D.1 reads $p_{\mathrm{succ}}\le\exp[\mathcal{M}_{L|R}(\Phi)-\mathcal{M}_{L|R}(\psi)]$, with rank and min-entropies on the source and von Neumann entropies on the target. Theorem~D.1 is thus a multiplicative, probability-sensitive form of the same count, and Theorem~D.2 is its fixed-fidelity extension.
+
+\paragraph{Prior art.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Bipartite theory.} Deterministic and probabilistic one-shot conversion is governed by majorization~\cite{Nie99,Vid99,JP99,LP01}, and error and strong-converse exponents for entanglement concentration are due to~\cite{HKMMW03}.
+\item \textbf{Multipartite resource conversions, tensor networks, and SEP.} Asymptotic SLOCC conversions between $W$ and GHZ states were studied by Vrana and Christandl~\cite{VC15}, while their work~\cite{VC17} analyzes distilling bipartite EPR pairs from GHZ shares---a setting where bipartite min-cut bounds are tight and LOCC attains the asymptotic rate, contrasting sharply with the cut-invisible $3/4$ threshold on $K_{2,3}$. Algebraic graph-tensor restriction is further developed via universal spectral points~\cite{CVZ} and the tensor-network resource theory~\cite{CLSWW}; together with Behrend progression-free sets and exact matrix-multiplication decompositions (plus imported bounds on $\omega$), these underlie the positive constructions of Sections~\ref{sec:thmA}--\ref{sec:thmC} and Theorems~D.4--D.5, whereas physical probability constraints require separable-operation or LOCC converses. For the relation between separable operations and LOCC see~\cite{CD09,CG19}. Lemma~6.3 is a special case of~\cite{Fin92}.
+\item \textbf{Asymptotic spectrum of LOCC.} The closest prior framework for probability-sensitive converses is the asymptotic spectrum of LOCC transformations $\Delta(\mathcal{S}_m)$ of Jensen and Vrana~\cite{JV20}, which characterizes asymptotic exact conversion with exponentially decaying success probability ($p_{\mathrm{succ}}=D^{-\beta+o(1)}$, where $\beta\ge 0$ is the success-probability decay exponent) via monotone functionals homogeneous in the success probability, together with the explicit interpolating families of Vrana~\cite{Vra23} and sparse-state variational functionals of Bug\'ar and Vrana~\cite{BV24}. Three self-contained facts established here clarify the relation between Theorem~D and that framework:
+\begin{enumerate}\renewcommand{\labelenumi}{\arabic{enumi}.}\setlength{\itemsep}{1pt}
+\item across all $15$ bipartitions, $c_{\mathrm{out}}\le c_{\mathrm{in}}$ (table above), so no single bipartite-cut monotone obstructs rate $r=1$ at $\beta=0$;
+\item our converse is robust under sublinear full-party GHZ assistance: adjoining $\GHZ_5(g)$ multiplies $\sigma^2 D_{\mathrm{in}}$ by $g^4=D^{o(1)}$ when $g=D^{o(1)}$, leaving the leading exponent $6-8r$ unchanged;
+\item the functional $\sigma^2 D_{\mathrm{in}}\exp(-\sum_i S(\rho_i))$ is not direct-sum additive (for instance, $\sigma^2 D_{\mathrm{in}}$ equals $1$ on a five-party product state and $16$ on $\GHZ_5(2)$ across $2|3$, rather than $1+1=2$) and therefore is not itself a spectral point in $\Delta(\mathcal{S}_5)$.
+\end{enumerate}
+Under matching conversion conventions, spectral completeness in~\cite{JV20} guarantees that every forbidden asymptotic parameter pair $(r,\beta)$ is witnessed by some non-explicit separating functional in $\Delta(\mathcal{S}_5)$, without constructing such a point or establishing whether the explicit families of~\cite{Vra23,BV24} attain $r<1$ on $K_{2,3}(D)\to E_{01}(Q)\otimes K_3(Q)$ (evaluating the standard flat-marginal entropy combination $\sum_i\theta_i\ln r_i$ and the uniform free-support distribution $P_{\mathrm{unif}}$ yields only $r\le 1$, though we do not perform a theorem-by-theorem audit of the published hypotheses and normalizations of~\cite{JV20,Vra23,BV24}, on which our proofs do not depend).
+\item \textbf{What we claim.} The contribution of this section is an elementary, direct, one-shot, branch-aggregated SEP strong converse $p_{\mathrm{succ}}f^2\le D^6/Q^8$ valid for arbitrary noisy mixed outputs (bypassing unknown abstract points of $\Delta(\mathcal{S}_5)$), the sharp deterministic squared-overlap fidelity $F^{\mathrm{opt}}_{\det}=D^{3-4r+o(1)}$, the explicit normalized Fourier-phase stabilizer and Strassen separation ($0.7766>3/4$), and the tight asymptotic success-probability decay exponent $3\gamma-4$ across $\gamma\in[4/3,2]$. It is not the deterministic rate $3/4$ itself.
+\end{itemize}
+
+\section{Supporting backbone (Theorem E): characteristic-free laminar tree spectral spaces}\label{sec:thmE}
+
+This section shows that metric trees, in particular the factors $\R$ and $T_3$ of $B_3$, are spectrally realizable over every field, with Steiner GHZ prices.
+
+\paragraph{Relation to prior work.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Over $\C$, the quantum functionals of~\cite{CVZ} (together with their block-grouped / noncrossing-bipartition extensions) provide spectral points with the values~\eqref{eq:7.2} below.
+\item Over arbitrary fields, Strassen's support functionals~\cite{Str91} are spectral points on oblique tensors, for weights on single sites.
+\end{itemize}
+
+Our contribution is limited to two things. The first is a characteristic-free rank obstruction (Lemma~7.2) covering \emph{non-singleton} laminar cut families, including characteristic $p$, proved with integer ``balanced-radix'' gradings and no representation theory. The second is its combination with Strassen's extension theorem (Theorem~2.1(ii)), in a form suited to formalization.
+
+\subsection{The laminar small-rank obstruction}
+
+A family $\mathcal{L}$ of nonempty proper subsets of $J$ is \emph{laminar} if any two members are disjoint or nested. Let $M=\bigotimes_{\alpha}\Delta_{S_\alpha}(q_\alpha)$, $|S_\alpha|\ge 2$, be a shared-index monomial. With $Z=\prod_\alpha[q_\alpha]$,
+\[
+M=\sum_{z\in Z}\bigotimes_{i\in J}e_{z|_i},\qquad z|_i=(z_\alpha)_{\alpha\ni i}.
+\]
+Here $V_i$ has basis $\{e_\lambda\}$ indexed by the label tuples $\lambda\in\prod_{\alpha\ni i}[q_\alpha]$. For $A\subseteq J$ the \emph{boundary label} $\partial_A z$ consists of the $z_\alpha$ with $S_\alpha$ crossing $A$, that is, meeting both $A$ and $J\setminus A$. There are $r_A(M)$ boundary labels, and each is attained by $|Z|/r_A(M)$ assignments $z$.
+
+\begin{namedthm}[Lemma 7.1 (balanced-radix weights)]
+There are integers $\mathrm{wt}(\alpha,a,i)$, for $a\in[q_\alpha]$ and $i\in S_\alpha$, with two properties.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item $\sum_{i\in S_\alpha}\mathrm{wt}(\alpha,a,i)=0$ for all $\alpha,a$.
+\item For every nonempty proper $A\subset J$, the function $g_A(\partial_A z)=\sum_\alpha\sum_{i\in S_\alpha\cap A}\mathrm{wt}(\alpha,z_\alpha,i)$ is well defined and injective on boundary labels of $A$.
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+Order the hyperedges $\alpha_1,\dots,\alpha_t$ and put $N_1=1$, $N_{l+1}=N_l\,|J|\,q_{\alpha_l}$. For $\alpha=\alpha_l$ let $i^*$ be a distinguished site of $S_\alpha$. Set $\mathrm{wt}(\alpha,a,i)=N_l a$ for $i\ne i^*$ and $\mathrm{wt}(\alpha,a,i^*)=-(|S_\alpha|-1)N_l a$. Then~(i) holds.
+
+Hyperedges inside $A$ or disjoint from $A$ contribute $0$ to $g_A$. A crossing hyperedge $\alpha_l$ contributes $c_l N_l z_{\alpha_l}$ with an integer $c_l\ne 0$, $|c_l|\le|J|-1$. If two boundary labels differ, let $l$ be the largest index where they differ. The $l$-th contributions differ by at least $N_l$ in absolute value. The lower ones differ in total by at most $\sum_{l'<l}N_{l'}(|J|-1)(q_{\alpha_{l'}}-1)\le\sum_{l'<l}(N_{l'+1}-N_{l'})<N_l$.
+\end{proof}
+
+The weights are filtration degrees, not field elements. This is why the argument is characteristic-free.
+
+\begin{namedthm}[Lemma 7.2 (laminar small-rank obstruction)]\label{lem:7.2}
+Let $k$ be any field, $M$ a shared-index monomial and $\mathcal{L}$ a laminar family. Suppose
+\[
+M=\sum_{A\in\mathcal{L}}D_A,\qquad\rk_A(D_A)\le m_A,
+\]
+where $\rk_A$ is the flattening rank across $A\,|\,J\setminus A$. Then
+\begin{equation}\tag{7.1}\label{eq:7.1}
+\sum_{A\in\mathcal{L}}\frac{m_A}{r_A(M)}\ \ge\ 1.
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+Projecting onto the local supports of $M$ preserves $M$ and does not increase ranks. So we may assume all $D_A$ lie in $\bigotimes_i V_i$ with $V_i$ as above. Write $V_A=\bigotimes_{i\in A}V_i$.
+
+\emph{Step 1 (tree of quotients).} Enlarge $\mathcal{L}$ to a tree $\mathcal{N}$ by adding $J$ and all singletons. Put $m_A=0$ and $D_A=0$ for added nodes. The children of a non-singleton node partition it. Choose $W_A\subseteq V_A$ with $\dim W_A\le m_A$ and $D_A\in W_A\otimes V_{J\setminus A}$.
+
+Define recursively, from the leaves up, spaces $P_A,Q_A$ and maps $\rho_A:V_A\to P_A$ and $\tau_A:V_A\to Q_A$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item For a singleton, $P_{\{i\}}=V_i$ and $\rho_{\{i\}}=\mathrm{id}$.
+\item For a node $A$ with children $A_1,\dots,A_s$, $P_A=\bigotimes_c Q_{A_c}$ and $\rho_A=\bigotimes_c\tau_{A_c}$.
+\item In all cases $U_A=\rho_A(W_A)$, $Q_A=P_A/U_A$, and $\tau_A$ is $\rho_A$ followed by the quotient map.
+\end{itemize}
+Then $\dim U_A\le m_A$ and $U_J=0$. Since $\rho_J$ factors through $\tau_A\otimes\mathrm{id}_{V_{J\setminus A}}$, which kills $D_A$, we get $\rho_J(M)=0$.
+
+\emph{Step 2 (passage to graded objects).} Grade each $V_i$ by $\deg e_{z|_i}=\sum_{\alpha\ni i}\mathrm{wt}(\alpha,z_\alpha,i)$, and filter it by degree. Give each $P_A$ the tensor-product filtration and each $Q_A$ the quotient filtration.
+
+We use three standard facts about finite-dimensional filtered vector spaces over a field. All follow by choosing bases adapted to the filtrations.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\gr$ is a functor.
+\item $\gr(V\otimes V')=\gr V\otimes\gr V'$.
+\item $\gr(P/U)=\gr P/\gr U$ with $\dim\gr U=\dim U$, where $U$ carries the induced filtration.
+\end{itemize}
+Applying $\gr$ to the whole tree yields graded spaces $P_A'=\bigotimes_c Q'_{A_c}$ and $Q_A'=P_A'/K_A$, with $K_A$ a graded subspace of dimension at most $m_A$ and $K_J=0$. It also yields homogeneous maps $\rho_A',\tau_A'$ built as in Step~1, with $Q'_{\{i\}}=V_i/K_{\{i\}}$.
+
+By Lemma~7.1(i), $M$ is homogeneous of degree $0$ in $V_J$. Therefore $\rho_J'(M)$ is the class of $\rho_J(M)=0$, and so $\rho'_J(M)=0$.
+
+\emph{Step 3 (marking).} For a node $A$ and a boundary label $\beta$ of $A$, let $Z_{\mathrm{int}}(A)=\prod_{\alpha:\,S_\alpha\subseteq A}[q_\alpha]$ index the hyperedges contained inside $A$. Together, $\beta$ and $z_{\mathrm{int}}\in Z_{\mathrm{int}}(A)$ determine every local label $z|_i$ ($i\in A$) without touching hyperedges disjoint from $A$. Set
+\[
+v_{A,\beta}=\sum_{z_{\mathrm{int}}\in Z_{\mathrm{int}}(A)}\ \bigotimes_{i\in A}e_{z|_i}\in V_A.
+\]
+It is homogeneous of degree $g_A(\beta)$. Also $v_J=M$, and $v_{\{i\},\beta}=e_\beta$.
+
+Call $\beta$ \emph{marked at $A$} if $\rho'_A(v_{A,\beta})\ne 0$ and $\tau'_A(v_{A,\beta})=0$, that is, $0\ne\rho'_A(v_{A,\beta})\in K_A$. For $A\ne J$ the vectors $\rho'_A(v_{A,\beta})$ are homogeneous of pairwise distinct degrees, by Lemma~7.1(ii). So the nonzero ones are linearly independent, and at most $\dim K_A\le m_A$ labels are marked at $A$. No label is marked at nodes outside $\mathcal{L}$.
+
+\emph{Step 4 (survival).} Call $z\in Z$ \emph{clean below $A$} if $\partial_{A'}z$ is unmarked at every node $A'\subseteq A$. We claim: if $z$ is clean below $A$, then $\tau'_A(v_{A,\partial_A z})\ne 0$.
+
+For singletons, $\rho'=\mathrm{id}$ and $v=e_\beta\ne 0$, so an unmarked label survives.
+
+For a node $A$ with children $A_c$ and a boundary label $\beta$, split the hyperedges inside $A$ into those inside a single child and the \emph{joining} ones. Let $y$ range over the labels of the joining hyperedges. Then
+\[
+\rho'_A(v_{A,\beta})=\sum_y\ \bigotimes_c\tau'_{A_c}\bigl(v_{A_c,\beta_c(\beta,y)}\bigr),
+\]
+where $\beta_c(\beta,y)$ is the boundary label of $A_c$ determined by $(\beta,y)$. The $y$-th summand is homogeneous of multidegree $\bigl(g_{A_c}(\beta_c(\beta,y))\bigr)_c$ in the multigraded space $\bigotimes_c Q'_{A_c}$. Every joining label is part of the boundary label of some child, and the $g_{A_c}$ are injective. So distinct $y$ give distinct multidegrees, and no cancellation between summands is possible. Hence $\rho'_A(v_{A,\beta})\ne 0$ as soon as one summand is nonzero.
+
+If $z$ is clean below $A$ with $\partial_A z=\beta$, take $y$ to be the joining labels of $z$. By induction all factors $\tau'_{A_c}(v_{A_c,\partial_{A_c}z})$ are nonzero, so $\rho'_A(v_{A,\beta})\ne 0$. As $\beta$ is unmarked at $A$, $\tau'_A(v_{A,\beta})\ne 0$.
+
+\emph{Step 5 (counting).} At the root, $\rho'_J(M)=0$ and nothing is marked. By Step~4 no $z$ is clean below $J$. Thus every $z\in Z$ has $\partial_A z$ marked at some $A\in\mathcal{L}$. By the union bound,
+\[
+|Z|\ \le\ \sum_{A\in\mathcal{L}}m_A\cdot\frac{|Z|}{r_A(M)}.\qedhere
+\]
+\end{proof}
+
+Laminarity is used twice. The rank budget of $D_A$ survives the maps applied earlier, which act inside $A$ or disjointly from it. And the quotient spaces satisfy a tensor-product recursion. We know of no analogue for crossing cuts.
+
+\subsection{Laminar spectral points}
+
+\begin{namedthm}[Theorem E]\label{thm:E}
+Let $k$ be any field, $\mathcal{L}$ a laminar family of nonempty proper subsets of $J$, and $w_A\ge 0$ ($A\in\mathcal{L}$) with $\sum_A w_A=1$ (discarding zero-weight cuts so $w_A>0$ on active cuts). Then there exists $F\in\Delta(\mathcal{T}_J(k))$ with
+\begin{equation}\tag{7.2}\label{eq:7.2}
+F(M)=\prod_{A\in\mathcal{L}}r_A(M)^{w_A}\qquad\text{for every shared-index monomial }M.
+\end{equation}
+The point $F$ is not asserted to be unique. It is pinned by~\eqref{eq:7.2} only on (direct sums of) shared-index monomials.
+\end{namedthm}
+
+\begin{proof}
+Let $\mathcal{S}$ be the subsemiring of tensors of the form $\bigoplus_i M_i$ with $M_i$ shared-index monomials (including the empty direct sum as the zero tensor, with $f(0)=0$). It is closed under $\oplus$ and $\otimes$ and contains $\langle n\rangle=\Delta_J(n)$. Put $\phi(M)=\prod_A r_A(M)^{w_A}$ and $f(\bigoplus_i M_i)=\sum_i\phi(M_i)$. Then $\phi$ is multiplicative, $\phi(\langle n\rangle)=n$, and $f$ is additive and multiplicative on formal expressions.
+
+\emph{Monotonicity.} Let $\mathcal{P}=\bigoplus_{i=1}^{a}M_i\le\mathcal{Q}=\bigoplus_{j=1}^{b}N_j$ and suppose $f(\mathcal{P})>f(\mathcal{Q})$. Then $\mathcal{Q}\ne 0$, and we set $\varepsilon=\log_2 f(\mathcal{P})-\log_2 f(\mathcal{Q})>0$.
+
+For a type $\mathbf{n}=(n_1,\dots,n_a)$ with $\sum n_i=n$, the summands of $\mathcal{P}^{\otimes n}$ of that type form the monomial
+\[
+M(\mathbf{n})=\Delta_J\Bigl(\tbinom{n}{\mathbf{n}}\Bigr)\otimes\bigotimes_i M_i^{\otimes n_i}\ \le\ \mathcal{P}^{\otimes n}.
+\]
+By the multinomial theorem $\sum_{\mathbf{n}}\phi(M(\mathbf{n}))=f(\mathcal{P})^n$. There are at most $(n+1)^a$ types, so some $\mathbf{n}$ has $\phi(M(\mathbf{n}))\ge f(\mathcal{P})^n(n+1)^{-a}$. Fix it.
+
+Likewise $\mathcal{Q}^{\otimes n}=\bigoplus_{\mathbf{t}}N(\mathbf{t})$ over at most $(n+1)^b$ types, with $\phi(N(\mathbf{t}))\le f(\mathcal{Q})^n$.
+
+From $M(\mathbf{n})\le\mathcal{Q}^{\otimes n}$ we get $M(\mathbf{n})=\sum_{\mathbf{t}}\Theta_{\mathbf{t}}$, where $\Theta_{\mathbf{t}}$ is a local image of $N(\mathbf{t})$. So $\rk_A\Theta_{\mathbf{t}}\le r_A(N(\mathbf{t}))$ for all $A$. For each $\mathbf{t}$,
+\[
+\sum_{A}w_A\bigl[\log_2 r_A(M(\mathbf{n}))-\log_2 r_A(N(\mathbf{t}))\bigr]\ \ge\ n\varepsilon-a\log_2(n+1).
+\]
+Since $\sum w_A=1$, some $A=A(\mathbf{t})\in\mathcal{L}$ has $r_A(N(\mathbf{t}))\le(n+1)^a 2^{-n\varepsilon}\,r_A(M(\mathbf{n}))$.
+
+Put $D_A=\sum_{\mathbf{t}:A(\mathbf{t})=A}\Theta_{\mathbf{t}}$ and $m_A=\sum_{\mathbf{t}:A(\mathbf{t})=A}r_A(N(\mathbf{t}))$. Then $M(\mathbf{n})=\sum_{A\in\mathcal{L}}D_A$ with $\rk_A D_A\le m_A$. Lemma~7.2 gives
+\[
+1\ \le\ \sum_A\frac{m_A}{r_A(M(\mathbf{n}))}\ \le\ (n+1)^{a+b}\,2^{-n\varepsilon},
+\]
+which is false for large $n$.
+
+Hence $f$ is monotone. In particular it is well defined on restriction-equivalence classes, independently of the chosen expression. Theorem~2.1(ii) extends $f$ to $F\in\Delta(\mathcal{T}_J(k))$.
+\end{proof}
+
+\begin{namedthm}[Corollary 7.3 (metric trees and their subspaces)]
+Let $(X,d_X)$ be a subspace of an $\R$-tree $\mathcal{T}$, and let $k$ be any field.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item $(X,d_X)$ is spectrally realizable over $k$: every injective finite placement $x:J\to X$ ($|J|\ge 2$) has a realization $(F,c)$ whose GHZ prices equal the \emph{ambient} tree hull lengths in $\mathcal{T}$,
+\[
+H(\GHZ_S(q))=\operatorname{length}\bigl(\operatorname{hull}_{\mathcal{T}}(x(S))\bigr)\cdot\log_2 q\qquad(S\subseteq J,\ |S|\ge 2).
+\]
+\item If $X$ is itself a metric tree (or a geodesically convex subspace of $\mathcal{T}$), then $\operatorname{hull}_{\mathcal{T}}(x(S))\subseteq X$ is the minimal connected subset of $X$ containing $x(S)$, so the realization is intrinsically Steiner-priced on every $S$ in the sense of Definition~2.5. In particular $\R$ and $T_3$ are spectrally realizable with Steiner pricing over every field.
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+The hull of $x(J)$ is a finite metric tree $\Gamma$ with total length $D>0$, and all of its leaves lie in $x(J)$. Subdivide $\Gamma$ so that every point of $x(J)$ is a vertex, and root $\Gamma$ at a vertex. For each edge $e$ let $A_e\subset J$ be the set of sites placed in the component of $\Gamma\setminus\operatorname{int}(e)$ away from the root. Each $A_e$ is nonempty and proper, and the $A_e$ are pairwise disjoint or nested. Let $\mathcal{L}=\{A_e\}$ and let $w_A=D^{-1}\sum_{e:A_e=A}\operatorname{length}(e)$.
+
+For $F$ as in Theorem~E and $c=1/D$: $r_{A_e}(\Delta_S(q))=q$ if $e$ separates two points of $x(S)$, that is, if $e\subseteq\operatorname{hull}(x(S))$, and $=1$ otherwise. Hence $\log_2 F(\Delta_S(q))=D^{-1}\operatorname{length}(\operatorname{hull}x(S))\log_2 q$. For $|S|=2$ this is $c\,d_X$.
+\end{proof}
+
+\noindent\emph{Example.} Take leaves $1,2$ and $3,4$ attached by unit twigs to two branch vertices at distance $2$, so $D=6$. The weights are $\frac{1}{6}$ on each singleton split and $\frac{2}{6}$ on $12|34$. Distances are $2$ within pairs and $4$ across. The prices of $\GHZ_{123}(2)$ and $\GHZ_{1234}(2)$ are $5$ and $6$. The monomial $E_{13}(2)\otimes E_{24}(2)$ has price $8$.
+
+\begin{nameddef}[Remark 7.4 (non-uniqueness; what is and is not pinned)]
+Theorem~E constructs one price system with a prescribed tree wire metric. It does not show that every spectral point with a tree wire metric is Steiner-priced. By Remark~2.6, any realization of a tripod satisfies $P/\omega_k\le\delta\le P/2$, and a realization with $\delta$ strictly below the Steiner length $P/2$ would prove $\omega_k>2$. Theorem~E also does not provide compatible choices across placements, and it does not glue two previously specified price systems along a wedge.
+\end{nameddef}
+
+\begin{nameddef}[Remark 7.5 (failure beyond shared-index monomials: three distinct phenomena)]
+Three related phenomena delimit Lemma~7.2 and formula~\eqref{eq:7.2} outside the monomial class:
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{2pt}
+\item \emph{Failure of Lemma~7.2 in characteristic $p$.} Let $\charf k=p$ and $T_{C_p}=\sum_{a+b+c=0\in\Z_p}e_a\otimes e_b\otimes e_c$ (up to basis permutation, the structure tensor of $k[C_p]\cong k[\varepsilon]/(\varepsilon^p)$). All its flattening ranks equal $p$, yet by the Croot--Lev--Pach polynomial method~\cite{CLP,EG,Tao}, $T_{C_p}^{\otimes n}$ is a sum of three tensors of singleton flattening rank at most $c_p^{\,n}$ with $c_p<p$. Thus the analogue of~\eqref{eq:7.1} fails for $M=T_{C_p}^{\otimes n}$.
+\item \emph{Existential spectral witness in characteristic $p$.} The same decomposition bounds the slice rank of $T_{C_p}^{\otimes n}$ by $3c_p^{\,n}$, hence its subrank $Q(T_{C_p}^{\otimes n})\le 3c_p^{\,n}$~\cite{Tao}. Taking $n$-th roots gives asymptotic subrank $\underline{Q}(T_{C_p})\le c_p<p$, and Strassen's duality $\underline{Q}(T)=\min_{F\in\Delta}F(T)$~\cite{Str88} yields \emph{some} spectral point $F\in\Delta(\mathcal{T}_{\{1,2,3\}}(k))$ with $F(T_{C_p})\le c_p<p$ (this does not assert that every prescribed laminar extension of Theorem~E takes a value $<p$ on $T_{C_p}$). When $\zeta_p\in k$ ($\charf k\ne p$), the Fourier transform identifies $T_{C_p}$ with $\GHZ(p)$; in characteristic $p$ no such diagonalization exists, which explains why the Fourier/Weyl construction of Theorem~A1 uses $\zeta_d\in k$ and why Theorem~A2 proceeds through orders $d$ prime to the characteristic.
+\item \emph{Failure of formula~\eqref{eq:7.2} on general tensors over every field.} Even for a fixed laminar point---such as the uniform singleton-weight point $F$ on three sites---the weighted geometric mean of flattening ranks fails on general tensors: $T:=E_{12}(q)\oplus E_{13}(q)\oplus E_{23}(q)$ has all three flattening ranks equal to $2q+1$, yet additivity and~\eqref{eq:7.2} force $F(T)=3q^{2/3}<2q+1$ for every $q>1$.
+\end{enumerate}
+\end{nameddef}
+
+\begin{nameddef}[Remark 7.6 (A separation of order $r/2$ invisible to all flattening ranks)]
+For every field $k$, every $r\ge 3$ and $d\ge 2$, consider the symmetric $r$-party pair-wire plus $W$-type tensor with local dimension $d+1$
+\[
+U_{\mathrm{eq}}(r,d)=\sum_{0\le a<b<r}\ \sum_{j=1}^{d-1}e_j^{(a)}\otimes e_j^{(b)}\otimes e_0^{\mathrm{rest}}\ +\ \sum_{a=0}^{r-1}e_d^{(a)}\otimes e_0^{\mathrm{rest}}.
+\]
+All $2^{r-1}-1$ nontrivial bipartite flattening ranks of $U_{\mathrm{eq}}(r,d)$ equal $d+1$. Indeed, across a cut $A|A^c$ the flattening is $P_A\otimes e_0^{A^c}+e_0^{A}\otimes P_{A^c}+\sum_{j=1}^{d-1}s_j^{A}\otimes s_j^{A^c}$ with $s_j^A=\sum_{a\in A}e_j^{(a)}\otimes e_0^{\mathrm{rest}}$ and $P_A\ne 0$, and the vectors $P_A,e_0^A,s_1^A,\dots,s_{d-1}^A$ are linearly independent. Thus $U_{\mathrm{eq}}(r,d)$ is indistinguishable from $\GHZ_r(d+1)$ by every bipartite cut rank. Nevertheless, take the uniform star-tree spectral point $F$ of Theorem~E with singleton weights $1/r$ (raw wire distances $d_F(a,b)=2/r$, scale $c=1/r$ in Definition~2.5), and set $\Phi_r(T):=c^{-1}\log_2 F(T)=r\log_2 F(T)$ (so every wire $E_{ab}(2)$ has scaled price $2$). Then
+\[
+\Phi_r\big(\GHZ_r(d+1)\big)=r\log_2(d+1),\qquad 2\log_2(d-1)\le\Phi_r\big(U_{\mathrm{eq}}(r,d)\big)\le 2\log_2(d-1)+r\log_2\binom{r+1}{2},
+\]
+where the lower bound follows from $E_{01}(d-1)\le U_{\mathrm{eq}}(r,d)$ (projecting sites $2,\dots,r-1$ onto $e_0$ and sites $0,1$ onto $\operatorname{span}\{e_1,\dots,e_{d-1}\}$), and the upper bound follows by subadditivity of $F$ over the $\binom{r}{2}$ wire summands $E_{ab}(d-1)$ plus $r$ rank-one terms. For fixed $r$, the ratio $\Phi_r(\GHZ_r(d+1))/\Phi_r(U_{\mathrm{eq}}(r,d))$ therefore tends to $r/2$ as $d\to\infty$, which is unbounded in $r$. In particular $\GHZ_r(d+1)$ cannot be obtained asymptotically from $U_{\mathrm{eq}}(r,d)$ at any rate above $2/r+o_d(1)$, although no bipartite flattening rank detects any difference between the two tensors. The flattening-rank identity, the scaled price evaluations, and the resulting strict separation (for $d\ge(r(r+1))^r$) are formalized in our Lean~4 library (\code{uEq_flatteningRank_eq}, \code{uEq_starTree_linear_separation}, \code{unconditional_linear_beyond_all_cuts_strict_separation}).
+\end{nameddef}
+
+\section{Lean 4 formalization, trust boundary, and open problems}\label{sec:lean}
+
+\subsection{Trust boundary}\label{subsec:trust}
+
+Machine-checked statements are verified in Lean~\texttt{v4.36.0} against Mathlib (pinned revision \texttt{fc4f59e577\allowbreak feb1a49566\allowbreak 71bc04ac18\allowbreak aaaf8cd842}) in \code{HyperbolicTensorSpectrum} (19 library modules plus root import, 19,679 lines, 83 audited headline declarations in \code{AxiomAudit.lean}), with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0} custom axioms, and \texttt{0 native\_decide}. Fresh un-cached \texttt{\#print axioms} output confirms that every Lean-verified declaration below depends on no axioms outside the three standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}. All other results are established by the analytic proofs in this paper and have not been machine-checked.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} @{}}
+\toprule
+\textbf{Result} & \textbf{Status} & \textbf{Lean declaration(s)} & \textbf{Axioms} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Result} & \textbf{Status} & \textbf{Lean declaration(s)} & \textbf{Axioms} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{(continued on next page)}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Strassen monomial-subsemiring extension \& strict spectral comparison (Thm~2.1(ii) on monomials; strict direction $\forall F, F(X)<F(Y)\Rightarrow\exists K\ge 1,\forall m\ge 1, X^{\otimes m}\le\langle K\rangle\otimes Y^{\otimes m}$) &
+\textbf{Lean} (monomial extension---called directly by \code{laminar_crofton_strassen_theorem} with no external Strassen axioms---and strict comparison; full non-strict duality Thm~2.1(i) and arbitrary-subsemiring extension remain \textbf{Paper} via~\cite{Str88}) &
+\code{StrassenExtension.strassen_monomial_extension}, \code{strict_spectral_comparison} &
+\code{[propext, Classical.choice, Quot.sound]} \\
+\addlinespace
+Exact stabilizer restriction \& finite-$d$ spectral inequality (Thm~A1, concrete $\F_7$ witness) &
+\textbf{Lean} &
+\code{K23StabilizerCode.k23_stabilizer_code_restriction}, \code{k23_stabilizer_spectral_ineq}, \code{k23_stabilizer_zmod7_d3_g4} &
+same \\
+\addlinespace
+Behrend asymptotics $|G|=d^{2-o(1)}$ and $d\to\infty$ limit (Lemma~3.2, Thm~A2(i)) &
+\textbf{Paper} &
+--- &
+--- \\
+\addlinespace
+Finite-extension descent (Lemma~3.3) &
+\textbf{Paper} &
+--- &
+--- \\
+\addlinespace
+Matrix-multiplication rank bridge $P\le\omega_k\delta_{234}$ (Thm~A2(ii)) &
+\textbf{Paper} &
+--- &
+--- \\
+\addlinespace
+Global $\mathrm{CAT}(0)$ five-point inequality (Thm~B1) &
+\textbf{Paper} &
+--- &
+--- \\
+\addlinespace
+Extremizer distances $(2,18,12\sqrt{2})$, $x=2\sqrt{2}$ family optimality, pentagonal violation, non-cut-cone, $8<6\sqrt{2}$, $2<3/\sqrt{2}$, conditional contrapositive obstructions (Thm~B2(a),(b),(c)) &
+\textbf{Lean} (conditional wrappers \& $8<6\sqrt{2}$; ambient Steiner length $6\sqrt{2}$, analytic limit \& $\omega_k$ bridge at \textbf{Paper} level) &
+\code{K23StabilizerCode.b3Extremizer}, \code{b3_extremizer_optimal_over_all_x}, \code{b3Extremizer_pentagonal_neg}, \code{b3Extremizer_not_in_cutCone}, \code{eight_lt_six_sqrt_two}, \code{two_lt_three_div_sqrt_two}, \code{k23_b3Extremizer_no_spectral_realization_of_lt}, \code{k23_b3Extremizer_no_spectral_realization_omega_two} &
+same \\
+\addlinespace
+First witness \code{b3Five} metric axioms, distance table, pentagonal violation, non-$L^1$ / non-cut-cone / non-Hilbert / non-tree (Thm~B2(d2)) &
+\textbf{Lean} (5-point negative-type Gram checks in Section~\ref{sec:thmB} at \textbf{Paper} level) &
+\code{OpenBookB3Witness.dB3_triangle}, \code{b3Five_dist_table}, \code{b3Five_isMetric}, \code{b3_pentagonal_neg}, \code{b3Five_not_embeddable_in_l1}, \code{b3Five_not_in_cutCone}, \code{b3Five_not_weighted_l1}, \code{b3_not_hilbert}, \code{b3_not_zeroHyperbolic} &
+same \\
+\addlinespace
+Global $B_3$ not of negative type (certified lower bound $Q(32)\ge 9.032>0$ on 128 points, $(B_3,\sqrt{d_{B_3}})$ non-Hilbert; Thm~B2(d3)) \& universal product negative-type obstruction for non-Schoenberg $Y$ (including $\R\times_{\ell_2}\HH^2$; Remark~4.3(i)) &
+\textbf{Lean} ($N=32$ certified bound \& non-Schoenberg product obstruction) + \textbf{Paper} (Hilbertian converse, $L^1$ wedge/cone closure, $X_c\lesssim Y_c$ equivalence) &
+\code{OpenBookB3Witness.b3Group_pair_sum}, \code{b3NegTypeQuadForm_toeplitz}, \code{b3GroupKernel_ge}, \code{b3_negType_128_pos}, \code{b3_not_negative_type}, \code{b3_sqrt_not_hilbert}, \code{prod_l2_not_negative_type_of_non_schoenberg}, \code{prod_l2_sqrt_not_hilbert_of_non_schoenberg}, \code{prod_l2_hyp2_not_negative_type} &
+same \\
+\addlinespace
+Rate bound and numerical corollaries (Thm~C1) &
+\textbf{Paper} (numerics conditional on~\cite{WXXZ,ADWXXZ}) &
+--- &
+--- \\
+\addlinespace
+Standard-basis monomial barrier $Q^7\le q^6 L^3$ (Thm~C2) &
+\textbf{Paper} &
+--- &
+--- \\
+\addlinespace
+Exact pure-target cut-product SEP/LOCC postselection converse \& exact $K_{2,3}$ bounds ($p_{\mathrm{succ}}\le d^6/(a^2 b^6)$, $p_{\mathrm{succ}}\le d^4/g^3$; Thm~D.1, exact Cor.~D.3 \& Thm~D.4 converse) &
+\textbf{Lean} (finite-family $\|\rho_i\|_\infty$/flat-marginal cut-product form) + \textbf{Paper} (von Neumann entropy form \& general $S(\psi_L)$ Remark~6.1) &
+\code{LOCCPostselection.separableOp_frob_sum_le}, \code{maxEntangledState_schmidt_bound}, \code{mul_conjTranspose_spectral_data}, \code{single_branch_separable_prob_le}, \code{separable_postselection_prob_le}, \code{maxEntangled_separable_postselection_prob_le}, \code{k23_to_k2k3_separable_prob_le}, \code{k23_to_k2k3_deterministic_and_rate_bound}, \code{k23_to_epr_ghz_separable_prob_le} &
+same \\
+\addlinespace
+Fixed-fidelity approximate SEP converses ($p_{\mathrm{succ}}f^{\kappa_{\max}}$, $p_{\mathrm{succ}}f^2$), deterministic fidelity sharpness, Fourier-phase stabilizer protocol, prior-art comparisons (Thms~D.2, D.4, Cor.~D.3 approximate, Section~\ref{subsec:multipartite}) &
+\textbf{Paper} &
+--- &
+--- \\
+\addlinespace
+Constructive Strassen $h=2, \mathsf{R}=7$ exact block-multiplication certificate ($\|\mathsf{B}_j\|_\infty=\sqrt{5}$, $q_2=8/875$, $3/4 < \log_2 7/(2(\log_2 7-1))$; Thm~D.5(i),(iii)) &
+\textbf{Lean} (single-copy $h=2$ Strassen witness \& numeric rate gap) + \textbf{Paper} (asymptotic composition \& phase transition Thm~D.5(ii),(iv)) &
+\code{LOCCPostselection.strassen_k3Two_int_eq}, \code{strassen_adjoint_norm_sq_le}, \code{strassen_adjoint_norm_sq_tight}, \code{strassen_forward_norm_sq_le}, \code{strassenKraus_contraction}, \code{strassenKraus_isSeparableOp}, \code{strassen_ghz7_to_k3Two_exact_prob}, \code{three_fourths_lt_strassen_rate} &
+same \\
+\addlinespace
+Laminar small-rank obstruction, monotonicity, laminar spectral points \& star-tree existence (Lemma~7.2, Thm~E, Cor.~7.3) &
+\textbf{Lean} (Lemma~7.2, Thm~E via formalized \code{strassen_monomial_extension}, and star-tree existence; finite $\R$-tree hull reduction \& ambient/intrinsic Steiner identification of Cor.~7.3 at \textbf{Paper} level) &
+\code{QuotTree.laminar_small_rank_obstruction}, \code{LaminarDecomposition.laminar_siteTensor_decomposition_obstruction}, \code{LaminarMonotonicity.laminar_monomial_sum_mono}, \code{LaminarCroftonStrassen.laminar_crofton_strassen_theorem}, \code{laminar_crofton_strassen_ghz_and_wire}, \code{star_tree_spectralPoint_exists} &
+same \\
+\addlinespace
+Characteristic-$3$ abelian-code witness for breakdown of laminar obstruction (Remark~7.5) &
+\textbf{Lean} (char-$3$ witness; general char-$p$ extension \& spectral consequence at \textbf{Paper} level) &
+\code{CharPAbelianCounterexample.char3_abelian_code_breaks_laminar_obstruction}, \code{zmod3_abelian_code_breaks_laminar_obstruction} &
+same \\
+\addlinespace
+Beyond-all-flattening-ranks $r/2$ separation on $U_{\mathrm{eq}}(r,d)$ vs $\GHZ_r(d+1)$ (Remark~7.6) &
+\textbf{Lean} (exact flattening ranks, finite-$d$ price upper bound, strict separation for $d\ge(r(r+1))^r$, and asymptotic $r/2-\varepsilon$ lower bound on the ratio; matching upper bound / exact limit $r/2$ at \textbf{Paper} level) &
+\code{uEq_flatteningRank_eq}, \code{uEq_starTree_linear_separation}, \code{LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_strict_separation} &
+same \\
+\end{longtable}
+\endgroup
+
+\noindent\emph{Honest scope note on conditional Lean wrappers.} In \code{k23_b3Extremizer_no_spectral_realization_of_lt} and \code{k23_b3Extremizer_no_spectral_realization_omega_two}, the asymptotic limit inequality (\code{hlim}) and matrix-multiplication rank bridge (\texttt{h}\ensuremath{\omega}\texttt{\_bridge}) are explicit paper-level hypotheses, and $\omega$ is a free positive real parameter ($\omega_k$ is not defined in Lean). Spectral realizability of $B_3$ itself (\code{hmatch} on \code{b3Extremizer}) is unwitnessed, provably impossible for all cut-cone / laminar spectral points (\code{b3Extremizer_not_in_cutCone}), and open in general.
+
+\paragraph{External dependencies.}
+\cite{Str88} (duality, subrank, and extension), \cite{Beh46} (3-AP-free sets), \cite{BH} ($\mathrm{CAT}(0)$ spaces and products), von Neumann's minimax theorem, \cite{DL} (hypermetric inequalities for $L^1$ and Schoenberg's negative-type criterion), \cite{OS} (multicommodity-flow benchmark), \cite[App.\ to~IX.4]{RS75} (Hadamard three-lines theorem), \cite{Str69} (Strassen $2\times 2$ algorithm), \cite{CG19} ($\mathrm{LOCC}\subset\mathrm{SEP}$), \cite{Nie99,Vid99,LP01} (bipartite majorization in Section~\ref{subsec:multipartite}), \cite{WXXZ} and \cite{ADWXXZ} (numerical bounds on $\omega$ only), \cite{CLP,EG,Tao} (Remark~7.5 only), \cite{Str87} (Remark~2.6 only).
+
+\subsection{Open problems}
+
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item \textbf{Unconditional obstruction of $B_3$.} Find asymptotic restrictions $E_{01}(a)\otimes K_3(b)\lesssim K_{2,3}(d)$ ($d>1$, $a,b\ge 1$) with
+\[
+(\log a)^2+9(\log b)^2>9(\log d)^2.
+\]
+Such a restriction gives $\alpha d_{01}+\beta P\le C$ with $\alpha=\frac{\log a}{\log d}$, $\beta=\frac{\log b}{\log d}$. The configuration $A,B=(\mp s;o)$, $p_j=(0;j,t)$ in $B_3$ violates this for suitable $(s,t)$ exactly when $\alpha^2+9\beta^2>9$. Theorem~A2 supplies $(\alpha,\beta)=(1,2/\omega_k)$, which suffices if and only if $\omega_k<3/\sqrt{2}$. In the architecture of Section~\ref{sec:thmA}, the restriction factors through $\GHZ_{234}$ on sites $2,3,4$ and thereby incurs the factor $2/\omega_k$; it remains open whether a direct construction bypassing $\GHZ_{234}$ can produce $E_{01}(a)\otimes K_3(b)$ with $(\log a)^2+9(\log b)^2>9(\log d)^2$.
+\item \textbf{Negative type.} Is negative type of the wire metric necessary for spectral realizability? $B_3$ is $\mathrm{CAT}(0)$ but not of negative type (Theorem~B2(d3)), so an affirmative answer would obstruct $B_3$ unconditionally.
+\item \textbf{The pentagonal inequality.} Is $R^*_k=1$? Equivalently, does every spectral wire metric on five sites satisfy the pentagonal inequality? This holds if $\omega_k=2$, whereas a counterexample would prove $\omega_k>2$.
+\item \textbf{Other model spaces.} Decide spectral realizability of the hyperbolic plane $\HH^2$ and of the Euclidean cone $C_{5\pi/2}$ of total angle $5\pi/2$ (note that the isometric $L^1$ embedding of Remark~4.3(ii) does not by itself establish spectral realizability).
+\item \textbf{Monomial rate.} Determine the optimal asymptotic rate $R_{\mathrm{mon}}\in[\frac{3}{4},\frac{6}{7}]$ for standard-basis monomial simulations with subexponential direct-sum overhead $L=2^{o(n)}$ (Section~\ref{subsec:monomial}).
+\item \textbf{Attainment.} If the set of spectral realizations $(F,c)$ of the extremizer is nonempty, does it contain one attaining the upper bound $\delta_{234}=8c$ (equivalently, the scale-free ratio $\delta_{234}/d_{01}=4$)?
+\end{enumerate}
+
+\begin{thebibliography}{ADWXXZ}
+
+\bibitem[ADWXXZ]{ADWXXZ}
+J.~Alman, R.~Duan, V.~Vassilevska Williams, Y.~Xu, Z.~Xu, and R.~Zhou,
+\emph{More asymmetry yields faster matrix multiplication},
+Proc.\ SODA 2025.
+
+\bibitem[Beh46]{Beh46}
+F.~A.~Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+
+\bibitem[BH]{BH}
+M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Springer, 1999.
+
+\bibitem[BV24]{BV24}
+D.~Bug\'ar and P.~Vrana,
+\emph{Explicit error bounds for entanglement transformations between sparse multipartite states},
+IEEE Trans.\ Inform.\ Theory \textbf{70} (2024), no.~7, 5104--5121; arXiv:2309.11429.
+
+\bibitem[CD09]{CD09}
+E.~Chitambar and R.~Duan,
+\emph{Nonlocal entanglement transformations achievable by separable operations},
+Phys.\ Rev.\ Lett.\ \textbf{103} (2009), 110502.
+
+\bibitem[CG19]{CG19}
+E.~Chitambar and G.~Gour,
+\emph{Quantum resource theories},
+Rev.\ Mod.\ Phys.\ \textbf{91} (2019), 025001.
+
+\bibitem[CLP]{CLP}
+E.~Croot, V.~Lev, and P.~Pach,
+\emph{Progression-free sets in $\Z_4^n$ are exponentially small},
+Ann.\ of Math.\ \textbf{185} (2017), 331--337.
+
+\bibitem[CLSWW]{CLSWW}
+M.~Christandl, V.~Lysikov, V.~Steffan, A.~H.~Werner, and F.~Witteveen,
+\emph{The resource theory of tensor networks},
+Quantum \textbf{8} (2024), 1560; arXiv:2307.07394.
+
+\bibitem[CVZ]{CVZ}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+Proc.\ STOC 2018; J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem[DL]{DL}
+M.~Deza and M.~Laurent,
+\emph{Geometry of Cuts and Metrics},
+Springer, 1997.
+
+\bibitem[EG]{EG}
+J.~Ellenberg and D.~Gijswijt,
+\emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression},
+Ann.\ of Math.\ \textbf{185} (2017), 339--343.
+
+\bibitem[Fin92]{Fin92}
+H.~Finner,
+\emph{A generalization of H\"older's inequality and some probability inequalities},
+Ann.\ Probab.\ \textbf{20} (1992), no.~4, 1893--1901.
+
+\bibitem[HKMMW03]{HKMMW03}
+M.~Hayashi, M.~Koashi, K.~Matsumoto, F.~Morikoshi, and A.~Winter,
+\emph{Error exponents for entanglement concentration},
+J.\ Phys.\ A \textbf{36} (2003), 527--553.
+
+\bibitem[JP99]{JP99}
+D.~Jonathan and M.~B.~Plenio,
+\emph{Minimal conditions for local pure-state entanglement manipulation},
+Phys.\ Rev.\ Lett.\ \textbf{83} (1999), 1455--1458.
+
+\bibitem[JV20]{JV20}
+A.~K.~Jensen and P.~Vrana,
+\emph{The asymptotic spectrum of LOCC transformations},
+IEEE Trans.\ Inform.\ Theory \textbf{66} (2020), no.~1, 155--166; arXiv:1807.05130.
+
+\bibitem[LP01]{LP01}
+H.-K.~Lo and S.~Popescu,
+\emph{Concentrating entanglement by local actions: beyond mean values},
+Phys.\ Rev.\ A \textbf{63} (2001), 022301.
+
+\bibitem[Nie99]{Nie99}
+M.~A.~Nielsen,
+\emph{Conditions for a class of entanglement transformations},
+Phys.\ Rev.\ Lett.\ \textbf{83} (1999), 436--439.
+
+\bibitem[OS]{OS}
+H.~Okamura and P.~D.~Seymour,
+\emph{Multicommodity flows in planar graphs},
+J.\ Combin.\ Theory Ser.\ B \textbf{31} (1981), 75--81.
+
+\bibitem[RS75]{RS75}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness},
+Academic Press, 1975.
+
+\bibitem[Str69]{Str69}
+V.~Strassen,
+\emph{Gaussian elimination is not optimal},
+Numer.\ Math.\ \textbf{13} (1969), 354--356.
+
+\bibitem[Str87]{Str87}
+V.~Strassen,
+\emph{Relative bilinear complexity and matrix multiplication},
+J.\ reine angew.\ Math.\ \textbf{375/376} (1987), 406--443.
+
+\bibitem[Str88]{Str88}
+V.~Strassen,
+\emph{The asymptotic spectrum of tensors},
+J.\ reine angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem[Str91]{Str91}
+V.~Strassen,
+\emph{Degeneration and complexity of bilinear maps: some asymptotic spectra},
+J.\ reine angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\bibitem[Tao]{Tao}
+T.~Tao,
+\emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound},
+blog post, 2016.
+
+\bibitem[VC15]{VC15}
+P.~Vrana and M.~Christandl,
+\emph{Asymptotic entanglement transformation between W and GHZ states},
+J.\ Math.\ Phys.\ \textbf{56} (2015), 022204.
+
+\bibitem[VC17]{VC17}
+P.~Vrana and M.~Christandl,
+\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares},
+Comm.\ Math.\ Phys.\ \textbf{352} (2017), 621--627; arXiv:1603.03964.
+
+\bibitem[Vid99]{Vid99}
+G.~Vidal,
+\emph{Entanglement of pure states for a single copy},
+Phys.\ Rev.\ Lett.\ \textbf{83} (1999), 1046--1049.
+
+\bibitem[Vra23]{Vra23}
+P.~Vrana,
+\emph{A family of multipartite entanglement measures},
+Comm.\ Math.\ Phys.\ \textbf{402} (2023), 637--664; arXiv:2008.11108.
+
+\bibitem[WXXZ]{WXXZ}
+V.~Vassilevska Williams, Y.~Xu, Z.~Xu, and R.~Zhou,
+\emph{New bounds for matrix multiplication: from alpha to omega},
+Proc.\ SODA 2024, 3792--3835.
+
+\end{thebibliography}
+
+\end{document}

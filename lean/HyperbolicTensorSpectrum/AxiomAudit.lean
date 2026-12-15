@@ -1,0 +1,117 @@
+import HyperbolicTensorSpectrum.LaminarCroftonStrassen
+import HyperbolicTensorSpectrum.K23StabilizerCode
+import HyperbolicTensorSpectrum.OpenBookB3Witness
+import HyperbolicTensorSpectrum.CharPAbelianCounterexample
+import HyperbolicTensorSpectrum.HyperbolicCharPNoGo
+import HyperbolicTensorSpectrum.LOCCPostselection
+
+/-!
+# Soundness & Axiom Audit (`#print axioms`)
+
+Verifies that EVERY headline theorem across the entire `HyperbolicTensorSpectrum` library
+depends strictly on Lean's three standard logical axioms `[propext, Classical.choice, Quot.sound]`,
+with **0 `sorry`, 0 `admit`, 0 custom `axiom`, 0 `native_decide`**.
+-/
+
+-- 1. Universal Laminar Crofton–Strassen & Unconditional Strict Separations (Every Field `k`)
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.laminar_crofton_strassen_theorem
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.laminar_crofton_strassen_ghz_and_wire
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.star_tree_spectralPoint_exists
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_separation
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_strict_separation
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_beyond_rt_equilateral_gap
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.littleCW_flatteningRank_eq
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_beyond_rt_equilateral_strict_gap
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset_ghzPrice
+#print axioms HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset_wireDist
+
+-- 2. Zero-Axiom Strassen Strict Comparison & Monomial Extension (ETG Lemma 2.2 & Thm 3.1)
+#print axioms HyperbolicTensorSpectrum.StrassenExtension.strict_spectral_comparison
+#print axioms HyperbolicTensorSpectrum.StrassenExtension.strassen_monomial_extension
+
+-- 3. Laminar Small-Rank Obstruction, Decomposition & Monotonicity (Every Field `k`)
+#print axioms HyperbolicTensorSpectrum.QuotTree.laminar_small_rank_obstruction
+#print axioms HyperbolicTensorSpectrum.LaminarDecomposition.laminar_siteTensor_decomposition_obstruction
+#print axioms HyperbolicTensorSpectrum.LaminarMonotonicity.laminar_monomial_sum_mono
+
+-- 4. K_{2,3} Stabilizer-Code Theorem & Scaled B_3 Extremizer Wrappers
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_code_restriction
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_spectral_ineq
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_zmod7_d3_g4
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.eight_lt_six_sqrt_two
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.two_lt_three_div_sqrt_two
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_tripod_deficit
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_omega_lower_bound
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_spectral_tripod_deficit
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_spectral_omega_lower_bound
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_no_spectral_realization_of_lt
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_no_spectral_realization_omega_two
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.b3Extremizer_pentagonal_neg
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.b3Extremizer_not_in_cutCone
+#print axioms HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_optimal_over_all_x
+
+-- 5. Open-Book B_3 Finite 5-Point Metric & Non-L1 / Non-Cut-Cone / Non-Hilbert / Non-Tree Witnesses
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.dB3_triangle
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_dist_table
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_isMetric
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_pentagonal_neg
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_embeddable_in_l1
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_embeddable_in_l1
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_in_cutCone
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_weighted_l1
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_hilbert
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_zeroHyperbolic
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3Group_pair_sum
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3NegTypeQuadForm_toeplitz
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3GroupKernel_ge
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_negType_128_pos
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_negative_type
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.b3_sqrt_not_hilbert
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_not_negative_type_of_non_schoenberg
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_sqrt_not_hilbert_of_non_schoenberg
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_hyp2_not_negative_type
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.c5pi2_not_hilbert
+#print axioms HyperbolicTensorSpectrum.OpenBookB3Witness.c5pi2_not_zeroHyperbolic
+
+-- 6. Characteristic-3 Croot-Lev-Pach Abelian-Code Breakdown of Laminar Obstruction
+#print axioms HyperbolicTensorSpectrum.CharPAbelianCounterexample.char3_abelian_code_breaks_laminar_obstruction
+#print axioms HyperbolicTensorSpectrum.CharPAbelianCounterexample.zmod3_abelian_code_breaks_laminar_obstruction
+
+-- 7. Scaled Non-Vacuous Char-2 Center-Routing Bound on H^2 (hypEquilateral4 at R = 4 ln 2)
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.codeC2Pad_equiv_w3Pad
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.w3Pad_center_routing_price_bound
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.w3Pad_scaled_center_routing_price_bound
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypL_lt_two_hypR
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypR_log_lt_three_halves_hypL
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hyperbolic_char2_crofton_no_go
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypEquilateral4_scaled_spectralPoint_exists
+#print axioms HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypEquilateral4_char2_nonvacuous_strict_gap
+
+-- 8. Core Holographic / Ryu-Takayanagi & Beyond-Cut Infrastructure
+#print axioms HyperbolicTensorSpectrum.flatteningSpectralPoint
+#print axioms HyperbolicTensorSpectrum.ryu_takayanagi_min_cut_bound
+#print axioms HyperbolicTensorSpectrum.beyond_rt_equilateral_gap
+#print axioms HyperbolicTensorSpectrum.uEq_flatteningRank_eq
+#print axioms HyperbolicTensorSpectrum.uEq_starTree_linear_separation
+
+-- 9. Theorem D.1: Exact Pure-Target SEP / LOCC Postselection Converse & K_{2,3} Applications
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.separableOp_frob_sum_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.maxEntangledState_schmidt_bound
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.mul_conjTranspose_spectral_data
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.single_branch_separable_prob_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.separable_postselection_prob_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.maxEntangled_separable_postselection_prob_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.k23_to_k2k3_separable_prob_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.k23_to_k2k3_deterministic_and_rate_bound
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.k23_to_epr_ghz_separable_prob_le
+
+-- 10. Constructive Strassen h = 2, R = 7 Exact Separation Witness (q_2 = 8/875, r ≈ 0.7766 > 3/4)
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassen_k3Two_int_eq
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassen_adjoint_norm_sq_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassen_adjoint_norm_sq_tight
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassen_forward_norm_sq_le
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassenKraus_contraction
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassenKraus_isSeparableOp
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassen_ghz7_to_k3Two_exact_prob
+#print axioms HyperbolicTensorSpectrum.LOCCPostselection.three_fourths_lt_strassen_rate
