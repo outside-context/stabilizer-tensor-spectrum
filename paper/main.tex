@@ -21,7 +21,7 @@
 \widowpenalty=10000
 \DeclareUrlCommand\code{\urlstyle{tt}}
 \makeatletter
-\g@addto@macro\UrlBreaks{\do\_}
+\g@addto@macro\UrlBreaks{\do\_\do\-}
 \makeatother
 
 \hypersetup{
@@ -60,28 +60,32 @@
 
 \author{\texttt{whetstone-math}\thanks{Verifiable research alias; public cryptographic identity commitment SHA-256 \texttt{ee2c1eec300093b0\allowbreak 5b76bf00a57154c4\allowbreak fe6d465d73a50a61\allowbreak 8f21e97672070981} recorded in \texttt{IDENTITY\_COMMITMENT.txt}.}}
 
-\date{December 2026}
+\date{December 2026 (Version 2)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study which five-point metrics arise as wire metrics $d_F(i,j)=\log_2 F(E_{ij}(2))$ of points $F$ in Strassen's asymptotic spectrum of tensors, over an arbitrary field $k$.
+We study algebraic tensor restrictions, sharp $\mathrm{CAT}(0)$ five-point inequalities, and quantitative LOCC/separable postselection barriers on the Okamura--Seymour five-site network $K_{2,3}$, situated within the asymptotic spectral geometry of tensors~\cite{Str88,OAI-ETG,Zho26b}.
 
 \medskip
-\noindent\textbf{(A)} Using a $[[3,1,2]]_d$ stabilizer code and Weyl-operator maps indexed by a nonempty 3-AP-free set $G\subset\Z_d^2$ (for odd $d$), we prove an exact restriction $E_{01}(d)\otimes\GHZ_{234}(|G|)\le K_{2,3}(d)$. With Behrend sets and a finite-extension descent this yields, for every spectral point over every field, $d_{01}+2\delta_{234}\le\sum_{i\in\{0,1\},\,j\in\{2,3,4\}}d_{ij}$ and the $\omega_k$-deformed pentagonal inequality $d_{01}+\frac{2}{\omega_k}(d_{23}+d_{24}+d_{34})\le\sum d_{ij}$.
+\noindent\textbf{(A)} Using a $[[3,1,2]]_d$ stabilizer code and Weyl-operator maps indexed by a nonempty 3-AP-free set $G\subset\Z_d^2$ (for odd $d$), we prove an exact simultaneous restriction $E_{01}(d)\otimes\GHZ_{234}(|G|)\le K_{2,3}(d)$. With Behrend sets and finite-extension descent this yields, for every spectral point over every field $k$, $d_{01}+2\delta_{234}\le C:=\sum_{i\in\{0,1\},\,j\in\{2,3,4\}}d_{ij}$ and the $\omega_k$-deformed pentagonal inequality $d_{01}+\frac{2}{\omega_k}P\le C$, where $P:=d_{23}+d_{24}+d_{34}$.
 
 \smallskip
-\noindent\textbf{(B)} We prove that every five points in every $\mathrm{CAT}(0)$ space satisfy $C\ge d(A,B)+\frac{2\sqrt{2}}{3}P$, with equality on an explicit configuration in the three-sheet open book $B_3=\R\times_{\ell_2}T_3$. Consequently no spectral point matches that configuration at scale $c>0$ with Steiner pricing of the triple ($\delta_{234}\le 8c<6\sqrt{2}\,c$, unconditionally). If $B_3$ is spectrally realizable over $k$ up to a common scale, then $\omega_k\ge 3/\sqrt{2}$. This is a barrier against realizing $B_3$, not a lower bound on $\omega_k$.
+\noindent\textbf{(B)} We prove a sharp one-parameter elliptic frontier of global five-point inequalities in $\mathrm{CAT}(0)$ geometry (fully formalized in Lean~4): for every $\alpha\in[0,1]$ and $\beta=\sqrt{1-\alpha^2/9}$ (so $\alpha^2+9\beta^2=9$), every five points $A,B,p_1,p_2,p_3$ in every $\mathrm{CAT}(0)$ space satisfy $C\ge\alpha\,d(A,B)+\beta\,P$, with exact equality along the one-parameter family $A=(-1;o)$, $B=(1;o)$, $p_j=(0;j,3\beta/\alpha)$ in the three-sheet open book $B_3=\R\times_{\ell_2}T_3$. At $(\alpha,\beta)=(1,\frac{2\sqrt{2}}{3})$ ($x=2\sqrt{2}$), this yields $C\ge d(A,B)+\frac{2\sqrt{2}}{3}P$ and shows unconditionally that no spectral point matching that configuration up to a scale $c>0$ can be Steiner-priced on the triple ($\delta_{234}\le 8c<6\sqrt{2}\,c$). At the uniform optimum $\alpha=\beta=\frac{3}{\sqrt{10}}$ ($x=3$, $(d_{01},C,P)=(2,6\sqrt{10},18)$), this yields $C\ge\frac{3}{\sqrt{10}}(d(A,B)+P)$. We also show that while $B_3$ is $\mathrm{CAT}(0)$ and its five-point witnesses are of negative type (though not $L^1$-embeddable), the full space $B_3$ fails negative type.
 
 \smallskip
-\noindent\textbf{(C)} On the Okamura--Seymour instance, the optimal asymptotic restriction rate satisfies $R^*_k\ge\frac{\omega_k}{2(\omega_k-1)}$ ($>0.86455$ whenever $\omega_k<2.371552$), whereas every standard-basis monomial scheme, even with cancellations and subexponential direct-sum overhead, is capped at $6/7$.
+\noindent\textbf{(C)} On the Okamura--Seymour instance $X(Q)=E_{01}(Q)\otimes K_3(Q)$ versus $Y(q)=K_{2,3}(q)$, our stabilizer restriction gives the constructive algebraic lower bound $R^*_k\ge\frac{\omega_k}{2(\omega_k-1)}$, hence $R^*_k\ge\frac{9}{10}=0.9$ over every field by the established bound $\omega_k\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26}. Combining our uniform $\mathrm{CAT}(0)$ bound $C\ge\frac{3}{\sqrt{10}}(d_{01}+P)$ with the $\mathrm{CAT}(0)$ curvature theorem for complete geodesic spectral spaces~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG} yields the stronger non-constructive spectral bound $R^*_k\ge\frac{3}{\sqrt{10}}\approx 0.948683$ over every field. By contrast, every standard-basis monomial scheme, even with cancellations and subexponential direct-sum overhead, is capped at $R_{\mathrm{mon}}\le 6/7\approx 0.8571$.
 
 \smallskip
-\noindent\textbf{(D)} We make the gap between restriction and physical conversion quantitative. For separable operations (hence LOCC) acting on $K_{2,3}(D)$ with target $E_{01}(Q)\otimes K_3(Q)$, success probability $p_{\mathrm{succ}}$ and squared fidelity $f$, we prove the one-shot bound $p_{\mathrm{succ}}f^2\le D^6/Q^8$, as a special case of exact and fixed-fidelity converses for arbitrary pure inputs. It follows that the optimal deterministic squared fidelity at rate $r\ge 3/4$ is $F^{\mathrm{opt}}_{\det}=D^{3-4r+o(1)}$. Conversely, for every odd $d\ge 3$ and nonempty 3-AP-free $G\subset\Z_d^2$, a normalized Fourier-phase stabilizer protocol extracts $E_{01}(d)\otimes\GHZ_{234}(|G|)$ from $K_{2,3}(d)$ with success probability exactly $|G|/d^4$, and composing it with Strassen's algorithm gives exact conversion at every rate $r<\log_2 7/(2(\log_2 7-1))\approx 0.7766$ ($>3/4$) with explicit success probability at least $D^{-5.301-o(1)}$. Hence $R_{\mathrm{LOCC,subexp\text{-}post}}=3/4<\omega/(2(\omega-1))\le R_{\mathrm{SLOCC}}$: above rate $3/4$, any separable protocol maintaining conditional fidelity bounded below by a positive constant must incur an exponentially small success probability in the number of copies.
+\noindent\textbf{(D)} We make the gap between algebraic restriction and physical conversion quantitative. For separable operations (hence LOCC) acting on $K_{2,3}(D)$ with target $E_{01}(Q)\otimes K_3(Q)$, success probability $p_{\mathrm{succ}}$ and squared fidelity $f$, we prove the one-shot bound $p_{\mathrm{succ}}f^2\le D^6/Q^8$, as a special case of exact and fixed-fidelity converses for arbitrary pure inputs. It follows that the optimal deterministic squared fidelity at rate $r\ge 3/4$ is $F^{\mathrm{opt}}_{\det}=D^{3-4r+o(1)}$. Conversely, for every odd $d\ge 3$ and nonempty 3-AP-free $G\subset\Z_d^2$, a normalized Fourier-phase stabilizer protocol extracts $E_{01}(d)\otimes\GHZ_{234}(|G|)$ from $K_{2,3}(d)$ with success probability exactly $|G|/d^4$, and composing it with Strassen's algorithm gives exact conversion at every rate $r<\log_2 7/(2(\log_2 7-1))\approx 0.7766$ ($>3/4$) with explicit success probability at least $D^{-5.301-o(1)}$. Hence
+\[
+R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\tfrac{3}{4}<\tfrac{6}{7}\;(\ge R_{\mathrm{mon}})<\tfrac{9}{10}<\tfrac{3}{\sqrt{10}}\le R_{\mathrm{SLOCC}}=R^*_{\C}\le 1
+\]
+(where $\frac{9}{10}\le\frac{\omega}{2(\omega-1)}\le R^*_{\C}$ holds unconditionally on~\cite{OAI-ETG} via $\omega\le 9/4$, and $\frac{3}{\sqrt{10}}\le R^*_{\C}$ uses~\cite[Thm.~4.3]{OAI-ETG}; under~\cite{OAI-MM2}'s claimed equality $\omega=9/4$, $\frac{\omega}{2(\omega-1)}=\frac{9}{10}<\frac{3}{\sqrt{10}}$): above rate $3/4$, any separable protocol maintaining conditional fidelity bounded below by a positive constant must incur an exponentially small success probability in the number of copies.
 
 \smallskip
-\noindent\textbf{(E)} As a supporting result, we give a characteristic-free proof that laminar weighted flattening ranks extend from shared-index monomials to spectral points, so metric trees are spectrally realizable over every field.
+\noindent\textbf{(E)} As a supporting result, we give a characteristic-free proof via balanced-radix integer filtrations that laminar weighted flattening ranks extend from shared-index monomials to spectral points, so metric trees are spectrally realizable over every field.
 \end{abstract}
 
 \noindent\textbf{Keywords:} asymptotic spectrum of tensors; Strassen duality; stabilizer codes; $\mathrm{CAT}(0)$ geometry; open book; Okamura--Seymour instance; LOCC; separable operations; postselection; formal verification.\\
@@ -89,16 +93,20 @@ We study which five-point metrics arise as wire metrics $d_F(i,j)=\log_2 F(E_{ij
 
 \section{Introduction and main results}\label{sec:intro}
 
-\subsection{Setting}
+\subsection{Setting and contemporary spectral geometry}
 
 Fix a field $k$ and a finite site set $J$. Strassen's asymptotic spectrum $\Delta(\mathcal{T}_J(k))$ is the set of monotone, additive, multiplicative, normalized real functionals on $J$-party tensors. By Strassen's duality theorem~\cite{Str88} it characterizes asymptotic restriction. Each spectral point $F$ assigns to every pair of sites the \emph{wire distance} $d_F(i,j)=\log_2 F(E_{ij}(2))$, where $E_{ij}(2)$ is a two-level shared index (an EPR pair) between $i$ and $j$. To every subset $S$ with $|S|\ge 2$ it assigns the \emph{GHZ price} $\delta_S(F)=\log_2 F(\GHZ_S(2))$. Entanglement swapping makes $d_F$ a pseudometric.
 
-The guiding question is which finite metrics are wire metrics of spectral points.
+Recent work has turned this viewpoint into a developed theory of \emph{asymptotic spectral geometry}. In \emph{Euclidean geometry in the asymptotic spectrum of tensors}~\cite{OAI-ETG} (24~November 2026), OpenAI introduced the notion of a compatible spectral space, proved over every field $k$ that every real Hilbert space is spectrally realizable with mean-width GHZ prices~\cite[Thm.~1.1]{OAI-ETG}, and proved that every spectral space embeds with prices unchanged into a complete uniquely geodesic $\mathrm{CAT}(0)$ spectral space~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG}. In parallel, Zhou~\cite{Zho26a,Zho26b} developed asymptotic spectral geometry over arbitrary fields (characterizing real-tree hulls via geometric median and fractional matching capacities and determining complete-graph asymptotic ranks), Anand~\cite{Ana26} combined~\cite{OAI-ETG,Zho26a} with a sharp five-point $\mathrm{CAT}(0)$ inequality for the pentagon $C_5$ to determine the exact asymptotic rank exponent $49/12$ of the five-cycle graph tensor, Botero, Christandl, Fraser, Leigh, and Nieuwboer~\cite{BCFLN26} showed over $\C$ that laminar weightings on higher-order tensors anchor new spectral points via quantum functionals, and Alderliefste~\cite{Ald26} showed that previously known explicit spectral families (flattening ranks, Strassen's support functionals~\cite{Str91}, and complex quantum functionals~\cite{CVZ}) induce only tree metrics on wires (which lie in the cut cone, as do all finite Euclidean metrics realized by~\cite[Thm.~1.1]{OAI-ETG}). At the same time, the matrix multiplication exponent $\omega_k$ was proved to satisfy $\omega_k\le 9/4$ over $\C$ by OpenAI~\cite{OAI-MM1} and constructively/over every field by Pass~\cite{Pas26}, Amanov--van den Berg--Zuiddam~\cite{AvdBZ26}, and Do\u{g}an--Lysikov--Sakabe--Walter~\cite{DLSW26}; a subsequent preprint by OpenAI~\cite{OAI-MM2} (24~November 2026) further claims the matching lower bound $\omega_k=9/4$ over every field.
 
-All spectral points we are aware of in the literature have wire metrics in the cut cone. These include flattening ranks, Strassen's support functionals (defined on oblique tensors)~\cite{Str91}, the complex quantum functionals of Christandl--Vrana--Zuiddam~\cite{CVZ}, and their block-grouped versions. The first nontrivial test is therefore the pentagonal inequality on five sites, which is the unit-rate inequality associated with the metric LP dual of the Okamura--Seymour multicommodity-flow instance on $K_{2,3}$~\cite{OS}.
+Within this landscape, the first nontrivial five-site test beyond the triangle and five-cycle is the Okamura--Seymour multicommodity-flow instance on $K_{2,3}$~\cite{OS}, whose unit-rate dual inequality is the pentagonal inequality $d_{01}+P\le C$.
 
 \paragraph{Spine of the paper.}
-Non-monomial quantum-code constructions impose new geometric constraints on asymptotic tensor spectra. They separate algebraic tensor restriction from combinatorial (monomial) protocols and from physical LOCC: LOCC with subexponential postselection, and separable operations with subexponential postselection and conditional fidelity bounded below by a positive constant, stop exactly at rate $3/4$, whereas normalized postselected protocols (explicitly Strassen's algorithm up to $\approx 0.7766$, and fixed-block algorithms up to $\omega/(2(\omega-1))$ with rate-dependent exponents) realize SLOCC rates above $3/4$ at inverse-polynomial probability in the bond dimension.
+We study the five-site $K_{2,3}$ network from three complementary angles---algebraic stabilizer restrictions (Theorem~A), sharp global $\mathrm{CAT}(0)$ metric geometry (Theorem~B), and operational quantum conversion under separable operations and LOCC (Theorem~D)---yielding a sharp quantitative rate hierarchy on the Okamura--Seymour instance (Theorem~C):
+\[
+R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\frac{3}{4}\;<\;\frac{6}{7}\;(\ge R_{\mathrm{mon}})\;<\;\frac{9}{10}\;<\;\frac{3}{\sqrt{10}}\;\le\;R^*_k\;\le\;1.
+\]
+Here $3/4$ is the exact ceiling for physical LOCC and fixed-fidelity separable operations with subexponential postselection (Theorem~D), $6/7$ is an unconditional upper bound on standard-basis monomial algebraic schemes (Theorem~C2), $\frac{\omega_k}{2(\omega_k-1)}\ge 9/10$ is a constructive algebraic lower bound via stabilizer codes and $\omega_k\le 9/4$ (Theorems~A1--A2, C1(a), realized physically at inverse-polynomial probability in Theorem~D.5), and $3/\sqrt{10}\approx 0.948683$ is a stronger non-constructive spectral lower bound obtained by combining our sharp uniform $\mathrm{CAT}(0)$ inequality (Theorem~B1) with the $\mathrm{CAT}(0)$ spectral-space curvature theorem~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG} (Theorem~C1(b)). Under the claimed equality $\omega_k=9/4$~\cite{OAI-MM2}, the constructive bound sits at $\frac{\omega_k}{2(\omega_k-1)}=\frac{9}{10}<\frac{3}{\sqrt{10}}$.
 
 \subsection{Notation for five sites}
 
@@ -124,28 +132,43 @@ d_{01}+2\,\delta_{234}\ \le\ C,\qquad\qquad d_{01}+\frac{2}{\omega_k}\,P\ \le\ C
 \]
 \end{namedthm}
 
-\begin{namedthm}[Theorem B1 (global $\mathrm{CAT}(0)$ five-point inequality)]
-For any points $A,B,p_1,p_2,p_3$ in any $\mathrm{CAT}(0)$ space,
+\begin{namedthm}[Theorem B1 (global $\mathrm{CAT}(0)$ five-point elliptic frontier)]
+For every $\alpha\in[0,1]$ and $\beta:=\sqrt{1-\alpha^2/9}$ (equivalently $\alpha^2+9\beta^2=9$ with $\alpha\in[0,1]$, $\beta\in[\frac{2\sqrt{2}}{3},1]$), and any five points $A,B,p_1,p_2,p_3$ in any $\mathrm{CAT}(0)$ space,
 \[
-\sum_{j}\bigl(d(A,p_j)+d(B,p_j)\bigr)\ \ge\ d(A,B)+\frac{2\sqrt{2}}{3}\sum_{j<l}d(p_j,p_l).
+\sum_{j=1}^3\bigl(d(A,p_j)+d(B,p_j)\bigr)\ \ge\ \alpha\,d(A,B)+\beta\sum_{1\le j<l\le 3}d(p_j,p_l).
 \]
+In particular:
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item At $(\alpha,\beta)=(1,\frac{2\sqrt{2}}{3})$: $C\ge d(A,B)+\frac{2\sqrt{2}}{3}P$.
+\item At $(\alpha,\beta)=(\frac{3}{\sqrt{10}},\frac{3}{\sqrt{10}})$: $C\ge\frac{3}{\sqrt{10}}\bigl(d(A,B)+P\bigr)$.
+\end{enumerate}
 \end{namedthm}
 
-\begin{namedthm}[Theorem B2 (sharpness, Steiner no-go, conditional barrier)]
+\begin{namedthm}[Theorem B2 (sharpness on $B_3$, Steiner no-go, and negative-type geometry)]
 \begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{2pt}
-\item Equality holds in B1 for an explicit configuration in $B_3$ with $(d_{01},C,P)=(2,18,12\sqrt{2})$.
-\item Unconditionally, any spectral point matching this configuration up to a common scale $c>0$ has $\delta_{234}\le 8c<6\sqrt{2}\,c$. It therefore cannot price the triple at its Steiner length.
-\item If such a matching point exists over $k$, in particular if $B_3$ is spectrally realizable over $k$, then $\omega_k\ge 3/\sqrt{2}$.
+\item For every $\alpha\in(0,1]$ and $\beta=\sqrt{1-\alpha^2/9}$, equality holds in Theorem~B1 on the explicit configuration $A=(-1;o)$, $B=(1;o)$, $p_j=(0;j,3\beta/\alpha)$ in the three-sheet open book $B_3=\R\times_{\ell_2}T_3$. In particular, $x=2\sqrt{2}$ gives $(d_{01},C,P)=(2,18,12\sqrt{2})$ attaining~(i), and $x=3$ gives $(d_{01},C,P)=(2,6\sqrt{10},18)$ attaining~(ii).
+\item Unconditionally, any spectral point matching the $x=2\sqrt{2}$ configuration up to a common scale $c>0$ has $\delta_{234}\le 8c<6\sqrt{2}\,c$. It therefore cannot price the triple at its Steiner length.
 \item $B_3$ is $\mathrm{CAT}(0)$. The five-point witnesses are of negative type but not $L^1$-embeddable. The full space $B_3$ is not of negative type.
 \end{enumerate}
 \end{namedthm}
 
-\begin{namedthm}[Theorem C1 (beating routing)]
-For $X(Q)=E_{01}(Q)\otimes K_3(Q)$ and $Y(q)=K_{2,3}(q)$, the optimal rate satisfies $\frac{\omega_k}{2(\omega_k-1)}\le R^*_k\le 1$. This exceeds the routing value $3/4$ over every field, and is $>0.86455$ whenever $\omega_k<2.371552$~\cite{WXXZ}.
+\begin{namedthm}[Theorem C1 (Okamura--Seymour rate lower bounds)]
+For $X(Q)=E_{01}(Q)\otimes K_3(Q)$ and $Y(q)=K_{2,3}(q)$, the optimal asymptotic restriction rate satisfies $R^*_k\le 1$, together with two complementary lower bounds over every field $k$:
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{2pt}
+\item \emph{Constructive algebraic bound (from Theorem~A2(ii) and Lemma~5.1):}
+\[
+R^*_k\ \ge\ \frac{\omega_k}{2(\omega_k-1)}\ >\ \frac{3}{4},
+\]
+and by the arbitrary-field bound $\omega_k\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26}, $R^*_k\ge\frac{9}{10}=0.9$.
+\item \emph{Spectral-geometric bound (from Theorem~B1(ii) and~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG}):} assuming the $\mathrm{CAT}(0)$ embedding of complete geodesic spectral spaces~\cite[Thm.~4.3]{OAI-ETG},
+\[
+R^*_k\ \ge\ \frac{3}{\sqrt{10}}\ \approx\ 0.948683.
+\]
+\end{enumerate}
 \end{namedthm}
 
 \begin{namedthm}[Theorem C2 (monomial barrier)]
-If $X(Q)$ is a sum of $L$ standard-basis monomial images of $Y(q)$, cancellations allowed, then $Q^7\le q^6 L^3$. Hence monomial schemes with $L=2^{o(n)}$ have rate at most $6/7$.
+If $X(Q)$ is a sum of $L$ standard-basis monomial images of $Y(q)$, cancellations allowed, then $Q^7\le q^6 L^3$. Hence standard-basis monomial schemes with $L=2^{o(n)}$ have rate at most $6/7\approx 0.8571$.
 \end{namedthm}
 
 \begin{namedthm}[Theorem D (LOCC versus SLOCC; Section~\ref{sec:locc})]
@@ -157,8 +180,9 @@ Let $\Phi$ be a pure $m$-partite state with local support dimensions $d_i$, $D_{
 \item \emph{(D.4.)} For odd $d\ge 3$ and nonempty 3-AP-free $G\subset\Z_d^2$, a one-way LOCC protocol with postselection converts $K_{2,3}(d)$ to $E_{01}(d)\otimes\GHZ_{234}(|G|)$ exactly with $p_{\mathrm{succ}}=|G|/d^4$. For Behrend sets this matches the converse $d^4/|G|^3$ at the leading exponent.
 \item \emph{(D.5.)} Composition with any exact rank-$\mathsf{R}$ algorithm for $h\times h$ matrix multiplication, $\tau=\log_h\mathsf{R}$, gives exact conversion at every rate $r<\tau/(2(\tau-1))$ with $p_{\mathrm{succ}}\ge D^{-O(1)}$. For Strassen's algorithm, $r<0.7766$ with $p_{\mathrm{succ}}\ge D^{-5.301-o(1)}$. Consequently
 \[
-R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\tfrac{3}{4}<\tfrac{\omega}{2(\omega-1)}\le R_{\mathrm{SLOCC}}=R^*_{\C}.
+R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\tfrac{3}{4}<\tfrac{9}{10}\le\tfrac{\omega}{2(\omega-1)}\le R_{\mathrm{SLOCC}}=R^*_{\C},\qquad \tfrac{3}{\sqrt{10}}\le R^*_{\C}
 \]
+(where $\frac{9}{10}$ uses $\omega\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26} and $\frac{3}{\sqrt{10}}\approx 0.948683$ uses Theorem~B1(ii) together with~\cite[Thm.~4.3]{OAI-ETG}).
 \end{itemize}
 \end{namedthm}
 
@@ -168,13 +192,13 @@ The deterministic rate $3/4$ also follows from an elementary entropy monotone (S
 Over every field, for every laminar family of cuts with nonnegative (or positive on active cuts) weights summing to $1$, there is a spectral point equal to the weighted geometric mean of flattening ranks on all products of shared indices. Consequently every metric tree is spectrally realizable, with Steiner (hull-length) GHZ prices.
 \end{namedthm}
 
-\subsection{Scope and honesty statement}
+\subsection{Positioning, version 2 revision note, and scope}\label{subsec:scope}
 
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item We do \textbf{not} prove that $B_3$ fails to be spectrally realizable. Theorems~A2 and~B2 show this would follow from $\omega_k<3/\sqrt{2}\approx 2.1213$. Conversely, realizing $B_3$ would prove $\omega_k\ge 3/\sqrt{2}$. Theorem~B1 shows that $3/\sqrt{2}$ is the best threshold obtainable from Theorem~A2(ii) on any $\mathrm{CAT}(0)$ space.
-\item No new unconditional bound on $\omega_k$ is claimed.
-\item The ingredients have clear precedents: Weyl error bases and three-share codes, AP-free diagonal extraction~\cite{Beh46,Str87}, graph-tensor restriction, and hypermetric inequalities~\cite{DL}. We have not found the simultaneous five-party statement of Theorem~A1 or the optimized five-point $\mathrm{CAT}(0)$ inequality of Theorem~B1 in the literature, but we have not carried out an exhaustive search and do not certify priority.
-\item Section~\ref{sec:lean} separates machine-checked statements from paper-level proofs.
+\item \textbf{Attribution to prior art.} The spectral-space and wire-metric framework, Euclidean spectral realizability, and the $\mathrm{CAT}(0)$ curvature theorem for complete geodesic spectral spaces are due to OpenAI~\cite{OAI-ETG}; our Lean formalization of Strassen strict comparison, monomial extension, and subset normalization (\code{StrassenExtension.lean}, \code{LaminarCroftonStrassen.lean}) also follows the proof architecture of~\cite[§2.2, Lemma~2.2, Thm.~3.1]{OAI-ETG}. Contemporaneous spectral-geometry results on general graph tensors and the five-cycle $C_5$ appear in~\cite{Zho26a,Zho26b,Ana26}, complex laminar quantum functionals in~\cite{BCFLN26}, and the tree-metric classification of earlier explicit spectral points in~\cite{Ald26}. The upper bound $\omega_k\le 9/4$ over every field is due to~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26}; the matching lower bound $\omega_k=9/4$ is claimed in the preprint~\cite{OAI-MM2}.
+\item \textbf{What is new here.} Our contributions are: (1) the simultaneous five-party stabilizer-code restriction $E_{01}(d)\otimes\GHZ_{234}(|G|)\le K_{2,3}(d)$ (Theorem~A1) and its arbitrary-field spectral consequences (Theorem~A2); (2) the sharp global $\mathrm{CAT}(0)$ five-point elliptic frontier $C\ge\alpha\,d(A,B)+\beta P$ ($\alpha^2+9\beta^2=9$, $\alpha\in[0,1]$) for the $K_{2,3}$ pattern, fully formalized in Lean~4, together with its $B_3$ extremizers, Steiner no-go, and non-negative-type certification (Theorems~B1--B2); (3) the resulting Okamura--Seymour rate lower bounds $R^*_k\ge 9/10$ (constructive) and $R^*_k\ge 3/\sqrt{10}\approx 0.948683$ (via~\cite[Thm.~4.3]{OAI-ETG}), separated from the $6/7$ standard-basis monomial cap (Theorems~C1--C2); (4) the one-shot fixed-fidelity separable-operation converse $p_{\mathrm{succ}}f^2\le D^6/Q^8$, exact deterministic fidelity exponent $D^{3-4r+o(1)}$, and normalized Fourier-phase / Strassen postselection protocols (Theorem~D); and (5) the characteristic-free balanced-radix laminar rank obstruction (Lemma~7.2 and Theorem~E).
+\item \textbf{Status of $B_3$ and $\omega_k$.} We do \textbf{not} prove that $B_3$ fails to be spectrally realizable, and no new unconditional bound on $\omega_k$ is claimed. Since $9/4>3/\sqrt{2}\approx 2.1213$, Theorem~A2(ii) alone does not obstruct $B_3$ under the claimed equality $\omega_k=9/4$~\cite{OAI-MM2}; indeed, under~\cite[Thm.~4.3]{OAI-ETG}, Theorem~B1(i) ($2\sqrt{2}/3\approx 0.9428$) strictly strengthens Theorem~A2(ii) ($2/\omega_k=8/9$ at $\omega_k=9/4$) on wire metrics.
+\item \textbf{Version 2 revision note (updating Hexagon \texttt{2612.02354v1}).} Version~1 omitted~\cite{OAI-ETG} from its bibliography despite citing it in companion Lean comments, used pre-October 2026 matrix-multiplication baselines ($\omega<2.371552$), highlighted a conditional barrier ($\omega_k\ge 3/\sqrt{2}$) that is non-binding under $\omega_k=9/4$, mischaracterized~\cite{VC17}, and did not extract the stronger $\mathrm{CAT}(0)$ rate bound $R^*_k\ge 3/\sqrt{10}$ implied by Theorem~B1 together with~\cite[Thm.~4.3]{OAI-ETG}. Version~2 corrects all of these points: it adds full citations and attribution to~\cite{OAI-ETG,OAI-ATG,OAI-MM1,OAI-MM2,Pas26,AvdBZ26,DLSW26,Zho26a,Zho26b,Ana26,BCFLN26,Ald26}, updates all $\omega_k$-dependent numerics to $\omega_k\le 9/4$ (while qualifying $\omega_k=2$ benchmarks against~\cite{OAI-MM2}), drops the former Theorem~B2(c) as a headline claim, upgrades Theorem~B1 to the full elliptic frontier $\alpha^2+9\beta^2=9$ with a complete Lean~4 formalization (\code{CAT0FivePoint.lean}), states and formally verifies (under the explicit hypothesis of~\cite[Thm.~4.3]{OAI-ETG}) the stronger bound $R^*_k\ge 3/\sqrt{10}\approx 0.948683$, fixes the summary of~\cite{VC17} in Section~\ref{subsec:multipartite}, and adds an explicit AI-assistance provenance disclosure in Section~\ref{sec:lean}.
 \end{itemize}
 
 \section{Preliminaries}\label{sec:prelim}
@@ -206,7 +230,7 @@ The \emph{asymptotic spectrum} $\Delta(\mathcal{T}_J(k))$ is the set of maps $F$
 \end{enumerate}
 \end{namedthm}
 
-The \emph{matrix multiplication exponent} is $\omega_k=\lim_n\frac{1}{n}\log_2 R_k(\langle 2^n,2^n,2^n\rangle)$, where $R_k$ is tensor rank over $k$. We use $2\le\omega_k\le\log_2 7<3$ over every field.
+The \emph{matrix multiplication exponent} is $\omega_k=\lim_n\frac{1}{n}\log_2 R_k(\langle 2^n,2^n,2^n\rangle)$, where $R_k$ is tensor rank over $k$. Over every field $k$, $2\le\omega_k\le 9/4<\log_2 7<3$, where $\omega_k\le\log_2 7$ is Strassen~\cite{Str69} and $\omega_k\le 9/4$ is established over $\C$ in~\cite{OAI-MM1} and over every field in~\cite{Pas26,AvdBZ26,DLSW26}. The preprint~\cite{OAI-MM2} further claims the matching lower bound $\omega_k=9/4$ over every field; none of our proofs assume this lower bound, and we flag explicitly where $\omega_k=9/4$ affects conditional benchmarks.
 
 \subsection{Wire distances and GHZ prices}
 
@@ -241,16 +265,18 @@ Applying $\sum_a e_a^*\otimes e_a^*$ at site $j$ gives $E_{il}(q)\le E_{ij}(q)\o
 \paragraph{Normalization.}
 Since $d_F\le 1$, no raw spectral point matches a metric of diameter greater than $1$. Matching is therefore always understood up to a positive scale common to all prices.
 
-\subsection{Scaled spectral price systems}
+\subsection{Scaled spectral price systems and spectral spaces}
 
 \begin{nameddef}[Definition 2.5]\label{def:2.5}
 Let $(X,d_X)$ be a metric space and $x:J\to X$ an injective finite placement.
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item A \emph{spectral realization of $x$ over $k$} is a pair $(F,c)$ with $F\in\Delta(\mathcal{T}_J(k))$, $c>0$, and $d_F(i,j)=c\,d_X(x_i,x_j)$ for all $i,j$. Its \emph{price function} is $H(T)=c^{-1}\log_2 F(T)$ for $F(T)>0$ (with $H(T)=-\infty$ if $F(T)=0$), so $H(E_{ij}(2))=d_X(x_i,x_j)$.
-\item $(X,d_X)$ is \emph{spectrally realizable over $k$} if every injective finite placement has a spectral realization. A choice of realizations is a \emph{scaled spectral price system} $(X,d_X,H)$. We impose no compatibility between different placements. This makes the negative results below stronger and the positive result (Theorem~E) weaker.
+\item $(X,d_X)$ is \emph{spectrally realizable over $k$} if every injective finite placement has a spectral realization. A choice of realizations is a \emph{scaled spectral price system} $(X,d_X,H)$. Following~\cite[§2.2]{OAI-ETG}, a \emph{spectral space} imposes compatibility across enlarging finite subsets $S\subset X$ via subset normalization; here we drop cross-placement compatibility in Definition~2.5, which makes negative results (such as Theorem~B2(b)) stronger and positive results (such as Theorem~E) weaker.
 \item A realization is \emph{Steiner-priced on $S$} if $H(\GHZ_S(2))$ equals the infimal length of a connected subset of $X$ containing $x(S)$.
 \end{itemize}
 \end{nameddef}
+
+Conversely, by subset normalization and metric-quotient identification of zero-distance sites~\cite[§2.2]{OAI-ETG}, any single spectral point $F\in\Delta(\mathcal{T}_J(k))$ turns $(J/\!\sim,d_F)$ into a finite spectral space retaining all logarithmic prices $\log_2 F(T)$. By~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG}, every spectral space embeds with prices unchanged into a complete uniquely geodesic $\mathrm{CAT}(0)$ spectral space. In particular, every five-site wire pseudometric $d_F$ pulls back from a $\mathrm{CAT}(0)$ space.
 
 \begin{nameddef}[Remark 2.6 (universal constraints on three sites)]
 For sites $2,3,4$ and every $F$,
@@ -381,51 +407,59 @@ Theorem~A2(i) and Theorem~2.1(i).
 \end{proof}
 
 \begin{nameddef}[Remark 3.5]
-The pentagonal inequality $d_{01}+P\le C$ implies (ii) for every $\omega_k\ge 2$, since $2/\omega_k\le 1$ and $P\ge 0$. Conversely, when $\omega_k=2$, (ii) coincides with the pentagonal inequality. Thus a spectral violation of the pentagonal inequality would imply $\omega_k>2$.
+The pentagonal inequality $d_{01}+P\le C$ implies (ii) for every $\omega_k\ge 2$, since $2/\omega_k\le 1$ and $P\ge 0$. If $\omega_k=2$ held, (ii) would coincide with the pentagonal inequality; however, the preprint~\cite{OAI-MM2} claims $\omega_k=9/4>2$ over every field, under which (ii) reads $d_{01}+\frac{8}{9}P\le C$ and is strictly weaker on wire metrics than the $\mathrm{CAT}(0)$ bound $d_{01}+\frac{2\sqrt{2}}{3}P\le C$ of Theorem~B1(i) combined with~\cite[Thm.~4.3]{OAI-ETG}. By contrast, Theorem~A2(i) constrains the genuine three-party GHZ price $\delta_{234}$ (yielding the unconditional Steiner no-go in Theorem~B2(b)) and Theorem~A1 yields constructive protocols (Theorems~C1(a), D.4, D.5) without relying on~\cite{OAI-ETG}.
 \end{nameddef}
 
-\section{Theorem B: the sharp \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} bound \texorpdfstring{$3/\sqrt{2}$}{3/sqrt(2)} and the three-sheet open book}\label{sec:thmB}
+\section{Theorem B: the sharp \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} elliptic frontier and the three-sheet open book}\label{sec:thmB}
 
-In this section $d$ is a metric and $\kappa:=\frac{2\sqrt{2}}{3}$, so $\kappa^2=\frac{8}{9}$ and $1-\kappa^2=\frac{1}{9}$.
+In this section $d$ is a metric (or pseudometric). We establish a sharp one-parameter elliptic frontier of five-point $\mathrm{CAT}(0)$ inequalities for the $K_{2,3}$ pattern, unifying our original bound $(\alpha,\beta)=(1,\frac{2\sqrt{2}}{3})$ with the sharp uniform bound $(\alpha,\beta)=(\frac{3}{\sqrt{10}},\frac{3}{\sqrt{10}})$. This parallels Anand's sharp five-point $\mathrm{CAT}(0)$ inequality for the five-cycle $C_5$~\cite{Ana26}, for the distinct five-site pattern $K_{2,3}$. The complete global proof of Theorem~B1 is machine-checked in Lean~4 (\code{CAT0FivePoint.cat0_five_point_elliptic_bound}).
 
-\subsection{The global five-point inequality}
+\subsection{The global five-point elliptic frontier}
 
-A $\mathrm{CAT}(0)$ space is a geodesic metric space in which every geodesic triangle is at least as thin as its Euclidean comparison triangle~\cite{BH}.
+A $\mathrm{CAT}(0)$ space is a geodesic metric space in which every geodesic triangle is at least as thin as its Euclidean comparison triangle~\cite{BH}; equivalently, along a constant-speed geodesic $\gamma:[0,1]\to X$ from $A$ to $B$, every point $p\in X$ satisfies the Bruhat--Tits comparison inequality
+\[
+d(p,\gamma(t))^2\ \le\ (1-t)\,d(p,A)^2+t\,d(p,B)^2-t(1-t)\,d(A,B)^2\qquad(t\in[0,1]).
+\]
 
 \begin{namedthm}[Theorem B1]\label{thm:B1}
-Let $A,B,p_1,p_2,p_3$ be points of a $\mathrm{CAT}(0)$ space. Put $P=\sum_{j<l}d(p_j,p_l)$ and $C=\sum_j\bigl(d(A,p_j)+d(B,p_j)\bigr)$. Then
+Let $A,B,p_1,p_2,p_3$ be points of a $\mathrm{CAT}(0)$ space. Put $P=\sum_{j<l}d(p_j,p_l)$ and $C=\sum_j\bigl(d(A,p_j)+d(B,p_j)\bigr)$. For every $\alpha\in[0,1]$ and $\beta:=\sqrt{1-\alpha^2/9}$ (so $\alpha^2+9\beta^2=9$),
 \begin{equation}\tag{4.1}\label{eq:4.1}
-C\ \ge\ d(A,B)+\kappa P.
+C\ \ge\ \alpha\,d(A,B)+\beta\,P.
 \end{equation}
+In particular:
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
+\item Taking $\alpha=1$, $\beta=\frac{2\sqrt{2}}{3}$ gives $C\ge d(A,B)+\frac{2\sqrt{2}}{3}P$.
+\item Taking $\alpha=\beta=\frac{3}{\sqrt{10}}$ gives the sharp uniform bound $C\ge\frac{3}{\sqrt{10}}\bigl(d(A,B)+P\bigr)$.
+\end{enumerate}
 \end{namedthm}
 
 \begin{proof}
-If $A=B$, summing $d(p_j,p_l)\le d(A,p_j)+d(A,p_l)$ over the three pairs gives $P\le C$, and $\kappa<1$. Otherwise rescale so that $d(A,B)=2$ and fix a geodesic $[A,B]$.
+Write $a:=\alpha/3\in[0,\frac{1}{3}]$, so $a^2+\beta^2=1$ and $\beta\in[\frac{2\sqrt{2}}{3},1]$. If $d(A,B)=0$, summing $d(p_j,p_l)\le d(A,p_j)+d(A,p_l)$ over the three pairs gives $P\le C$, and $\beta\le 1$. Otherwise rescale so that $d(A,B)=2$ and fix a geodesic $[A,B]$; we must prove $C-\beta P\ge 2\alpha=6a$.
 
 \paragraph{Step 1 (reduction to the plane).}
 For each $j$ take a comparison triangle with $\bar A=(-1,0)$, $\bar B=(1,0)$ and tip $z_j=(x_j,t_j)$, $t_j\ge 0$, so that $|z_j-\bar A|=d(A,p_j)$ and $|z_j-\bar B|=d(B,p_j)$. Thus $C=\sum_j(|z_j-\bar A|+|z_j-\bar B|)$.
 
-For $\beta\in[-1,1]$ let $m_\beta\in[A,B]$ be the point at distance $1+\beta$ from $A$. The $\mathrm{CAT}(0)$ inequality gives $d(p_j,m_\beta)\le|z_j-(\beta,0)|$. So for $j\ne l$,
+For $\beta'\in[-1,1]$ let $m_{\beta'}=\gamma((1+\beta')/2)\in[A,B]$ be the point at distance $1+\beta'$ from $A$. The $\mathrm{CAT}(0)$ comparison inequality gives $d(p_j,m_{\beta'})\le|z_j-(\beta',0)|$. So for $j\ne l$,
 \begin{equation}\tag{4.2}\label{eq:4.2}
-d(p_j,p_l)\ \le\ \min_{\beta\in[-1,1]}\bigl(|z_j-(\beta,0)|+|z_l-(\beta,0)|\bigr).
+d(p_j,p_l)\ \le\ \min_{\beta'\in[-1,1]}\bigl(|z_j-(\beta',0)|+|z_l-(\beta',0)|\bigr).
 \end{equation}
 The minimum is over the segment, not the whole line. Reflecting across the full line would give a false bound when the straight path meets the line outside the segment.
 
 \paragraph{Step 2 (dual form of~\eqref{eq:4.2}).}
-For $u\in[-1,1]$ let $\nu(u)=(u,\sqrt{1-u^2})$. We claim that the right side of~\eqref{eq:4.2} equals
+For $u\in[-1,1]$ let $\nu(u)=(u,\eta(u))$ with $\eta(u)=\sqrt{1-u^2}$. We claim that the right side of~\eqref{eq:4.2} equals
 \begin{equation}\tag{4.3}\label{eq:4.3}
 \max_{u,u'\in[-1,1]}\bigl(\nu(u)\cdot z_j+\nu(u')\cdot z_l-|u+u'|\bigr).
 \end{equation}
-Write each norm as $|w|=\max_{|\xi|\le 1}\xi\cdot w$. The right side of~\eqref{eq:4.2} is then $\min_\beta\max_{\xi,\eta}\bigl[\xi\cdot z_j+\eta\cdot z_l-\beta(\xi_x+\eta_x)\bigr]$, with $\xi,\eta$ in the closed unit disk. The bracket is affine in $\beta$ and linear in $(\xi,\eta)$ on compact convex sets. By von Neumann's minimax theorem, $\min$ and $\max$ may be exchanged. Then $\min_\beta[-\beta(\xi_x+\eta_x)]=-|\xi_x+\eta_x|$. For fixed horizontal components $\xi_x=u$, $\eta_x=u'$, the expression is maximized by taking the vertical components as large as possible, because $t_j,t_l\ge 0$. This gives~\eqref{eq:4.3}.
+Write each norm as $|w|=\max_{|\xi|\le 1}\xi\cdot w$. The right side of~\eqref{eq:4.2} is then $\min_{\beta'}\max_{\xi,\eta}\bigl[\xi\cdot z_j+\eta\cdot z_l-\beta'(\xi_x+\eta_x)\bigr]$, with $\xi,\eta$ in the closed unit disk. The bracket is affine in $\beta'$ and linear in $(\xi,\eta)$ on compact convex sets. By von Neumann's minimax theorem, $\min$ and $\max$ may be exchanged. Then $\min_{\beta'}[-\beta'(\xi_x+\eta_x)]=-|\xi_x+\eta_x|$. For fixed horizontal components $\xi_x=u$, $\eta_x=u'$, the expression is maximized by taking the vertical components as large as possible, because $t_j,t_l\ge 0$. This gives~\eqref{eq:4.3}. (In our Lean formalization \code{CAT0FivePoint.lean}, the direction needed for~\eqref{eq:4.4} is proved directly and without minimax by taking a minimizer $\beta^*\in[-1,1]$ of $|z_j-(\beta',0)|+|z_l-(\beta',0)|$ and reading off the unit direction slopes $u,u'$ via elementary first-order optimality at $\beta^*$.)
 
 \paragraph{Step 3 (bookkeeping).}
 For each pair $\{j,l\}$ choose maximizers in~\eqref{eq:4.3}, and denote by $u_{jl}$ the slope attached to tip $j$ and by $u_{lj}$ the slope attached to tip $l$. Each tip $j$ carries two slopes, $a_j$ and $b_j$, labelled so that $a_j\ge b_j$. Define
 \[
-\mu_j=\frac{\kappa}{2}\bigl(\nu(a_j)+\nu(b_j)\bigr),\qquad T=\sum_{j<l}|u_{jl}+u_{lj}|,\qquad D=\sum_j(a_j-b_j),\qquad M=\max_{j\ne l}|u_{jl}|.
+\mu_j=\frac{\beta}{2}\bigl(\nu(a_j)+\nu(b_j)\bigr),\qquad T=\sum_{j<l}|u_{jl}+u_{lj}|,\qquad D=\sum_j(a_j-b_j),\qquad M=\max_{j\ne l}|u_{jl}|.
 \]
 Summing~\eqref{eq:4.2}--\eqref{eq:4.3} over the three pairs,
 \begin{equation}\tag{4.4}\label{eq:4.4}
-\kappa P\ \le\ 2\sum_j\mu_j\cdot z_j-\kappa T.
+\beta P\ \le\ 2\sum_j\mu_j\cdot z_j-\beta T.
 \end{equation}
 
 \paragraph{Step 4 (odd-cycle inequality).}
@@ -444,46 +478,42 @@ Let $\phi_j=\max\{h_x:\ h\in\R^2,\ |\mu_j+h|\le 1,\ |\mu_j-h|\le 1\}$. For admis
 \[
 |z_j-\bar A|+|z_j-\bar B|\ \ge\ (\mu_j+h)\cdot(z_j-\bar A)+(\mu_j-h)\cdot(z_j-\bar B)=2\mu_j\cdot z_j+2h_x.
 \]
-Hence $C\ge 2\sum_j(\mu_j\cdot z_j+\phi_j)$. With~\eqref{eq:4.4}, $C-\kappa P\ge 2\sum_j\phi_j+\kappa T$. It therefore suffices to prove
+Hence $C\ge 2\sum_j(\mu_j\cdot z_j+\phi_j)$. With~\eqref{eq:4.4}, $C-\beta P\ge 2\sum_j\phi_j+\beta T$. It therefore suffices to prove
 \begin{equation}\tag{4.6}\label{eq:4.6}
-2\sum_j\phi_j+\kappa T\ \ge\ 2.
+2\sum_j\phi_j+\beta T\ \ge\ 6a.
 \end{equation}
 
-\paragraph{Step 6 (case $M\le\kappa$).}
-Write $a_j=\sin\theta$, $b_j=\sin\theta'$ with $\theta,\theta'\in[-\frac{\pi}{2},\frac{\pi}{2}]$, and put $\sigma=\frac{\theta+\theta'}{2}$, $\psi=\frac{\theta-\theta'}{2}$. Then $\nu(a_j)+\nu(b_j)=2\cos\psi\,(\sin\sigma,\cos\sigma)$, so $\mu_j=\kappa\cos\psi\,(\sin\sigma,\cos\sigma)$ and $|\mu_j|=\kappa\cos\psi$.
-
-Let $h=\sqrt{1-\kappa^2\cos^2\psi}\,(\cos\sigma,-\sin\sigma)$. Then $h\perp\mu_j$ and $|\mu_j\pm h|^2=|\mu_j|^2+|h|^2=1$, so $h$ is admissible. If $\mu_j=0$ the same $h$ is a unit vector and is admissible. Therefore, with $\eta(u)=\sqrt{1-u^2}$,
+\paragraph{Step 6 (case $M\le\beta$).}
+Write $v_1=a_j+b_j$, $v_2=\eta(a_j)+\eta(b_j)\ge 0$, and $L=\sqrt{v_1^2+v_2^2}$, so $\mu_j=\frac{\beta}{2}(v_1,v_2)$ with $|\mu_j|=\frac{\beta}{2}L\le\beta\le 1$. If $L=0$ then $\mu_j=0$, and $h=(1,0)$ is admissible with $2h_x=2\ge a_j-b_j=\sqrt{a^2 v_2^2+(a_j-b_j)^2}$. Otherwise set $h=L^{-1}\sqrt{1-\frac{\beta^2}{4}L^2}\,(v_2,-v_1)$, which is orthogonal to $\mu_j$ with $|\mu_j\pm h|^2=1$. Using $1-\beta^2=a^2$ and the identity $v_2^2(4-L^2)=L^2(a_j-b_j)^2$ (from $4-L^2=(a_j-b_j)^2+(\eta(a_j)-\eta(b_j))^2$ and $v_2(\eta(a_j)-\eta(b_j))=-v_1(a_j-b_j)$), we obtain in both cases
 \[
-2\phi_j\ \ge\ 2\cos\sigma\sqrt{1-\tfrac{8}{9}\cos^2\psi}=\sqrt{\tfrac{1}{9}\bigl(\eta(a_j)+\eta(b_j)\bigr)^2+(a_j-b_j)^2}.
+2\phi_j\ \ge\ 2h_x\ =\ \sqrt{a^2\bigl(\eta(a_j)+\eta(b_j)\bigr)^2+(a_j-b_j)^2}.
 \]
-The equality uses $\eta(a_j)+\eta(b_j)=2\cos\sigma\cos\psi$, $a_j-b_j=2\cos\sigma\sin\psi$ and $\frac{1}{9}\cos^2\psi+\sin^2\psi=1-\frac{8}{9}\cos^2\psi$.
-
-Project the vector $\bigl(\frac{1}{3}(\eta(a_j)+\eta(b_j)),\,a_j-b_j\bigr)$ onto the unit vector $(\sqrt{1-M^2},M)$. Since all six slopes satisfy $\eta\ge\sqrt{1-M^2}$,
+Project the vector $\bigl(a(\eta(a_j)+\eta(b_j)),\,a_j-b_j\bigr)$ onto the unit vector $(\sqrt{1-M^2},M)$. Since all six slopes satisfy $\eta\ge\sqrt{1-M^2}$,
 \[
-2\phi_j\ \ge\ \tfrac{2}{3}(1-M^2)+M(a_j-b_j).
+2\phi_j\ \ge\ 2a(1-M^2)+M(a_j-b_j).
 \]
-Summing over $j$ and using $\kappa\ge M$ and~\eqref{eq:4.5},
+Summing over $j$, using $\beta\ge M$, \eqref{eq:4.5}, and $a\le\frac{1}{3}$ (so $2-6a\ge 0$),
 \[
-2\sum_j\phi_j+\kappa T\ \ge\ 2(1-M^2)+M(D+T)\ \ge\ 2(1-M^2)+2M^2=2.
+2\sum_j\phi_j+\beta T\ \ge\ 6a(1-M^2)+M(D+T)\ \ge\ 6a(1-M^2)+2M^2\ =\ 6a+(2-6a)M^2\ \ge\ 6a.
 \]
 
-\paragraph{Step 7 (case $M>\kappa$).}
-Let $s=\sqrt{1-\kappa^2+\kappa^2 M^2}-\kappa M\ge 0$, so that $s^2+2\kappa Ms+\kappa^2=1$. For any slope $u$ with $|u|\le M$,
+\paragraph{Step 7 (case $M>\beta$).}
+Let $s=\sqrt{a^2+\beta^2 M^2}-\beta M\ge 0$, so that $s^2+2\beta Ms+\beta^2=1$. For any slope $u$ with $|u|\le M$,
 \[
-|\kappa\nu(u)\pm s(1,0)|^2=\kappa^2\pm 2\kappa su+s^2\ \le\ \kappa^2+2\kappa sM+s^2=1.
+|\beta\nu(u)\pm s(1,0)|^2=\beta^2\pm 2\beta su+s^2\ \le\ \beta^2+2\beta sM+s^2=1.
 \]
-Thus $\kappa\nu(a_j)+s(1,0)$ and $\kappa\nu(b_j)-s(1,0)$ lie in the unit disk. Their mean is $\mu_j$, so $h=\frac{\kappa}{2}(\nu(a_j)-\nu(b_j))+s(1,0)$ is admissible and $2\phi_j\ge\kappa(a_j-b_j)+2s$. By~\eqref{eq:4.5},
+Thus $\beta\nu(a_j)+s(1,0)$ and $\beta\nu(b_j)-s(1,0)$ lie in the unit disk. Their mean is $\mu_j$, so $h=\frac{\beta}{2}(\nu(a_j)-\nu(b_j))+s(1,0)$ is admissible and $2\phi_j\ge\beta(a_j-b_j)+2s$. By~\eqref{eq:4.5},
 \[
-2\sum_j\phi_j+\kappa T\ \ge\ \kappa(D+T)+6s\ \ge\ 2\kappa M+6s.
+2\sum_j\phi_j+\beta T\ \ge\ \beta(D+T)+6s\ \ge\ 2\beta M+6s.
 \]
-With $z=\kappa M$, the inequality $2z+6s\ge 2$ reads $3\sqrt{\tfrac{1}{9}+z^2}\ge 1+2z$. Squaring, this is $5z^2\ge 4z$, which holds because $z>\kappa^2=\frac{8}{9}>\frac{4}{5}$.
+With $z=\beta M$, we have $2z+6s=6\sqrt{a^2+z^2}-4z$. The inequality $6\sqrt{a^2+z^2}\ge 6a+4z$ is equivalent upon squaring to $4z(5z-12a)\ge 0$, which holds because $z>\beta^2=1-a^2\ge\frac{8}{9}$, so $5z>\frac{40}{9}>4\ge 12a$.
 
 This proves~\eqref{eq:4.6} and hence~\eqref{eq:4.1}.
 \end{proof}
 
 The proof makes no assumption on the position of the five points. It does not classify equality cases.
 
-\subsection{The open book \texorpdfstring{$B_3$}{B3}}
+\subsection{The open book \texorpdfstring{$B_3$}{B3} and spectral-space consequence}
 
 Let $T_3$ be the metric star with three rays $\rho_1,\rho_2,\rho_3$ glued at a vertex $o$ (the infinite-leg $K_{1,3}$). Let
 \[
@@ -491,42 +521,43 @@ B_3=\R\times_{\ell_2}T_3,\qquad d\bigl((s,x),(s',x')\bigr)=\sqrt{(s-s')^2+d_{T_3
 \]
 We write $(s;j,t)$ for the point with spine coordinate $s$ at distance $t$ along $\rho_j$, and $(s;o)$ for spine points.
 
-\paragraph{Two five-point configurations.}
+\paragraph{Open-book configurations.}
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Extremizer} (formalized as \code{b3Extremizer}): $A=(-1;o)$, $B=(1;o)$, $p_j=(0;j,2\sqrt{2})$ for $j=1,2,3$. Then $d(A,B)=2$, $d(A,p_j)=d(B,p_j)=3$ and $d(p_j,p_l)=4\sqrt{2}$. So $(d_{01},C,P)=(2,18,12\sqrt{2})$.
-\item \emph{First witness} (formalized as \code{b3Five}): $A=(0;o)$, $B=(1;o)$, $p_1=(0;1,1)$, $p_2=(0;2,1)$, $p_3=(1;3,1)$. Then $d_{01}=1$, $C=3+3\sqrt{2}$ and $P=2+2\sqrt{5}$.
+\item \emph{Elliptic family} (formalized as \code{b3Family}): for $x\ge 0$, $A=(-1;o)$, $B=(1;o)$, $p_j=(0;j,x)$ ($j=1,2,3$), giving $d(A,B)=2$, $d(A,p_j)=d(B,p_j)=\sqrt{1+x^2}$, $C=6\sqrt{1+x^2}$, and $P=6x$. Two key instances are:
+  \begin{itemize}\setlength{\itemsep}{1pt}
+  \item $x=2\sqrt{2}$ (\code{b3Extremizer}): $(d_{01},C,P)=(2,18,12\sqrt{2})$, attaining Theorem~B1(i);
+  \item $x=3$ (\code{b3UniformExtremizer}): $(d_{01},C,P)=(2,6\sqrt{10},18)$, attaining Theorem~B1(ii).
+  \end{itemize}
+\item \emph{First non-$L^1$ witness} (formalized as \code{b3Five}): $A=(0;o)$, $B=(1;o)$, $p_1=(0;1,1)$, $p_2=(0;2,1)$, $p_3=(1;3,1)$. Then $d_{01}=1$, $C=3+3\sqrt{2}$ and $P=2+2\sqrt{5}$.
 \end{itemize}
 
 \begin{namedthm}[Theorem B2]\label{thm:B2}
 \begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{3pt}
-\item \textbf{Sharpness.} The extremizer attains equality in~\eqref{eq:4.1}: $2+\frac{2\sqrt{2}}{3}\cdot 12\sqrt{2}=18$.
-\item \textbf{Steiner no-go (unconditional).} Let $k$ be any field. Suppose $(F,c)$ is a spectral realization over $k$ of the extremizer, with sites $0,1\mapsto A,B$ and $2,3,4\mapsto p_1,p_2,p_3$. Then
+\item \textbf{Sharpness along the elliptic frontier.} For every $\alpha\in(0,1]$ and $\beta=\sqrt{1-\alpha^2/9}$, the configuration \code{b3Family} at $x=3\beta/\alpha$ attains equality in~\eqref{eq:4.1}: $\alpha\cdot 2+\beta\cdot(18\beta/\alpha)=18/\alpha=C$. In particular, $x=2\sqrt{2}$ attains $2+\frac{2\sqrt{2}}{3}\cdot 12\sqrt{2}=18$, and $x=3$ attains $\frac{3}{\sqrt{10}}(2+18)=6\sqrt{10}$ (and uniquely minimizes $C/(d_{01}+P)=3\sqrt{1+x^2}/(1+3x)$ over $x\ge 0$).
+\item \textbf{Steiner no-go (unconditional).} Let $k$ be any field. Suppose $(F,c)$ is a spectral realization over $k$ of the $x=2\sqrt{2}$ configuration, with sites $0,1\mapsto A,B$ and $2,3,4\mapsto p_1,p_2,p_3$. Then
 \[
 \delta_{234}(F)\ \le\ 8c\ <\ 6\sqrt{2}\,c.
 \]
-The minimal length of a connected subset of $B_3$ containing $p_1,p_2,p_3$ is $6\sqrt{2}$. Hence no spectral realization of the extremizer is Steiner-priced on $\{2,3,4\}$. Equivalently, none attains the upper bound $\delta_{234}=P/2$ of Remark~2.6.
-\item \textbf{Conditional barrier.} If a spectral realization of the extremizer exists over $k$, in particular if $B_3$ is spectrally realizable over $k$, then $\omega_k\ge\frac{3}{\sqrt{2}}\approx 2.1213$.
+The minimal length of a connected subset of $B_3$ containing $p_1,p_2,p_3$ is $6\sqrt{2}$. Hence no spectral realization of this configuration is Steiner-priced on $\{2,3,4\}$. Equivalently, none attains the upper bound $\delta_{234}=P/2$ of Remark~2.6.
 \item \textbf{Geometric status.}
 \begin{enumerate}\renewcommand{\labelenumi}{\arabic{enumi}.}\setlength{\itemsep}{1pt}
 \item $B_3$ is $\mathrm{CAT}(0)$.
-\item Both five-point configurations are of negative type. Both violate the pentagonal inequality, with slack $C-d_{01}-P$ equal to $16-12\sqrt{2}<0$ and $\sqrt{18}-\sqrt{20}<0$ respectively. Hence neither embeds isometrically in $L^1$, at any scale.
+\item The five-point configurations \code{b3Extremizer} ($x=2\sqrt{2}$) and \code{b3Five} are of negative type, and violate the pentagonal inequality with slack $C-d_{01}-P$ equal to $16-12\sqrt{2}<0$ and $\sqrt{18}-\sqrt{20}<0$ respectively (likewise $x=3$ has slack $6\sqrt{10}-20<0$). Hence none embeds isometrically in $L^1$, at any scale.
 \item The full space $B_3$ is \textbf{not} of negative type.
 \end{enumerate}
 \end{enumerate}
 \end{namedthm}
 
 \begin{proof}
-(a) Direct computation.
+(a) Direct computation (and for $x=3$, $(6\sqrt{1+x^2}\sqrt{10})^2-(3(2+6x))^2=36(x-3)^2\ge 0$).
 
 (b) Theorem~A2(i) gives $2\delta_{234}\le C-d_{01}=c(18-2)$. For the Steiner length, the projection $B_3\to\{0\}\times T_3$ is 1-Lipschitz. A connected subset of $T_3$ containing the three points at distance $2\sqrt{2}$ on the three rays contains the tripod they span, which has length $6\sqrt{2}$. That tripod is itself a connected set in $B_3$.
 
-(c) By Section~\ref{subsec:spectral-ineq}, $P\le\omega_k\delta_{234}$. With~(b), $12\sqrt{2}\,c\le 8c\,\omega_k$.
+(c1) $\R$ and metric trees are $\mathrm{CAT}(0)$, and $\ell_2$-products of $\mathrm{CAT}(0)$ spaces are $\mathrm{CAT}(0)$~\cite[II.1.16]{BH}.
 
-(d1) $\R$ and metric trees are $\mathrm{CAT}(0)$, and $\ell_2$-products of $\mathrm{CAT}(0)$ spaces are $\mathrm{CAT}(0)$~\cite[II.1.16]{BH}.
+(c2) \emph{Pentagonal inequality.} The inequality $d_{01}+d_{23}+d_{24}+d_{34}\le C$ is the hypermetric inequality with coefficients $(1,1,-1,-1,-1)$. It holds for every cut semimetric, and hence, by integration, for every $L^1$ metric~\cite{DL}. It is homogeneous, so scaling does not help.
 
-(d2) \emph{Pentagonal inequality.} The inequality $d_{01}+d_{23}+d_{24}+d_{34}\le C$ is the hypermetric inequality with coefficients $(1,1,-1,-1,-1)$. It holds for every cut semimetric, and hence, by integration, for every $L^1$ metric~\cite{DL}. It is homogeneous, so scaling does not help.
-
-\emph{Negative type, extremizer.} The form $q(c)=\sum_{i,j}c_i c_j d_{ij}$ on $\{c:\sum c_i=0\}$ is invariant under $S_2\times S_3$. It therefore splits over the three invariant subspaces below.
+\emph{Negative type, $x=2\sqrt{2}$ extremizer.} The form $q(c)=\sum_{i,j}c_i c_j d_{ij}$ on $\{c:\sum c_i=0\}$ is invariant under $S_2\times S_3$. It therefore splits over the three invariant subspaces below.
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item Spanned by $(1,-1;0,0,0)$: $q=-4$.
 \item $\{(0,0;\gamma):\sum\gamma_j=0\}$: $q=-4\sqrt{2}\sum\gamma_j^2$.
@@ -539,7 +570,7 @@ G_{Bp_1}=G_{Bp_2}=1-\tfrac{\sqrt{2}}{2},\quad G_{Bp_3}=\tfrac{\sqrt{2}}{2},\quad
 \]
 On the antisymmetric vector $e_{p_1}-e_{p_2}$ the form equals $2$. In the orthonormal symmetric basis $\{e_B,\,(e_{p_1}+e_{p_2})/\sqrt{2},\,e_{p_3}\}$, the three leading principal minors are exact: $1$, $2\sqrt{2}-2\approx 0.8284$, and $\frac{1}{2}-3\sqrt{2}+2\sqrt{5}\approx 0.7295$, all strictly positive (for the last, $(\frac{1}{2}+2\sqrt{5})^2=\frac{81}{4}+2\sqrt{5}>18=(3\sqrt{2})^2$). So $G$ is positive definite.
 
-(d3) For $N\ge 1$ and $j=0,\dots,N-1$ place four points at spine position $2j$: the spine point $(2j;o)$ with weight $-3$, and the three points $(2j;i,1)$, $i=1,2,3$, with weight $+1$. This gives $4N$ points with total weight $0$. Two groups at spine separation $h$ contribute
+(c3) For $N\ge 1$ and $j=0,\dots,N-1$ place four points at spine position $2j$: the spine point $(2j;o)$ with weight $-3$, and the three points $(2j;i,1)$, $i=1,2,3$, with weight $+1$. This gives $4N$ points with total weight $0$. Two groups at spine separation $h$ contribute
 \[
 K(h)=\underbrace{9h}_{\text{spine--spine}}+\underbrace{3h}_{\text{same ray}}+\underbrace{6\sqrt{h^2+4}}_{\text{different rays}}-\underbrace{18\sqrt{h^2+1}}_{\text{spine--ray}}=12h+6\sqrt{h^2+4}-18\sqrt{h^2+1},
 \]
@@ -555,49 +586,57 @@ Q(N+1)-Q(N)=-6+2\sum_{m=1}^{N}K(2m)\ \ge\ -6+\frac{1}{4}\sum_{m=1}^N\frac{1}{m}\
 \]
 so $Q(N)>0$ for all large $N$.
 
-Numerically (verified to high precision), $Q(21)\approx +1.5481$ (84 points, first positive at spacing $2$), $Q(25)\approx +14.0820$ (100 points), and $Q(32)\approx +40.4856$ (128 points, whose positivity $Q(32)\ge 9.032>0$ is formally certified in Lean~4); at unit spine spacing $L=1$, positivity already occurs at $N=15$ ($60$ points, $Q\approx +0.2105$). We make no global minimality claim. (Note also that $B_3$ is neither Hilbertian nor a metric tree, and within the symmetric one-parameter family $p_j=(0;j,x)$ the choice $x=2\sqrt{2}$ uniquely maximizes $P/(C-d_{01})=3x/(3\sqrt{1+x^2}-1)$ at $3/(2\sqrt{2})$.)
+Numerically (verified to high precision), $Q(21)\approx +1.5481$ (84 points, first positive at spacing $2$), $Q(25)\approx +14.0820$ (100 points), and $Q(32)\approx +40.4856$ (128 points, whose positivity $Q(32)\ge 9.032>0$ is formally certified in Lean~4); at unit spine spacing $L=1$, positivity already occurs at $N=15$ ($60$ points, $Q\approx +0.2105$). We make no global minimality claim. (Note also that $B_3$ is neither Hilbertian nor a metric tree, and within \code{b3Family} the choice $x=2\sqrt{2}$ uniquely maximizes $P/(C-d_{01})=3x/(3\sqrt{1+x^2}-1)$ at $3/(2\sqrt{2})$.)
 \end{proof}
 
-\begin{namedthm}[Corollary 4.1 (sharpness of the threshold)]
-Let $x$ be a five-point configuration in a $\mathrm{CAT}(0)$ space and let $\omega>0$. Then $x$ violates the inequality $d_{01}+\frac{2}{\omega}P\le C$ for some assignment of the roles $0,\dots,4$ only if $\omega<3/\sqrt{2}$. For every $\omega\in(0,3/\sqrt{2})$ the extremizer in $B_3$ violates it. Thus Theorem~A2(ii) obstructs some $\mathrm{CAT}(0)$ space over $k$ if and only if $\omega_k<3/\sqrt{2}$.
+\begin{namedthm}[Corollary 4.1 (spectral-space consequence via~\cite{OAI-ETG})]\label{cor:4.1}
+Assume the $\mathrm{CAT}(0)$ embedding of spectral spaces~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG}. Then for every field $k$, every spectral point $F\in\Delta(\mathcal{T}_{\{0,\dots,4\}}(k))$, and every $\alpha\in[0,1]$ with $\beta=\sqrt{1-\alpha^2/9}$,
+\[
+C_F\ \ge\ \alpha\,d_F(0,1)+\beta\,P_F.
+\]
+In particular,
+\[
+C_F\ \ge\ d_F(0,1)+\frac{2\sqrt{2}}{3}\,P_F\qquad\text{and}\qquad C_F\ \ge\ \frac{3}{\sqrt{10}}\bigl(d_F(0,1)+P_F\bigr).
+\]
 \end{namedthm}
 
 \begin{proof}
-If $P=0$, then $d_{01}\le C$ by the triangle inequality, so no violation occurs. When $P>0$, Theorem~B1 gives $C-d_{01}\ge\frac{2\sqrt{2}}{3}P>0$, hence $P/(C-d_{01})\le\frac{3}{2\sqrt{2}}$, whereas a violation requires $P/(C-d_{01})>\omega/2$.
+By~\cite[§2.2, Cor.~3.4, and Thm.~4.3]{OAI-ETG}, the metric quotient of $(\{0,\dots,4\},d_F)$ is a finite spectral space that embeds isometrically into a complete uniquely geodesic $\mathrm{CAT}(0)$ space. Pulling back the metric gives five points in a $\mathrm{CAT}(0)$ space whose pairwise distances equal $d_F(i,j)$; Theorem~B1 then applies directly. (Formalized in explicit-hypothesis form as \code{CAT0FivePoint.spectral_k23_uniform_rate_ge_three_div_sqrt_ten}.)
 \end{proof}
 
-\begin{nameddef}[Remarks 4.2 (exact scope)]
+\begin{nameddef}[Remarks 4.2 (exact scope and non-binding $\omega_k$ threshold)]
 \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
-\item Part~(c) is a barrier against \emph{realizing} $B_3$. Exhibiting a spectral price system on $B_3$ over $k$ would prove $\omega_k\ge 3/\sqrt{2}>2$. It is not an unconditional lower bound on $\omega_k$.
-\item Both factors $\R$ and $T_3$ are spectrally realizable over every field with Steiner-priced realizations (Theorem~E). Part~(b) shows unconditionally that Steiner pricing does not pass to the $\ell_2$-product $B_3$. Whether the wire metric of $B_3$ alone is spectrally realizable is open; by~(c) and Corollary~4.1, Theorem~A2(ii) obstructs $B_3$ over $k$ if and only if $\omega_k<3/\sqrt{2}$.
+\item Both factors $\R$ and $T_3$ are spectrally realizable over every field with Steiner-priced realizations (Theorem~E). Theorem~B2(b) shows unconditionally that Steiner pricing does not pass to the $\ell_2$-product $B_3$. Whether the wire metric of $B_3$ alone is spectrally realizable remains open.
+\item \emph{Why Theorem~A2(ii) does not obstruct $B_3$ under $\omega_k=9/4$.} Combining Theorem~B2(b) ($\delta_{234}\le 8c$) with $P\le\omega_k\delta_{234}$ gives $12\sqrt{2}\,c\le 8c\,\omega_k$, so a spectral realization of the $x=2\sqrt{2}$ configuration over $k$ requires $\omega_k\ge 3/\sqrt{2}\approx 2.1213$. Conversely, by Theorem~B1(i), no five points in any $\mathrm{CAT}(0)$ space can violate $d_{01}+\frac{2}{\omega}P\le C$ when $\omega\ge 3/\sqrt{2}$. Because the recent preprint~\cite{OAI-MM2} claims $\omega_k=9/4=2.25>3/\sqrt{2}$ over every field, the threshold $\omega_k<3/\sqrt{2}$ is non-binding under $\omega_k=9/4$ (and under~\cite[Thm.~4.3]{OAI-ETG}, Corollary~4.1 strictly supersedes Theorem~A2(ii) on wire metrics since $\frac{2\sqrt{2}}{3}\approx 0.9428>\frac{8}{9}=\frac{2}{9/4}$). For this reason we drop the former conditional barrier (Theorem~B2(c) of Version~1) as a headline claim.
 \item We do not claim that the value $\delta_{234}=8c$ is attained.
 \item Failure of $L^1$-embeddability or of negative type is not by itself a contradiction to spectral matching. Whether negative type is necessary is Problem~2 in Section~\ref{sec:lean}.
 \end{enumerate}
 \end{nameddef}
 
 \begin{nameddef}[Remark 4.3 (Global geometry of $B_3$ and negative type)]
-(i) \emph{(Product dichotomy.)} The computation in Theorem~B2(d3) is an instance of a general fact: for a metric space $(Y,\rho)$, the product $\R\times_{\ell_2}Y$ has a metric of negative type if and only if $Y$ embeds isometrically in a Hilbert space (equivalently, $\rho^2$ is of negative type by Schoenberg's criterion~\cite{DL}). If $Y$ is Hilbertian, so is the product. Otherwise, there are zero-sum weights $c$ on a finite subset of $Y$ with $\delta:=\sum_{u,v}c_u c_v\rho(u,v)^2>0$. Stacking $N$ copies at spacing $L$ gives the interaction $K(h)=\sum_{u,v}c_u c_v\sqrt{h^2+\rho(u,v)^2}=\delta/(2h)+O(h^{-3})$, and therefore
+(i) \emph{(Product dichotomy.)} The computation in Theorem~B2(c3) is an instance of a general fact: for a metric space $(Y,\rho)$, the product $\R\times_{\ell_2}Y$ has a metric of negative type if and only if $Y$ embeds isometrically in a Hilbert space (equivalently, $\rho^2$ is of negative type by Schoenberg's criterion~\cite{DL}). If $Y$ is Hilbertian, so is the product. Otherwise, there are zero-sum weights $c$ on a finite subset of $Y$ with $\delta:=\sum_{u,v}c_u c_v\rho(u,v)^2>0$. Stacking $N$ copies at spacing $L$ gives the interaction $K(h)=\sum_{u,v}c_u c_v\sqrt{h^2+\rho(u,v)^2}=\delta/(2h)+O(h^{-3})$, and therefore
 \[
 Q(N)=\frac{\delta}{L}\,N\ln N+O(N)\ \longrightarrow\ +\infty.
 \]
 For the tripod, $\delta=6$ and $L=2$; the same argument shows that $\R\times_{\ell_2}\HH^2$ fails negative type as well (formalized in Lean~4). Thus $B_3=\R\times_{\ell_2}K_{1,3}$ fails negative type precisely because the tripod is not Hilbertian.
 
 \smallskip
-(ii) \emph{($L^1$ closure of model spaces.)} Negative type and isometric $L^1$-embeddability are both preserved by one-point wedges, hence by trees of spaces. For negative type, the form of $X_1\vee_p X_2$ splits as the sum of the forms of $X_1$ and $X_2$ with the weight of $p$ adjusted to restore zero sum. For $L^1$, map $x\in X_i$ to $f_i(x)-f_i(p)$ in the $i$-th summand of $L^1\oplus_1 L^1$. As established here, the flat cones $C_\theta$ ($\theta\ge 2\pi$) embed isometrically in $L^1$ via the half-planes $H_{p,\varphi}=\{(\rho,\psi):d_{\R/\theta\Z}(\psi,\varphi)<\pi/2,\ \rho\cos d_{\R/\theta\Z}(\psi,\varphi)>p\}$ indexed by $(p,\varphi)\in[0,\infty)\times\R/\theta\Z$ with measure $\mu=\frac{1}{2}\,dp\,d\varphi$: for two points at angular separation $\ge\pi$, no half-plane contains both, so the separating measure is $\frac{1}{2}\int_{-\pi/2}^{\pi/2}(\rho+\rho')\cos t\,dt=\rho+\rho'=d$; for separation $<\pi$, the relevant angular window of width $<2\pi\le\theta$ develops injectively onto the Euclidean plane, where the standard Crofton formula gives $d$. Consequently Hilbert spaces, metric trees, the cones $C_\theta$ ($\theta\ge 2\pi$) and all wedges of these are $L^1$-embeddable, hence hypermetric and of negative type. $B_3$ is not, although it is a complete $\mathrm{CAT}(0)$ space.
+(ii) \emph{($L^1$ closure of model spaces.)} Negative type and isometric $L^1$-embeddability are both preserved by one-point wedges, hence by trees of spaces. For negative type, the form of $X_1\vee_p X_2$ splits as the sum of the forms of $X_1$ and $X_2$ with the weight of $p$ adjusted to restore zero sum. For $L^1$, map $x\in X_i$ to $f_i(x)-f_i(p)$ in the $i$-th summand of $L^1\oplus_1 L^1$. The flat cones $C_\theta$ ($\theta\ge 2\pi$) embed isometrically in $L^1$ via the half-planes $H_{p,\varphi}=\{(\rho,\psi):d_{\R/\theta\Z}(\psi,\varphi)<\pi/2,\ \rho\cos d_{\R/\theta\Z}(\psi,\varphi)>p\}$ indexed by $(p,\varphi)\in[0,\infty)\times\R/\theta\Z$ with measure $\mu=\frac{1}{2}\,dp\,d\varphi$: for two points at angular separation $\ge\pi$, no half-plane contains both, so the separating measure is $\frac{1}{2}\int_{-\pi/2}^{\pi/2}(\rho+\rho')\cos t\,dt=\rho+\rho'=d$; for separation $<\pi$, the relevant angular window of width $<2\pi\le\theta$ develops injectively onto the Euclidean plane, where the standard Crofton formula gives $d$. Consequently Hilbert spaces, metric trees, the cones $C_\theta$ ($\theta\ge 2\pi$) and all wedges of these are $L^1$-embeddable, hence hypermetric and of negative type. $B_3$ is not, although it is a complete $\mathrm{CAT}(0)$ space.
 
 \smallskip
-(iii) \emph{(What negative type would require.)} For an integer zero-sum weight $c$ on a finite site set $J$, define over unordered pairs $\{u,v\}\in\binom{J}{2}$:
+(iii) \emph{(What negative type would require.)} Three observations clarify the tensor-restriction content of negative type:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Spectral characterization.} For an integer zero-sum weight $c$ on a finite site set $J$, define over unordered pairs $\{u,v\}\in\binom{J}{2}$:
 \[
 X_c:=\bigotimes_{\{u,v\}:c_u c_v>0}E_{uv}(2)^{\otimes c_u c_v},\qquad Y_c:=\bigotimes_{\{u,v\}:c_u c_v<0}E_{uv}(2)^{\otimes|c_u c_v|}.
 \]
-By homogeneity and density of rational zero-sum vectors in the real zero-sum hyperplane, negative type is determined by integer zero-sum weights $c$; hence, by monotonicity and multiplicativity in one direction and Strassen duality in the other, \emph{every spectral wire metric is of negative type if and only if $X_c\lesssim Y_c$ for all integer zero-sum $c$.} No flattening rank obstructs these asymptotic restrictions: across every cut $A|A^c$ the exponent gap is $(\sum_{u\in A}c_u)^2\ge 0$, reflecting that cut metrics are of negative type.
-
-Routing alone does not prove them: for $c=(1,1,1,-1,-1,-1)$ the restriction is $K_{3,3}\to K_3\sqcup K_3$, whose routing rate is $3/4$. Interestingly, Theorem~A2(ii) \emph{does} beat routing on this six-site instance: padding the five-site restriction of Theorem~A1 (or Corollary~3.4) with a one-dimensional trivial factor at the sixth site---and using Lemma~3.3 with full six-site direct-sum overhead $\langle m^6\rangle$---shows that every six-site spectral point satisfies Theorem~A2(ii) on each of the three left pairs $\{a,b\}$ against the right triple; summing yields $P_L+\frac{6}{\omega_k}P_R\le 2C$, and symmetrically $P_R+\frac{6}{\omega_k}P_L\le 2C$; adding gives $(1+\frac{6}{\omega_k})(P_L+P_R)\le 4C$, so the asymptotic rate of $K_{3,3}\to K_3\sqcup K_3$ lies in $[\frac{\omega_k+6}{4\omega_k},1]$ ($>0.8824$ when $\omega_k<2.371552$~\cite{WXXZ}, and equal to $1$ when $\omega_k=2$, making $c=(1,1,1,-1,-1,-1)$ a theorem if $\omega_k=2$).
-
-By contrast, as a restricted computational-basis linear-code obstruction on $n$ copies of $K_{m,m}$ ($m\ge 2$)---where the ambient $\F_p$-edge register space has dimension $m^2 n$, each site $s$ enforces linear constraints $C_s$ and applies linear output maps in the computational basis to produce an exact, surjective target label space on $E=C_{\mathrm{Tanner}}^\perp$ ($C_{\mathrm{Tanner}}=C_L+C_R$, $C_L=\sum_{s\in L}C_s$, $C_R=\sum_{s\in R}C_s$)---let $e:=\binom{m}{2}r_{\mathrm{out}}$ be the number of target edge registers per side. On $E$, each left target edge equates its two endpoint functionals, giving $e$ difference functionals in $C_{\mathrm{Tanner}}$ that are linearly independent modulo $C_L$ (since any combination in $C_L$ decomposes sitewise and vanishes on $E$, forcing its target-coordinate coefficients to vanish); hence $\dim(C_{\mathrm{Tanner}}/C_L)\ge e$ and symmetrically $\dim(C_{\mathrm{Tanner}}/C_R)\ge e$, so $\dim C_L\ge e$ and $\dim C_{\mathrm{Tanner}}=\dim C_L+\dim(C_{\mathrm{Tanner}}/C_L)\ge 2e$. Surjectivity onto all $2e$ independent output labels gives $\dim E\ge 2e$, so $m^2 n=\dim C_{\mathrm{Tanner}}+\dim E\ge 4e=2m(m-1)r_{\mathrm{out}}$, capping this linear model at the routing rate $r_{\mathrm{out}}/n\le\frac{m}{2(m-1)}$ (which does not constrain general CSS, Clifford, or non-linear tensor restrictions). Whether every spectral wire metric must be of negative type---in particular whether $X_c\lesssim Y_c$ holds for all integer zero-sum $c$ or for the $B_3$ witness weights---remains open; thus the failure of negative type does not by itself obstruct spectral realizability of $B_3$, and our obstruction remains the conditional bound $\omega_k\ge 3/\sqrt{2}$ of this section.
+By homogeneity and rational density in the zero-sum hyperplane, \emph{every spectral wire metric is of negative type if and only if $X_c\lesssim Y_c$ for all integer zero-sum $c$.} No flattening rank obstructs these asymptotic restrictions: across every cut $A|A^c$ the exponent gap is $(\sum_{u\in A}c_u)^2\ge 0$.
+\item \emph{Six-site instance $K_{3,3}\to K_3\sqcup K_3$.} For $c=(1,1,1,-1,-1,-1)$, pure routing gives rate $3/4$. Applying Theorem~A2(ii) (padded with a trivial sixth site and Lemma~3.3 with overhead $\langle m^6\rangle$) to each of the three left pairs against the right triple gives $P_L+\frac{6}{\omega_k}P_R\le 2C$, and symmetrically $P_R+\frac{6}{\omega_k}P_L\le 2C$. Adding yields $(1+\frac{6}{\omega_k})(P_L+P_R)\le 4C$, placing the asymptotic rate in $[\frac{\omega_k+6}{4\omega_k},1]$: with $\omega_k\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26} this gives rate $\ge\frac{11}{12}\approx 0.9167$ over every field (and would give $1$ if $\omega_k=2$, though~\cite{OAI-MM2} claims $\omega_k=9/4$). Applying Corollary~4.1 ($C_{ab}\ge d_{ab}+\frac{2\sqrt{2}}{3}P_R$) in the same way yields $P_L+2\sqrt{2}P_R\le 2C$, symmetrically $P_R+2\sqrt{2}P_L\le 2C$, and hence rate $\ge\frac{1+2\sqrt{2}}{4}\approx 0.9571$ conditional on~\cite[Thm.~4.3]{OAI-ETG}.
+\item \emph{Linear-code cap and open status.} On $n$ copies of $K_{m,m}$ ($m\ge 2$), a restricted computational-basis $\F_p$-linear-code model (where each site $s$ enforces linear constraints $C_s$ and applies linear output maps in the computational basis to produce an exact surjective target label space on $E=(C_L+C_R)^\perp$) is capped at the routing rate $\frac{m}{2(m-1)}$: each side's $e=\binom{m}{2}r_{\mathrm{out}}$ target-edge equalities are linearly independent modulo $C_L$ and modulo $C_R$, forcing $\dim C_L\ge e$, $\dim(C_L+C_R)\ge 2e$, and $\dim E\ge 2e$, hence $m^2 n\ge 4e=2m(m-1)r_{\mathrm{out}}$. (This does not constrain general CSS, Clifford, or non-linear tensor restrictions.) Whether $X_c\lesssim Y_c$ holds for all integer zero-sum $c$---or for the 128-point $B_3$ witness weights---remains open.
+\end{itemize}
 \end{nameddef}
 
-\section{Theorem C: beating routing and monomial restrictions on the Okamura--Seymour instance}\label{sec:thmC}
+\section{Theorem C: Okamura--Seymour rate bounds and the monomial barrier}\label{sec:thmC}
 
 \subsection{The instance}
 
@@ -617,7 +656,7 @@ the infimum being over spectral points with $d_{01}+P>0$. This is the dual of th
 \item \emph{Flattening.} The cut $\{2\}$ gives $Q^2\le q^2$, so $R^*_k\le 1$.
 \end{itemize}
 
-\subsection{Beating routing}
+\subsection{Beating routing: constructive algebraic and \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} spectral bounds}
 
 \begin{namedthm}[Lemma 5.1 (two-copy routing of the triangle)]
 $K_3(q)^{\otimes 2}\le K_{2,3}(q)^{\otimes 2}$ for all $q$. Consequently $P\le C$ for every spectral point.
@@ -642,30 +681,37 @@ On the other hand, $\det\mathcal{A}(\psi)$ is a binary quadratic form in $\psi\i
 \end{proof}
 
 \begin{namedthm}[Theorem C1]\label{thm:C1}
-For every field $k$,
+For every field $k$, $R^*_k\le 1$, and:
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\setlength{\itemsep}{2pt}
+\item \textbf{Constructive algebraic bound.}
 \[
-\frac{\omega_k}{2(\omega_k-1)}\ \le\ R^*_k\ \le\ 1.
+R^*_k\ \ge\ \frac{\omega_k}{2(\omega_k-1)}.
 \]
 In particular:
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item $R^*_k>\frac{3}{4}$ over every field, since $\omega_k<3$. So the graph metric of $K_{2,3}$, scaled, is not a spectral wire metric.
-\item $R^*_k>0.86455$ whenever $\omega_k<2.371552$~\cite{WXXZ}.
-\item $R^*_k>0.86460$ whenever $\omega_k<2.371339$~\cite{ADWXXZ}.
-\item $R^*_k=1$ if $\omega_k=2$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $R^*_k>\frac{3}{4}$ over every field, since $\omega_k\le\log_2 7<3$. So the graph metric of $K_{2,3}$, scaled, is not a spectral wire metric.
+\item $R^*_k\ge\frac{9}{10}=0.9$ over every field, by the arbitrary-field bound $\omega_k\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26} (superseding earlier SODA baselines $>0.86455$ from $\omega<2.371552$~\cite{WXXZ} and $>0.86460$ from $\omega<2.371339$~\cite{ADWXXZ}).
+\item Conditionally, $R^*_k=1$ would follow if $\omega_k=2$; however,~\cite{OAI-MM2} claims $\omega_k=9/4>2$ over every field, under which part~(a) gives $R^*_k\ge 9/10$ and leaves $R^*_k=1$ open.
 \end{itemize}
+\item \textbf{Stronger $\mathrm{CAT}(0)$ spectral bound (conditional on~\cite[Thm.~4.3]{OAI-ETG}).} Assuming the $\mathrm{CAT}(0)$ embedding of complete geodesic spectral spaces~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG},
+\[
+R^*_k\ \ge\ \frac{3}{\sqrt{10}}\ \approx\ 0.948683
+\]
+over every field $k$.
+\end{enumerate}
 \end{namedthm}
 
 \begin{proof}
-Let $F$ be a spectral point. By Theorem~A2(ii) and Lemma~5.1,
+(a) Let $F$ be a spectral point. By Theorem~A2(ii) and Lemma~5.1,
 \[
 C\ \ge\ d_{01}+\tfrac{2}{\omega_k}P,\qquad C\ \ge\ P.
 \]
-Take $\lambda=\frac{\omega_k}{2(\omega_k-1)}\in(\frac{3}{4},1]$. It is the solution of $\lambda=\frac{2\lambda}{\omega_k}+1-\lambda$. Then $\lambda$ times the first inequality plus $(1-\lambda)$ times the second gives $C\ge\lambda(d_{01}+P)$. Now apply~\eqref{eq:5.1}.
+Take $\lambda=\frac{\omega_k}{2(\omega_k-1)}\in(\frac{3}{4},1]$. It is the solution of $\lambda=\frac{2\lambda}{\omega_k}+1-\lambda$. Then $\lambda$ times the first inequality plus $(1-\lambda)$ times the second gives $C\ge\lambda(d_{01}+P)$. Now apply~\eqref{eq:5.1}. Since $\frac{\omega}{2(\omega-1)}=\frac{1}{2}+\frac{1}{2(\omega-1)}$ is decreasing in $\omega$, $\omega_k\le 9/4$ yields $\frac{9/4}{2\cdot 5/4}=\frac{9}{10}=0.9$.
 
-For the numerical values, $\frac{\omega}{2(\omega-1)}=\frac{1}{2}+\frac{1}{2(\omega-1)}$ is decreasing in $\omega$. It equals $0.864550\ldots$ at $\omega=2.371552$ and $0.864607\ldots$ at $\omega=2.371339$.
+(b) By Corollary~4.1 (Theorem~B1(ii) plus~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG}), every spectral point $F\in\Delta(\mathcal{T}_{\{0,\dots,4\}}(k))$ satisfies $C_F\ge\frac{3}{\sqrt{10}}(d_F(0,1)+P_F)$. Taking the infimum in~\eqref{eq:5.1} gives $R^*_k\ge\frac{3}{\sqrt{10}}\approx 0.948683$. (For comparison, applying Theorem~B1(i) directly gives $C\ge\frac{2\sqrt{2}}{3}(d_{01}+P)\approx 0.942809(d_{01}+P)$, and combining Theorem~B1(i) with Lemma~5.1 via $\lambda=(2-\frac{2\sqrt{2}}{3})^{-1}$ gives $R^*_k\ge\frac{9+3\sqrt{2}}{14}\approx 0.945903$; optimizing directly on the elliptic frontier of Theorem~B1 at $\alpha=\beta=\frac{3}{\sqrt{10}}$ yields the sharp $\mathrm{CAT}(0)$ constant $\frac{3}{\sqrt{10}}\approx 0.948683$.)
 \end{proof}
 
-\noindent\emph{Operational reading.} Use a fraction $\lambda$ of the copies of $Y$ for the stabilizer protocol of Theorem~A1 (together with finite-extension descent and asymptotic overhead absorption over general fields), followed by conversion of the GHZ states into triangles at rate $2/\omega_k$. Use the remaining copies for Lemma~5.1.
+\noindent\emph{Operational contrast.} Part~(a) is \emph{constructive}: use a fraction $\lambda$ of the copies of $Y$ for the stabilizer protocol of Theorem~A1 (with finite-extension descent and asymptotic overhead absorption over general fields) followed by conversion of the GHZ states into triangles at rate $2/\omega_k$, and use the remaining $1-\lambda$ copies for Lemma~5.1; over $\C$, this feeds directly into explicit postselected LOCC protocols (Theorem~D.5). Part~(b) is \emph{non-constructive}: it certifies asymptotic restriction $X(Q)\lesssim Y(q)$ up to rate $3/\sqrt{10}$ via Strassen duality~\eqref{eq:5.1} and~\cite[Thm.~4.3]{OAI-ETG}, without supplying an explicit finite-block circuit or postselection probability bound.
 
 \subsection{The monomial barrier}\label{subsec:monomial}
 
@@ -709,7 +755,7 @@ Therefore
 \begin{nameddef}[Remarks 5.3]
 \begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\setlength{\itemsep}{2pt}
 \item The proof applies verbatim to monomial degenerations and to combinatorial degenerations in the standard basis. In each case every monomial of $X(Q)$ is the image of a monomial of the source under sitewise partial label maps.
-\item \emph{Separation.} $\frac{\omega}{2(\omega-1)}>\frac{6}{7}$ if and only if $\omega<\frac{12}{5}$. So Theorem~C1 exceeds every monomial scheme for every field with $\omega_k<2.4$, and in particular under~\cite{WXXZ}. The margin is small ($0.8645$ versus $0.8571$) and reflects the current upper bound on $\omega$. The scheme of Theorem~A1 escapes Theorem~C2 because its maps at sites $2,3,4$ are not monomial (Remark~3.1(i)). Any Salem--Spencer or Behrend thinning performed in the computational basis is subject to the $6/7$ cap.
+\item \emph{Separation.} $\frac{\omega}{2(\omega-1)}>\frac{6}{7}$ if and only if $\omega<\frac{12}{5}$. So Theorem~C1(a) exceeds every standard-basis monomial scheme for every field with $\omega_k<2.4$, and in particular gives $R^*_k\ge 0.9$ vs.\ $R_{\mathrm{mon}}\le 6/7\approx 0.8571$ under $\omega_k\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26} (and Theorem~C1(b) further raises the non-constructive lower bound to $3/\sqrt{10}\approx 0.9487$ via~\cite[Thm.~4.3]{OAI-ETG}). The scheme of Theorem~A1 escapes Theorem~C2 because its maps at sites $2,3,4$ are not monomial (Remark~3.1(i)). Any Salem--Spencer or Behrend thinning performed in the computational basis is subject to the $6/7$ cap.
 \item Routing is monomial, so $\frac{3}{4}\le R_{\mathrm{mon}}\le\frac{6}{7}$. We do not determine $R_{\mathrm{mon}}$.
 \end{enumerate}
 \end{nameddef}
@@ -965,7 +1011,7 @@ f=(Q'/Q)^4=D^{\min(0,\,3-4r)+o(1)}=D^{3-4r+o(1)}\qquad(r\ge 3/4).
 \]
 Here $f=\langle\psi|\rho|\psi\rangle$ is the \emph{squared} overlap; in terms of the root fidelity $\sqrt{f}$ the exponent is $(3-4r)/2$.
 
-\emph{(3)} The same routing with $Q=Q_0$ gives $R_{\mathrm{LOCC,det}}\ge 3/4$. By inclusion of the operation classes, $R_{\mathrm{LOCC,det}}\le\allowbreak R_{\mathrm{LOCC,subexp\text{-}post}}\le\allowbreak R_{\mathrm{SEP,fixed\text{-}fid}}$ (and separately $R_{\mathrm{LOCC,subexp\text{-}post}}\le R_{\mathrm{SLOCC}}$, while $R_{\mathrm{SEP,fixed\text{-}fid}}$ and $R_{\mathrm{SLOCC}}$ are incomparable by definition). Equation~\eqref{eq:6.13} with $p_{\mathrm{succ}}\ge D^{-o(1)}$ and $\liminf f>0$ forces $6-8r\ge 0$, giving $R_{\mathrm{SEP,fixed\text{-}fid}}\le 3/4$.
+\emph{(3)} The same routing with $Q=Q_0$ gives $R_{\mathrm{LOCC,det}}\ge 3/4$. By inclusion of the operation classes, $R_{\mathrm{LOCC,det}}\le\allowbreak R_{\mathrm{LOCC,subexp\text{-}post}}\le\allowbreak R_{\mathrm{SEP,fixed\text{-}fid}}$ (and separately $R_{\mathrm{LOCC,subexp\text{-}post}}\le\allowbreak R_{\mathrm{SLOCC}}$, whereas $R_{\mathrm{SEP,fixed\text{-}fid}}$ and $R_{\mathrm{SLOCC}}$ are incomparable by definition). Equation~\eqref{eq:6.13} with $p_{\mathrm{succ}}\ge D^{-o(1)}$ and $\liminf f>0$ forces $6-8r\ge 0$, giving $R_{\mathrm{SEP,fixed\text{-}fid}}\le 3/4$.
 \end{proof}
 
 \subsection{A normalized stabilizer protocol and an explicit Strassen certificate}
@@ -1052,9 +1098,9 @@ r<\frac{\log_2 7}{2(\log_2 7-1)}\approx 0.7766\quad(>3/4)
 is achieved exactly with $p_{\mathrm{succ}}\ge D^{-5.301-o(1)}$.
 \item \textbf{Phase transition.}
 \begin{equation}\tag{6.18}\label{eq:6.18}
-R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\frac{3}{4}\ <\ \frac{\omega}{2(\omega-1)}\ \le\ R_{\mathrm{SLOCC}},
+R_{\mathrm{LOCC,det}}=R_{\mathrm{LOCC,subexp\text{-}post}}=R_{\mathrm{SEP,fixed\text{-}fid}}=\frac{3}{4}\ <\ \frac{9}{10}\ \le\ \frac{\omega}{2(\omega-1)}\ \le\ R_{\mathrm{SLOCC}}=R^*_{\C},
 \end{equation}
-with $\omega/(2(\omega-1))>0.86455$ by $\omega<2.371552$~\cite{WXXZ} (and $>0.86460$ by $\omega<2.371339$~\cite{ADWXXZ}).
+using $\omega\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26} (superseding earlier SODA baselines $>0.86455$~\cite{WXXZ} and $>0.86460$~\cite{ADWXXZ}); furthermore, conditional on~\cite[Thm.~4.3]{OAI-ETG}, Theorem~C1(b) gives $R_{\mathrm{SLOCC}}=R^*_{\C}\ge\frac{3}{\sqrt{10}}\approx 0.948683$.
 \end{enumerate}
 \end{namedthm}
 
@@ -1100,7 +1146,7 @@ With $\tau=\log_2 7\approx 2.80735$, the rate bound is $\tau/(2(\tau-1))\approx 
 \frac{\tau}{\tau-1}+\frac{\log_2(875/8)}{\tau-1}\approx 1.55329+0.55329\times 6.77314\approx 5.30084.
 \]
 
-\emph{(iv)} The equalities are Corollary~D.3(3). For every $\tau>\omega$ there exist $h$ and an exact decomposition with $\mathsf{R}\le h^\tau$, so~(ii) gives exact conversion with nonzero probability at every rate below $\omega/(2(\omega-1))$. Since $\tau\mapsto\tau/(2(\tau-1))$ is decreasing and $\omega<3$, the strict inequality holds; $2.371552/(2\times 1.371552)>0.86455$.
+\emph{(iv)} The equalities are Corollary~D.3(3). For every $\tau>\omega$ there exist $h$ and an exact decomposition with $\mathsf{R}\le h^\tau$, so~(ii) gives exact conversion with nonzero probability at every rate below $\omega/(2(\omega-1))$. Since $\tau\mapsto\tau/(2(\tau-1))$ is decreasing and $\omega\le 9/4<3$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26}, the strict inequality holds with $\omega/(2(\omega-1))\ge 9/10=0.9$. The additional non-constructive lower bound $R^*_{\C}\ge 3/\sqrt{10}$ is Theorem~C1(b).
 \end{proof}
 
 \begin{nameddef}[Remark 6.6 (what Theorem~D.5 does and does not assert)]
@@ -1161,7 +1207,7 @@ For flat spectra Theorem~D.1 reads $p_{\mathrm{succ}}\le\exp[\mathcal{M}_{L|R}(\
 \paragraph{Prior art.}
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \textbf{Bipartite theory.} Deterministic and probabilistic one-shot conversion is governed by majorization~\cite{Nie99,Vid99,JP99,LP01}, and error and strong-converse exponents for entanglement concentration are due to~\cite{HKMMW03}.
-\item \textbf{Multipartite resource conversions, tensor networks, and SEP.} Asymptotic SLOCC conversions between $W$ and GHZ states were studied by Vrana and Christandl~\cite{VC15}, while their work~\cite{VC17} analyzes distilling bipartite EPR pairs from GHZ shares---a setting where bipartite min-cut bounds are tight and LOCC attains the asymptotic rate, contrasting sharply with the cut-invisible $3/4$ threshold on $K_{2,3}$. Algebraic graph-tensor restriction is further developed via universal spectral points~\cite{CVZ} and the tensor-network resource theory~\cite{CLSWW}; together with Behrend progression-free sets and exact matrix-multiplication decompositions (plus imported bounds on $\omega$), these underlie the positive constructions of Sections~\ref{sec:thmA}--\ref{sec:thmC} and Theorems~D.4--D.5, whereas physical probability constraints require separable-operation or LOCC converses. For the relation between separable operations and LOCC see~\cite{CD09,CG19}. Lemma~6.3 is a special case of~\cite{Fin92}.
+\item \textbf{Multipartite resource conversions, tensor networks, and SEP.} Asymptotic SLOCC conversions between $W$ and GHZ states were studied by Vrana and Christandl~\cite{VC15}, while their work~\cite{VC17} determines the optimal asymptotic SLOCC rate for converting arbitrary subset-shared GHZ states into full-party GHZ states as the minimum bipartite cut log-rank. This makes~\cite{VC17} the closest technical ancestor of our simultaneous SLOCC extraction in Theorem~A1, while contrasting sharply with the cut-invisible $3/4$ physical LOCC/SEP threshold on $K_{2,3}$ established in Theorem~D. Algebraic graph-tensor restriction is further developed via universal spectral points~\cite{CVZ}, the tensor-network resource theory~\cite{CLSWW}, and the asymptotic spectral geometry of~\cite{OAI-ETG,Zho26a,Zho26b,Ana26}; together with Behrend progression-free sets and exact matrix-multiplication decompositions (plus imported bounds on $\omega$), these underlie the positive constructions of Sections~\ref{sec:thmA}--\ref{sec:thmC} and Theorems~D.4--D.5, whereas physical probability constraints require separable-operation or LOCC converses. For the relation between separable operations and LOCC see~\cite{CD09,CG19}. Lemma~6.3 is a special case of~\cite{Fin92}.
 \item \textbf{Asymptotic spectrum of LOCC.} The closest prior framework for probability-sensitive converses is the asymptotic spectrum of LOCC transformations $\Delta(\mathcal{S}_m)$ of Jensen and Vrana~\cite{JV20}, which characterizes asymptotic exact conversion with exponentially decaying success probability ($p_{\mathrm{succ}}=D^{-\beta+o(1)}$, where $\beta\ge 0$ is the success-probability decay exponent) via monotone functionals homogeneous in the success probability, together with the explicit interpolating families of Vrana~\cite{Vra23} and sparse-state variational functionals of Bug\'ar and Vrana~\cite{BV24}. Three self-contained facts established here clarify the relation between Theorem~D and that framework:
 \begin{enumerate}\renewcommand{\labelenumi}{\arabic{enumi}.}\setlength{\itemsep}{1pt}
 \item across all $15$ bipartitions, $c_{\mathrm{out}}\le c_{\mathrm{in}}$ (table above), so no single bipartite-cut monotone obstructs rate $r=1$ at $\beta=0$;
@@ -1178,11 +1224,11 @@ This section shows that metric trees, in particular the factors $\R$ and $T_3$ o
 
 \paragraph{Relation to prior work.}
 \begin{itemize}\setlength{\itemsep}{2pt}
-\item Over $\C$, the quantum functionals of~\cite{CVZ} (together with their block-grouped / noncrossing-bipartition extensions) provide spectral points with the values~\eqref{eq:7.2} below.
-\item Over arbitrary fields, Strassen's support functionals~\cite{Str91} are spectral points on oblique tensors, for weights on single sites.
+\item Over $\C$, the quantum functionals of~\cite{CVZ} (together with their block-grouped extensions) supply spectral points with the values~\eqref{eq:7.2}, and Botero--Christandl--Fraser--Leigh--Nieuwboer~\cite{BCFLN26} show that all laminar weightings on higher-order tensors anchor new complex spectral points agreeing with the quantum functionals on tensors where upper and lower functionals coincide (including embedded three-tensors and $W$-like states).
+\item Over arbitrary fields, Strassen's support functionals~\cite{Str91} are spectral points on oblique tensors for weights on single sites, OpenAI~\cite[Thm.~1.1]{OAI-ETG} realizes all Euclidean metrics (with mean-width GHZ prices), Zhou~\cite{Zho26b} characterizes real-tree hulls in asymptotic spectral geometry, and Alderliefste~\cite{Ald26} shows that previously known explicit spectral families yield only tree metrics on wires.
 \end{itemize}
 
-Our contribution is limited to two things. The first is a characteristic-free rank obstruction (Lemma~7.2) covering \emph{non-singleton} laminar cut families, including characteristic $p$, proved with integer ``balanced-radix'' gradings and no representation theory. The second is its combination with Strassen's extension theorem (Theorem~2.1(ii)), in a form suited to formalization.
+Our contribution here is limited to two things. The first is a characteristic-free rank obstruction (Lemma~7.2) covering \emph{non-singleton} laminar cut families, including characteristic $p$, proved with integer ``balanced-radix'' gradings and no representation theory. The second is its combination with Strassen's extension theorem (Theorem~2.1(ii), whose Lean formalization in \code{StrassenExtension.lean} follows the cone-separation proof route of~\cite[Lemma~2.2 and Thm.~3.1]{OAI-ETG}).
 
 \subsection{The laminar small-rank obstruction}
 
@@ -1354,11 +1400,11 @@ All $2^{r-1}-1$ nontrivial bipartite flattening ranks of $U_{\mathrm{eq}}(r,d)$ 
 where the lower bound follows from $E_{01}(d-1)\le U_{\mathrm{eq}}(r,d)$ (projecting sites $2,\dots,r-1$ onto $e_0$ and sites $0,1$ onto $\operatorname{span}\{e_1,\dots,e_{d-1}\}$), and the upper bound follows by subadditivity of $F$ over the $\binom{r}{2}$ wire summands $E_{ab}(d-1)$ plus $r$ rank-one terms. For fixed $r$, the ratio $\Phi_r(\GHZ_r(d+1))/\Phi_r(U_{\mathrm{eq}}(r,d))$ therefore tends to $r/2$ as $d\to\infty$, which is unbounded in $r$. In particular $\GHZ_r(d+1)$ cannot be obtained asymptotically from $U_{\mathrm{eq}}(r,d)$ at any rate above $2/r+o_d(1)$, although no bipartite flattening rank detects any difference between the two tensors. The flattening-rank identity, the scaled price evaluations, and the resulting strict separation (for $d\ge(r(r+1))^r$) are formalized in our Lean~4 library (\code{uEq_flatteningRank_eq}, \code{uEq_starTree_linear_separation}, \code{unconditional_linear_beyond_all_cuts_strict_separation}).
 \end{nameddef}
 
-\section{Lean 4 formalization, trust boundary, and open problems}\label{sec:lean}
+\section{Lean 4 formalization, trust boundary, provenance, and open problems}\label{sec:lean}
 
 \subsection{Trust boundary}\label{subsec:trust}
 
-Machine-checked statements are verified in Lean~\texttt{v4.36.0} against Mathlib (pinned revision \texttt{fc4f59e577\allowbreak feb1a49566\allowbreak 71bc04ac18\allowbreak aaaf8cd842}) in \code{HyperbolicTensorSpectrum} (19 library modules plus root import, 19,679 lines, 83 audited headline declarations in \code{AxiomAudit.lean}), with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0} custom axioms, and \texttt{0 native\_decide}. Fresh un-cached \texttt{\#print axioms} output confirms that every Lean-verified declaration below depends on no axioms outside the three standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}. All other results are established by the analytic proofs in this paper and have not been machine-checked.
+Machine-checked statements are verified in Lean~\texttt{v4.36.0} against Mathlib (pinned revision \texttt{fc4f59e577\allowbreak feb1a49566\allowbreak 71bc04ac18\allowbreak aaaf8cd842}) in \code{HyperbolicTensorSpectrum} (20 library modules plus root import, audited in \code{AxiomAudit.lean}; exact line and declaration counts are recorded in \code{MANIFEST.json} and \code{THEOREM_MAP.json}), with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0} custom axioms, and \texttt{0 native\_decide}. Fresh \texttt{\#print axioms} output confirms that every audited Lean declaration below depends strictly on the three standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}. All remaining results are established by the analytic proofs in this paper and have not been machine-checked.
 
 \begingroup
 \footnotesize
@@ -1378,9 +1424,9 @@ Machine-checked statements are verified in Lean~\texttt{v4.36.0} against Mathlib
 \endfoot
 \bottomrule
 \endlastfoot
-Strassen monomial-subsemiring extension \& strict spectral comparison (Thm~2.1(ii) on monomials; strict direction $\forall F, F(X)<F(Y)\Rightarrow\exists K\ge 1,\forall m\ge 1, X^{\otimes m}\le\langle K\rangle\otimes Y^{\otimes m}$) &
-\textbf{Lean} (monomial extension---called directly by \code{laminar_crofton_strassen_theorem} with no external Strassen axioms---and strict comparison; full non-strict duality Thm~2.1(i) and arbitrary-subsemiring extension remain \textbf{Paper} via~\cite{Str88}) &
-\code{StrassenExtension.strassen_monomial_extension}, \code{strict_spectral_comparison} &
+Strassen monomial-subsemiring extension, strict spectral comparison, and subset normalization (Thm~2.1(ii) on monomials; following~\cite[§2.2, Lemma~2.2, Thm.~3.1]{OAI-ETG}) &
+\textbf{Lean} (monomial extension---called directly by \code{laminar_crofton_strassen_theorem} with no external Strassen axioms---strict comparison, and subset normalization; full non-strict duality Thm~2.1(i) and arbitrary-subsemiring extension remain \textbf{Paper} via~\cite{Str88}) &
+\code{StrassenExtension.strassen_monomial_extension}, \code{strict_spectral_comparison}, \code{LaminarCroftonStrassen.spectralPoint_restrict_subset} &
 \code{[propext, Classical.choice, Quot.sound]} \\
 \addlinespace
 Exact stabilizer restriction \& finite-$d$ spectral inequality (Thm~A1, concrete $\F_7$ witness) &
@@ -1388,48 +1434,38 @@ Exact stabilizer restriction \& finite-$d$ spectral inequality (Thm~A1, concrete
 \code{K23StabilizerCode.k23_stabilizer_code_restriction}, \code{k23_stabilizer_spectral_ineq}, \code{k23_stabilizer_zmod7_d3_g4} &
 same \\
 \addlinespace
-Behrend asymptotics $|G|=d^{2-o(1)}$ and $d\to\infty$ limit (Lemma~3.2, Thm~A2(i)) &
+Behrend asymptotics $|G|=d^{2-o(1)}$, finite-extension descent, and $\omega_k$ rank bridge $P\le\omega_k\delta_{234}$ (Lemmas~3.2--3.3, Thm~A2) &
 \textbf{Paper} &
 --- &
 --- \\
 \addlinespace
-Finite-extension descent (Lemma~3.3) &
-\textbf{Paper} &
---- &
---- \\
+Global $\mathrm{CAT}(0)$ five-point elliptic frontier ($\alpha^2+9\beta^2=9$, $\alpha\in[0,1]$), specializations $2\sqrt{2}/3$ and $3/\sqrt{10}$, and full $B_3$ sharpness family including $x=3$ optimality (Thm~B1, Thm~B2(a)) &
+\textbf{Lean} (full first-principles proof of Steps~1--7 from Bridson--Haefliger $\mathrm{CAT}(0)$ geodesic comparison \code{HasCAT0Geodesic}, plus exact $B_3$ sharpness and uniqueness at $x=3$) &
+\code{CAT0FivePoint.odd_cycle_ineq}, \code{cat0_five_point_elliptic_bound}, \code{cat0_five_point_bound_two_sqrt_two_div_three}, \code{cat0_five_point_uniform_three_div_sqrt_ten}, \code{b3_elliptic_extremizer_sharp}, \code{b3UniformExtremizer_attains_three_div_sqrt_ten}, \code{b3_uniform_extremizer_optimal_over_all_x} &
+same \\
 \addlinespace
-Matrix-multiplication rank bridge $P\le\omega_k\delta_{234}$ (Thm~A2(ii)) &
-\textbf{Paper} &
---- &
---- \\
+Spectral-space $\mathrm{CAT}(0)$ rate bound $C_F\ge\frac{3}{\sqrt{10}}(d_F(0,1)+P_F)$ and rate-hierarchy arithmetic (Cor.~4.1, Thm~C1(b)) &
+\textbf{Lean (explicit-hypothesis form)} taking the $\mathrm{CAT}(0)$ embedding of~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG} as an explicit hypothesis \code{hCAT0} + \textbf{Paper} (Strassen duality~\eqref{eq:5.1} and~\cite{OAI-ETG}) &
+\code{CAT0FivePoint.spectral_k23_uniform_rate_ge_three_div_sqrt_ten}, \code{spectral_k23_rate_ratio_ge_three_div_sqrt_ten}, \code{okamura_seymour_rate_hierarchy}, \code{omega_nine_fourths_benchmarks} &
+same \\
 \addlinespace
-Global $\mathrm{CAT}(0)$ five-point inequality (Thm~B1) &
-\textbf{Paper} &
---- &
---- \\
-\addlinespace
-Extremizer distances $(2,18,12\sqrt{2})$, $x=2\sqrt{2}$ family optimality, pentagonal violation, non-cut-cone, $8<6\sqrt{2}$, $2<3/\sqrt{2}$, conditional contrapositive obstructions (Thm~B2(a),(b),(c)) &
-\textbf{Lean} (conditional wrappers \& $8<6\sqrt{2}$; ambient Steiner length $6\sqrt{2}$, analytic limit \& $\omega_k$ bridge at \textbf{Paper} level) &
+$x=2\sqrt{2}$ extremizer distances $(2,18,12\sqrt{2})$, $x=2\sqrt{2}$ optimality, pentagonal violation, non-cut-cone, $8<6\sqrt{2}$, and conditional arithmetic wrappers (Thm~B2(a),(b), Rem.~4.2(ii)) &
+\textbf{Lean} (arithmetic \& conditional wrappers; ambient Steiner length $6\sqrt{2}$, analytic limit \& $\omega_k$ bridge at \textbf{Paper} level; note $\omega<3/\sqrt{2}$ is non-binding under $\omega_k=9/4$) &
 \code{K23StabilizerCode.b3Extremizer}, \code{b3_extremizer_optimal_over_all_x}, \code{b3Extremizer_pentagonal_neg}, \code{b3Extremizer_not_in_cutCone}, \code{eight_lt_six_sqrt_two}, \code{two_lt_three_div_sqrt_two}, \code{k23_b3Extremizer_no_spectral_realization_of_lt}, \code{k23_b3Extremizer_no_spectral_realization_omega_two} &
 same \\
 \addlinespace
-First witness \code{b3Five} metric axioms, distance table, pentagonal violation, non-$L^1$ / non-cut-cone / non-Hilbert / non-tree (Thm~B2(d2)) &
+First witness \code{b3Five} metric axioms, distance table, pentagonal violation, non-$L^1$ / non-cut-cone / non-Hilbert / non-tree (Thm~B2(c2)) &
 \textbf{Lean} (5-point negative-type Gram checks in Section~\ref{sec:thmB} at \textbf{Paper} level) &
 \code{OpenBookB3Witness.dB3_triangle}, \code{b3Five_dist_table}, \code{b3Five_isMetric}, \code{b3_pentagonal_neg}, \code{b3Five_not_embeddable_in_l1}, \code{b3Five_not_in_cutCone}, \code{b3Five_not_weighted_l1}, \code{b3_not_hilbert}, \code{b3_not_zeroHyperbolic} &
 same \\
 \addlinespace
-Global $B_3$ not of negative type (certified lower bound $Q(32)\ge 9.032>0$ on 128 points, $(B_3,\sqrt{d_{B_3}})$ non-Hilbert; Thm~B2(d3)) \& universal product negative-type obstruction for non-Schoenberg $Y$ (including $\R\times_{\ell_2}\HH^2$; Remark~4.3(i)) &
+Global $B_3$ not of negative type ($Q(32)\ge 9.032>0$ on 128 points, $(B_3,\sqrt{d_{B_3}})$ non-Hilbert; Thm~B2(c3)) \& universal product negative-type obstruction for non-Schoenberg $Y$ (including $\R\times_{\ell_2}\HH^2$; Remark~4.3(i)) &
 \textbf{Lean} ($N=32$ certified bound \& non-Schoenberg product obstruction) + \textbf{Paper} (Hilbertian converse, $L^1$ wedge/cone closure, $X_c\lesssim Y_c$ equivalence) &
 \code{OpenBookB3Witness.b3Group_pair_sum}, \code{b3NegTypeQuadForm_toeplitz}, \code{b3GroupKernel_ge}, \code{b3_negType_128_pos}, \code{b3_not_negative_type}, \code{b3_sqrt_not_hilbert}, \code{prod_l2_not_negative_type_of_non_schoenberg}, \code{prod_l2_sqrt_not_hilbert_of_non_schoenberg}, \code{prod_l2_hyp2_not_negative_type} &
 same \\
 \addlinespace
-Rate bound and numerical corollaries (Thm~C1) &
-\textbf{Paper} (numerics conditional on~\cite{WXXZ,ADWXXZ}) &
---- &
---- \\
-\addlinespace
-Standard-basis monomial barrier $Q^7\le q^6 L^3$ (Thm~C2) &
-\textbf{Paper} &
+Constructive Okamura--Seymour rate bound (Thm~C1(a)) \& standard-basis monomial barrier $Q^7\le q^6 L^3$ (Thm~C2) &
+\textbf{Paper} (with $R^*_k\ge 0.9$ via $\omega_k\le 9/4$~\cite{OAI-MM1,Pas26,AvdBZ26,DLSW26}) &
 --- &
 --- \\
 \addlinespace
@@ -1458,39 +1494,63 @@ Characteristic-$3$ abelian-code witness for breakdown of laminar obstruction (Re
 \code{CharPAbelianCounterexample.char3_abelian_code_breaks_laminar_obstruction}, \code{zmod3_abelian_code_breaks_laminar_obstruction} &
 same \\
 \addlinespace
-Beyond-all-flattening-ranks $r/2$ separation on $U_{\mathrm{eq}}(r,d)$ vs $\GHZ_r(d+1)$ (Remark~7.6) &
+Beyond-all-flattening-ranks $r/2$ separation on $U_{\mathrm{eq}}(r,d)$ vs $\GHZ_r(d+1)$ (Remark~7.6; auxiliary little-CW equilateral-triangle remark in \code{TensorNetwork.lean} follows~\cite[§1.1]{OAI-ATG}/\cite[Fig.~1]{OAI-ETG}) &
 \textbf{Lean} (exact flattening ranks, finite-$d$ price upper bound, strict separation for $d\ge(r(r+1))^r$, and asymptotic $r/2-\varepsilon$ lower bound on the ratio; matching upper bound / exact limit $r/2$ at \textbf{Paper} level) &
 \code{uEq_flatteningRank_eq}, \code{uEq_starTree_linear_separation}, \code{LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_strict_separation} &
 same \\
 \end{longtable}
 \endgroup
 
-\noindent\emph{Honest scope note on conditional Lean wrappers.} In \code{k23_b3Extremizer_no_spectral_realization_of_lt} and \code{k23_b3Extremizer_no_spectral_realization_omega_two}, the asymptotic limit inequality (\code{hlim}) and matrix-multiplication rank bridge (\texttt{h}\ensuremath{\omega}\texttt{\_bridge}) are explicit paper-level hypotheses, and $\omega$ is a free positive real parameter ($\omega_k$ is not defined in Lean). Spectral realizability of $B_3$ itself (\code{hmatch} on \code{b3Extremizer}) is unwitnessed, provably impossible for all cut-cone / laminar spectral points (\code{b3Extremizer_not_in_cutCone}), and open in general.
+\noindent\emph{Honest scope note on explicit-hypothesis Lean declarations.}
+In \code{CAT0FivePoint.spectral_k23_uniform_rate_ge_three_div_sqrt_ten} and \code{spectral_k23_rate_ratio_ge_three_div_sqrt_ten}, the global $\mathrm{CAT}(0)$ five-point inequality (\code{cat0_five_point_elliptic_bound}) is proved unconditionally from first principles in Lean, while the $\mathrm{CAT}(0)$ spectral-space embedding of~\cite[Cor.~3.4 and Thm.~4.3]{OAI-ETG} is passed as an explicit hypothesis (\code{hCAT0}) rather than asserted as an axiom. Likewise, in the retained legacy wrappers \code{k23_b3Extremizer_no_spectral_realization_of_lt} and \code{k23_b3Extremizer_no_spectral_realization_omega_two}, the asymptotic limit inequality (\code{hlim}) and matrix-multiplication rank bridge (\texttt{h}\ensuremath{\omega}\texttt{\_bridge}) are explicit hypotheses on a free real parameter $\omega>0$, and the condition $\omega<3/\sqrt{2}$ is non-binding under the claimed equality $\omega_k=9/4$~\cite{OAI-MM2}.
+
+\paragraph{AI-assistance and provenance disclosure.}
+Matching the Hexagon record for \texttt{2612.02354}, this manuscript and its companion Lean~\texttt{v4.36.0} formalization were primarily AI-generated under human direction and review; human understanding covers selected parts alongside machine-checked verification of the Lean library and independent verification of cited external literature.
 
 \paragraph{External dependencies.}
-\cite{Str88} (duality, subrank, and extension), \cite{Beh46} (3-AP-free sets), \cite{BH} ($\mathrm{CAT}(0)$ spaces and products), von Neumann's minimax theorem, \cite{DL} (hypermetric inequalities for $L^1$ and Schoenberg's negative-type criterion), \cite{OS} (multicommodity-flow benchmark), \cite[App.\ to~IX.4]{RS75} (Hadamard three-lines theorem), \cite{Str69} (Strassen $2\times 2$ algorithm), \cite{CG19} ($\mathrm{LOCC}\subset\mathrm{SEP}$), \cite{Nie99,Vid99,LP01} (bipartite majorization in Section~\ref{subsec:multipartite}), \cite{WXXZ} and \cite{ADWXXZ} (numerical bounds on $\omega$ only), \cite{CLP,EG,Tao} (Remark~7.5 only), \cite{Str87} (Remark~2.6 only).
+\cite{Str88} (duality, subrank, and extension), \cite{OAI-ETG} (spectral spaces, Euclidean prices, subset normalization, cone-separation proof route, and $\mathrm{CAT}(0)$ curvature Theorem~4.3 used in Corollary~4.1 and Theorem~C1(b)), \cite{OAI-ATG} (auxiliary equilateral-triangle remark in \code{TensorNetwork.lean}), \cite{OAI-MM1,Pas26,AvdBZ26,DLSW26} ($\omega_k\le 9/4$ over every field), \cite{OAI-MM2} (claimed lower bound $\omega_k=9/4$, discussed for context and never assumed in our proofs), \cite{Zho26a,Zho26b,Ana26,BCFLN26,Ald26} (contemporaneous spectral-geometry positioning), \cite{Beh46} (3-AP-free sets), \cite{BH} ($\mathrm{CAT}(0)$ spaces and products), von Neumann's minimax theorem (paper proof of Step~2; avoided in Lean), \cite{DL} (hypermetric inequalities for $L^1$ and Schoenberg's negative-type criterion), \cite{OS} (multicommodity-flow benchmark), \cite[App.\ to~IX.4]{RS75} (Hadamard three-lines theorem), \cite{Str69} (Strassen $2\times 2$ algorithm), \cite{CG19} ($\mathrm{LOCC}\subset\mathrm{SEP}$), \cite{Nie99,Vid99,LP01} (bipartite majorization in Section~\ref{subsec:multipartite}), \cite{WXXZ,ADWXXZ} (historical $\omega$ baselines), \cite{CLP,EG,Tao} (Remark~7.5 only), \cite{Str87} (Remark~2.6 only).
 
 \subsection{Open problems}
 
 \begin{enumerate}\setlength{\itemsep}{3pt}
-\item \textbf{Unconditional obstruction of $B_3$.} Find asymptotic restrictions $E_{01}(a)\otimes K_3(b)\lesssim K_{2,3}(d)$ ($d>1$, $a,b\ge 1$) with
+\item \textbf{Unconditional obstruction of $B_3$ beyond the $\mathrm{CAT}(0)$ elliptic frontier.} Find asymptotic restrictions $E_{01}(a)\otimes K_3(b)\lesssim K_{2,3}(d)$ ($d>1$, $a,b\ge 1$) with
 \[
 (\log a)^2+9(\log b)^2>9(\log d)^2.
 \]
-Such a restriction gives $\alpha d_{01}+\beta P\le C$ with $\alpha=\frac{\log a}{\log d}$, $\beta=\frac{\log b}{\log d}$. The configuration $A,B=(\mp s;o)$, $p_j=(0;j,t)$ in $B_3$ violates this for suitable $(s,t)$ exactly when $\alpha^2+9\beta^2>9$. Theorem~A2 supplies $(\alpha,\beta)=(1,2/\omega_k)$, which suffices if and only if $\omega_k<3/\sqrt{2}$. In the architecture of Section~\ref{sec:thmA}, the restriction factors through $\GHZ_{234}$ on sites $2,3,4$ and thereby incurs the factor $2/\omega_k$; it remains open whether a direct construction bypassing $\GHZ_{234}$ can produce $E_{01}(a)\otimes K_3(b)$ with $(\log a)^2+9(\log b)^2>9(\log d)^2$.
-\item \textbf{Negative type.} Is negative type of the wire metric necessary for spectral realizability? $B_3$ is $\mathrm{CAT}(0)$ but not of negative type (Theorem~B2(d3)), so an affirmative answer would obstruct $B_3$ unconditionally.
-\item \textbf{The pentagonal inequality.} Is $R^*_k=1$? Equivalently, does every spectral wire metric on five sites satisfy the pentagonal inequality? This holds if $\omega_k=2$, whereas a counterexample would prove $\omega_k>2$.
+Such a restriction gives $\alpha d_{01}+\beta P\le C$ with $\alpha=\frac{\log a}{\log d}$, $\beta=\frac{\log b}{\log d}$, which strictly crosses the $\mathrm{CAT}(0)$ elliptic frontier $\alpha^2+9\beta^2=9$ of Theorem~B1 and therefore obstructs the open book $B_3$ unconditionally (for suitable height $x=3\beta/\alpha$). In particular, any Okamura--Seymour rate $R^*_k>3/\sqrt{10}$ ($\alpha=\beta=R>3/\sqrt{10}\implies\alpha^2+9\beta^2=10R^2>9$) would obstruct $B_3$ unconditionally. In the architecture of Section~\ref{sec:thmA}, the restriction factors through $\GHZ_{234}$ on sites $2,3,4$ and thereby incurs the factor $2/\omega_k$, giving $(\alpha,\beta)=(1,2/\omega_k)$ which falls short of the frontier whenever $\omega_k\ge 3/\sqrt{2}$ (in particular at $\omega_k=9/4$); it remains open whether a direct construction bypassing $\GHZ_{234}$ can cross $\alpha^2+9\beta^2=9$.
+\item \textbf{Negative type.} Is negative type of the wire metric necessary for spectral realizability? $B_3$ is $\mathrm{CAT}(0)$ but not of negative type (Theorem~B2(c3)), so an affirmative answer would obstruct $B_3$ unconditionally.
+\item \textbf{The pentagonal inequality.} Is $R^*_k=1$ (or at least $R^*_k>3/\sqrt{10}$)? Equivalently, does every spectral wire metric on five sites satisfy the pentagonal inequality $d_{01}+P\le C$? Theorem~C1(b) narrows the window to $R^*_k\in[\frac{3}{\sqrt{10}},1]\approx[0.9487,1]$ conditional on~\cite[Thm.~4.3]{OAI-ETG}. While $\omega_k=2$ would imply $R^*_k=1$ by Theorem~C1(a), the preprint~\cite{OAI-MM2} claims $\omega_k=9/4>2$; thus settling $R^*_k=1$ appears to require genuinely five-site spectral obstructions beyond $\omega_k$ and beyond $\mathrm{CAT}(0)$ curvature alone.
 \item \textbf{Other model spaces.} Decide spectral realizability of the hyperbolic plane $\HH^2$ and of the Euclidean cone $C_{5\pi/2}$ of total angle $5\pi/2$ (note that the isometric $L^1$ embedding of Remark~4.3(ii) does not by itself establish spectral realizability).
 \item \textbf{Monomial rate.} Determine the optimal asymptotic rate $R_{\mathrm{mon}}\in[\frac{3}{4},\frac{6}{7}]$ for standard-basis monomial simulations with subexponential direct-sum overhead $L=2^{o(n)}$ (Section~\ref{subsec:monomial}).
-\item \textbf{Attainment.} If the set of spectral realizations $(F,c)$ of the extremizer is nonempty, does it contain one attaining the upper bound $\delta_{234}=8c$ (equivalently, the scale-free ratio $\delta_{234}/d_{01}=4$)?
+\item \textbf{Attainment.} If the set of spectral realizations $(F,c)$ of the $x=2\sqrt{2}$ extremizer is nonempty, does it contain one attaining the upper bound $\delta_{234}=8c$ (equivalently, the scale-free ratio $\delta_{234}/d_{01}=4$)?
 \end{enumerate}
 
-\begin{thebibliography}{ADWXXZ}
+\begin{thebibliography}{AvdBZ26}
 
 \bibitem[ADWXXZ]{ADWXXZ}
 J.~Alman, R.~Duan, V.~Vassilevska Williams, Y.~Xu, Z.~Xu, and R.~Zhou,
 \emph{More asymmetry yields faster matrix multiplication},
 Proc.\ SODA 2025.
+
+\bibitem[Ald26]{Ald26}
+F.~Alderliefste,
+\emph{Known explicit points of the asymptotic spectrum give only tree metrics on wires, and the rank metric that decides Anthropic's contracting hypothesis is CAT(0) but not Euclidean},
+Hexagon preprint 2612.01168 (December 11, 2026), \url{https://hexagonmath.org/2612.01168}.
+
+\bibitem[Ana26]{Ana26}
+E.~Anand,
+\emph{The Asymptotic Rank of the Five-Cycle Tensor},
+preprint, November 26, 2026; arXiv:2611.36285.
+
+\bibitem[AvdBZ26]{AvdBZ26}
+A.~Amanov, M.~van den Berg, and J.~Zuiddam,
+\emph{Multiplying matrices via polynomials: exposition and barriers},
+preprint, October 21, 2026; arXiv:2610.30054.
+
+\bibitem[BCFLN26]{BCFLN26}
+A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer,
+\emph{On quantum functionals for higher-order tensors},
+preprint, April 2026; arXiv:2604.18283.
 
 \bibitem[Beh46]{Beh46}
 F.~A.~Behrend,
@@ -1537,6 +1597,11 @@ M.~Deza and M.~Laurent,
 \emph{Geometry of Cuts and Metrics},
 Springer, 1997.
 
+\bibitem[DLSW26]{DLSW26}
+M.~L.~Do\u{g}an, V.~Lysikov, K.~Sakabe, and M.~Walter,
+\emph{Tensor value and the 9/4 bound for matrix multiplication},
+preprint, November 6, 2026; arXiv:2611.09716.
+
 \bibitem[EG]{EG}
 J.~Ellenberg and D.~Gijswijt,
 \emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression},
@@ -1572,10 +1637,35 @@ M.~A.~Nielsen,
 \emph{Conditions for a class of entanglement transformations},
 Phys.\ Rev.\ Lett.\ \textbf{83} (1999), 436--439.
 
+\bibitem[OAI-ATG]{OAI-ATG}
+OpenAI,
+\emph{Arithmetic tensor geometry},
+preprint, December 9, 2026, \url{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}.
+
+\bibitem[OAI-ETG]{OAI-ETG}
+OpenAI,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+preprint, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem[OAI-MM1]{OAI-MM1}
+OpenAI,
+\emph{An Upper Bound of 9/4 for the Matrix Multiplication Exponent},
+preprint, October 2, 2026, \url{https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026}.
+
+\bibitem[OAI-MM2]{OAI-MM2}
+OpenAI,
+\emph{The matrix multiplication exponent is nine fourths},
+preprint, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}.
+
 \bibitem[OS]{OS}
 H.~Okamura and P.~D.~Seymour,
 \emph{Multicommodity flows in planar graphs},
 J.\ Combin.\ Theory Ser.\ B \textbf{31} (1981), 75--81.
+
+\bibitem[Pas26]{Pas26}
+R.~Pass,
+\emph{Matrix Multiplication from Polynomial Packings: A Constructive and Elementary Proof of $\omega\le 9/4$},
+preprint, October 20, 2026; arXiv:2610.28627.
 
 \bibitem[RS75]{RS75}
 M.~Reed and B.~Simon,
@@ -1631,6 +1721,16 @@ Comm.\ Math.\ Phys.\ \textbf{402} (2023), 637--664; arXiv:2008.11108.
 V.~Vassilevska Williams, Y.~Xu, Z.~Xu, and R.~Zhou,
 \emph{New bounds for matrix multiplication: from alpha to omega},
 Proc.\ SODA 2024, 3792--3835.
+
+\bibitem[Zho26a]{Zho26a}
+H.~Zhou,
+\emph{Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds},
+preprint, October 25, 2026; arXiv:2610.34273.
+
+\bibitem[Zho26b]{Zho26b}
+H.~Zhou,
+\emph{Asymptotic Spectral Geometry and the Complexity of Tensors},
+preprint, November 28, 2026; arXiv:2611.38525.
 
 \end{thebibliography}
 

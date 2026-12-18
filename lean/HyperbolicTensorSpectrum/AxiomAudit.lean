@@ -1,6 +1,7 @@
 import HyperbolicTensorSpectrum.LaminarCroftonStrassen
 import HyperbolicTensorSpectrum.K23StabilizerCode
 import HyperbolicTensorSpectrum.OpenBookB3Witness
+import HyperbolicTensorSpectrum.CAT0FivePoint
 import HyperbolicTensorSpectrum.CharPAbelianCounterexample
 import HyperbolicTensorSpectrum.HyperbolicCharPNoGo
 import HyperbolicTensorSpectrum.LOCCPostselection
@@ -115,3 +116,16 @@ with **0 `sorry`, 0 `admit`, 0 custom `axiom`, 0 `native_decide`**.
 #print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassenKraus_isSeparableOp
 #print axioms HyperbolicTensorSpectrum.LOCCPostselection.strassen_ghz7_to_k3Two_exact_prob
 #print axioms HyperbolicTensorSpectrum.LOCCPostselection.three_fourths_lt_strassen_rate
+
+-- 11. Global CAT(0) Five-Point Elliptic Frontier (Thm B1), B₃ Sharpness & Explicit-Hypothesis Spectral Corollary (v2)
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.odd_cycle_ineq
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_elliptic_bound
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_bound_two_sqrt_two_div_three
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_uniform_three_div_sqrt_ten
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.b3_elliptic_extremizer_sharp
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.b3UniformExtremizer_attains_three_div_sqrt_ten
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.b3_uniform_extremizer_optimal_over_all_x
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.spectral_k23_uniform_rate_ge_three_div_sqrt_ten
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.spectral_k23_rate_ratio_ge_three_div_sqrt_ten
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.okamura_seymour_rate_hierarchy
+#print axioms HyperbolicTensorSpectrum.CAT0FivePoint.omega_nine_fourths_benchmarks

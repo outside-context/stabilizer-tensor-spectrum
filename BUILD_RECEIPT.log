@@ -1,0 +1,123 @@
+Stabilizer Restrictions, Operational Postselection, and Geometric Obstructions in the Asymptotic Spectrum of Tensors (Version 2)
+Verification & Build Receipt
+============================
+
+1. Lean 4 Formalization
+   - Toolchain: leanprover/lean4:v4.36.0
+   - Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+   - Modules: 20 library modules + root import (21 .lean files, 20,830 lines)
+   - Build command: lake build HyperbolicTensorSpectrum HyperbolicTensorSpectrum.AxiomAudit
+   - Build status: EXIT 0 (6,862 jobs, 0 errors)
+   - Audit command: lake env lean HyperbolicTensorSpectrum/AxiomAudit.lean
+   - Audited headline declarations: 94/94
+   - Allowed axioms: [propext, Classical.choice, Quot.sound]
+   - Non-standard axiom count: 0
+   - sorry / admit / custom axiom / native_decide count: 0 / 0 / 0 / 0
+
+2. Preprint PDF Build
+   - Command: 3-pass TZ=UTC SOURCE_DATE_EPOCH=0 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+   - Output: paper/main.pdf (37 pages, 959,246 bytes)
+   - Errors / warnings / overfull hboxes / undefined references or citations: 0 / 0 / 0 / 0
+
+3. External Citation Verification (export.arxiv.org + primary sources)
+   - All 12 cited arXiv preprints verified against live export.arxiv.org API with 1.0 title overlap
+     (BV24 and DLSW26 LaTeX diacritics verified manually against UTF-8 surnames Bugar/Dogan;
+      Ald26 is Hexagon preprint 2612.01168 at https://hexagonmath.org/2612.01168, not arXiv).
+   - All 4 OpenAI preprints (OAI-ETG, OAI-ATG, OAI-MM1, OAI-MM2) verified against primary PDFs on github.com/openai/math.
+
+4. Full Axiom Audit Output (#print axioms)
+------------------------------------------
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.laminar_crofton_strassen_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.laminar_crofton_strassen_ghz_and_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.star_tree_spectralPoint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_beyond_rt_equilateral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.littleCW_flatteningRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_beyond_rt_equilateral_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset_ghzPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset_wireDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.StrassenExtension.strict_spectral_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.StrassenExtension.strassen_monomial_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.QuotTree.laminar_small_rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarDecomposition.laminar_siteTensor_decomposition_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LaminarMonotonicity.laminar_monomial_sum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_code_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_spectral_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_zmod7_d3_g4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.eight_lt_six_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.two_lt_three_div_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_tripod_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_omega_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_spectral_tripod_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_spectral_omega_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_no_spectral_realization_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.k23_b3Extremizer_no_spectral_realization_omega_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.b3Extremizer_pentagonal_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.b3Extremizer_not_in_cutCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_optimal_over_all_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.dB3_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_dist_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_isMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_pentagonal_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_embeddable_in_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_embeddable_in_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_in_cutCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_weighted_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_zeroHyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3Group_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3NegTypeQuadForm_toeplitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3GroupKernel_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_negType_128_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_negative_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.b3_sqrt_not_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_not_negative_type_of_non_schoenberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_sqrt_not_hilbert_of_non_schoenberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_hyp2_not_negative_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.c5pi2_not_hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.OpenBookB3Witness.c5pi2_not_zeroHyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CharPAbelianCounterexample.char3_abelian_code_breaks_laminar_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CharPAbelianCounterexample.zmod3_abelian_code_breaks_laminar_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.codeC2Pad_equiv_w3Pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.w3Pad_center_routing_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.w3Pad_scaled_center_routing_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypL_lt_two_hypR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypR_log_lt_three_halves_hypL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hyperbolic_char2_crofton_no_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypEquilateral4_scaled_spectralPoint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.HyperbolicCharPNoGo.hypEquilateral4_char2_nonvacuous_strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.flatteningSpectralPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.ryu_takayanagi_min_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.beyond_rt_equilateral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.uEq_flatteningRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.uEq_starTree_linear_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.separableOp_frob_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.maxEntangledState_schmidt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.mul_conjTranspose_spectral_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.single_branch_separable_prob_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.separable_postselection_prob_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.maxEntangled_separable_postselection_prob_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.k23_to_k2k3_separable_prob_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.k23_to_k2k3_deterministic_and_rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.k23_to_epr_ghz_separable_prob_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassen_k3Two_int_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassen_adjoint_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassen_adjoint_norm_sq_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassen_forward_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassenKraus_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassenKraus_isSeparableOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.strassen_ghz7_to_k3Two_exact_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.LOCCPostselection.three_fourths_lt_strassen_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.odd_cycle_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_elliptic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_bound_two_sqrt_two_div_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_uniform_three_div_sqrt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.b3_elliptic_extremizer_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.b3UniformExtremizer_attains_three_div_sqrt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.b3_uniform_extremizer_optimal_over_all_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.spectral_k23_uniform_rate_ge_three_div_sqrt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.spectral_k23_rate_ratio_ge_three_div_sqrt_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.okamura_seymour_rate_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicTensorSpectrum.CAT0FivePoint.omega_nine_fourths_benchmarks' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,199 @@
+{
+  "schema": "whetstone-theorem-map/v1",
+  "paper": "paper/main.pdf",
+  "title": "Stabilizer Restrictions, Operational Postselection, and Geometric Obstructions in the Asymptotic Spectrum of Tensors",
+  "version": "v2",
+  "supersedes": "hexagon:2612.02354v1",
+  "author": "whetstone-math",
+  "lean_package": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "root": "lean/",
+    "module": "HyperbolicTensorSpectrum",
+    "library_modules": 20,
+    "total_lean_files": 21,
+    "total_lines": 20830,
+    "audit_targets": 94,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "native_decide_count": 0
+  },
+  "results": [
+    {
+      "id": "thm:strassen",
+      "label": "Theorem 2.1(ii) (monomial subsemiring), strict comparison & subset normalization",
+      "section": "2",
+      "title": "Zero-Axiom Strassen Monomial Extension, Strict Spectral Comparison, and Subset Normalization",
+      "attribution_note": "Lean proof architecture follows OpenAI ETG (Nov 24, 2026), Section 2.2, Lemma 2.2, and Theorem 3.1.",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.StrassenExtension.strict_spectral_comparison",
+        "HyperbolicTensorSpectrum.StrassenExtension.strassen_monomial_extension",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset_ghzPrice",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.spectralPoint_restrict_subset_wireDist"
+      ],
+      "paper_only_steps": [
+        "Full non-strict Strassen duality Theorem 2.1(i) and arbitrary-subsemiring extension [Str88]"
+      ]
+    },
+    {
+      "id": "thm:A1",
+      "label": "Theorem A1",
+      "section": "3.1",
+      "title": "Exact Five-Party Stabilizer-Code Restriction",
+      "summary": "For odd d, primitive d-th root of unity in k, and nonempty 3-AP-free G in Z_d^2, E_01(d) x GHZ_234(|G|) <= K_{2,3}(d).",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_code_restriction",
+        "HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_spectral_ineq",
+        "HyperbolicTensorSpectrum.K23StabilizerCode.k23_stabilizer_zmod7_d3_g4"
+      ],
+      "paper_only_steps": []
+    },
+    {
+      "id": "thm:A2",
+      "label": "Theorem A2 (with Lemmas 3.2-3.3)",
+      "section": "3.2-3.3",
+      "title": "Arbitrary-Field Spectral Inequalities",
+      "summary": "Over every field k and every spectral point F, d_01 + 2 delta_234 <= C and d_01 + (2/omega_k) P <= C.",
+      "lean_declarations": [],
+      "paper_only_steps": [
+        "Behrend 3-AP-free asymptotics |G| = d^{2-o(1)} (Lemma 3.2)",
+        "Finite-extension descent over k(zeta_d)/k (Lemma 3.3)",
+        "Matrix-multiplication rank bridge P <= omega_k delta_234"
+      ]
+    },
+    {
+      "id": "thm:B1",
+      "label": "Theorem B1",
+      "section": "4.1",
+      "title": "Global CAT(0) Five-Point Elliptic Frontier",
+      "summary": "For all alpha in [0,1], beta = sqrt(1 - alpha^2/9) (alpha^2 + 9 beta^2 = 9), and any 5 points A,B,p1,p2,p3 in any CAT(0) space, C >= alpha d(A,B) + beta P. Specializes to (1, 2*sqrt(2)/3) and (3/sqrt(10), 3/sqrt(10)).",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.CAT0FivePoint.odd_cycle_ineq",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_elliptic_bound",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_bound_two_sqrt_two_div_three",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.cat0_five_point_uniform_three_div_sqrt_ten"
+      ],
+      "paper_only_steps": []
+    },
+    {
+      "id": "thm:B2",
+      "label": "Theorem B2 & Remarks 4.2-4.3",
+      "section": "4.2",
+      "title": "Sharpness on Open Book B_3, Unconditional Steiner No-Go, and Non-Negative-Type Certification",
+      "summary": "Exact sharpness along x = 3 beta / alpha in B_3 (including x = 2*sqrt(2) and unique optimality of x = 3); unconditional Steiner no-go delta_234 <= 8c < 6*sqrt(2) c; non-L1, non-Hilbert, non-tree witnesses and 128-point Q(32) >= 9.032 > 0 global non-negative-type certification of B_3 and non-Schoenberg products R x_{l2} Y. Legacy wrappers k23_b3Extremizer_no_spectral_realization_* are retained with explicit free-parameter hypotheses whose omega < 3/sqrt(2) condition is non-binding under omega_k = 9/4.",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.CAT0FivePoint.b3_elliptic_extremizer_sharp",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.b3UniformExtremizer_attains_three_div_sqrt_ten",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.b3_uniform_extremizer_optimal_over_all_x",
+        "HyperbolicTensorSpectrum.K23StabilizerCode.b3_extremizer_optimal_over_all_x",
+        "HyperbolicTensorSpectrum.K23StabilizerCode.eight_lt_six_sqrt_two",
+        "HyperbolicTensorSpectrum.K23StabilizerCode.b3Extremizer_pentagonal_neg",
+        "HyperbolicTensorSpectrum.K23StabilizerCode.b3Extremizer_not_in_cutCone",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.dB3_triangle",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_isMetric",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3_pentagonal_neg",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_embeddable_in_l1",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3Five_not_in_cutCone",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_hilbert",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_zeroHyperbolic",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3_negType_128_pos",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3_not_negative_type",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.b3_sqrt_not_hilbert",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_not_negative_type_of_non_schoenberg",
+        "HyperbolicTensorSpectrum.OpenBookB3Witness.prod_l2_hyp2_not_negative_type"
+      ],
+      "paper_only_steps": [
+        "Ambient Steiner length 6*sqrt(2) in B_3 via 1-Lipschitz projection",
+        "Five-point negative-type Gram positivity checks",
+        "Hilbertian converse of product dichotomy, L^1 wedge/cone closure, X_c <=~ Y_c equivalence"
+      ]
+    },
+    {
+      "id": "cor:4.1_thm:C1b",
+      "label": "Corollary 4.1 & Theorem C1(b)",
+      "section": "4.2, 5.2",
+      "title": "Explicit-Hypothesis Spectral-Space CAT(0) Rate Bound R*_k >= 3/sqrt(10)",
+      "summary": "Given a five-site spectral point F whose wire pseudometric embeds isometrically into a pseudometric space with a CAT(0) geodesic segment between sites 0 and 1 (explicit hypothesis hCAT0 corresponding to OpenAI ETG Cor. 3.4 and Thm. 4.3), C_F >= (3/sqrt(10))(d_F(0,1) + P_F), yielding R*_k >= 3/sqrt(10) ~ 0.948683 via Strassen duality.",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.CAT0FivePoint.spectral_k23_uniform_rate_ge_three_div_sqrt_ten",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.spectral_k23_rate_ratio_ge_three_div_sqrt_ten",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.okamura_seymour_rate_hierarchy",
+        "HyperbolicTensorSpectrum.CAT0FivePoint.omega_nine_fourths_benchmarks"
+      ],
+      "paper_only_steps": [
+        "External CAT(0) curvature embedding of complete geodesic spectral spaces [OAI-ETG, Cor. 3.4 & Thm. 4.3] (passed as explicit hypothesis hCAT0 in Lean)",
+        "Strassen duality infimum Eq. (5.1) turning the pointwise ratio bound into R*_k >= 3/sqrt(10)"
+      ]
+    },
+    {
+      "id": "thm:C1a_thm:C2",
+      "label": "Theorem C1(a) & Theorem C2",
+      "section": "5.2-5.3",
+      "title": "Constructive Algebraic Rate Bound (R*_k >= 9/10) and Standard-Basis Monomial Cap (6/7)",
+      "summary": "Constructive bound R*_k >= omega_k/(2(omega_k-1)) >= 9/10 over every field via omega_k <= 9/4; unconditional monomial cap Q^7 <= q^6 L^3 giving R_mon <= 6/7.",
+      "lean_declarations": [],
+      "paper_only_steps": [
+        "Convex combination of Theorem A2(ii) and Lemma 5.1 with Strassen duality Eq. (5.1)",
+        "External arbitrary-field bound omega_k <= 9/4 [OAI-MM1, Pas26, AvdBZ26, DLSW26]",
+        "Conditional-entropy proof of Q^7 <= q^6 L^3 (Theorem C2)"
+      ]
+    },
+    {
+      "id": "thm:D1_D5",
+      "label": "Theorem D (D.1-D.5, Corollary D.3)",
+      "section": "6",
+      "title": "Quantitative LOCC/SEP Postselection Converses, Deterministic Fidelity Exponent, and Normalized Protocols",
+      "summary": "Exact and fixed-fidelity separable converses (p_succ f^2 <= D^6/Q^8, F_det^{opt} = D^{3-4r+o(1)}), normalized Fourier-phase stabilizer protocol (p_succ = |G|/d^4), and Strassen h=2, R=7 certificate (q_2 = 8/875, r < 0.7766).",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.LOCCPostselection.separableOp_frob_sum_le",
+        "HyperbolicTensorSpectrum.LOCCPostselection.maxEntangledState_schmidt_bound",
+        "HyperbolicTensorSpectrum.LOCCPostselection.mul_conjTranspose_spectral_data",
+        "HyperbolicTensorSpectrum.LOCCPostselection.single_branch_separable_prob_le",
+        "HyperbolicTensorSpectrum.LOCCPostselection.separable_postselection_prob_le",
+        "HyperbolicTensorSpectrum.LOCCPostselection.maxEntangled_separable_postselection_prob_le",
+        "HyperbolicTensorSpectrum.LOCCPostselection.k23_to_k2k3_separable_prob_le",
+        "HyperbolicTensorSpectrum.LOCCPostselection.k23_to_k2k3_deterministic_and_rate_bound",
+        "HyperbolicTensorSpectrum.LOCCPostselection.k23_to_epr_ghz_separable_prob_le",
+        "HyperbolicTensorSpectrum.LOCCPostselection.strassen_k3Two_int_eq",
+        "HyperbolicTensorSpectrum.LOCCPostselection.strassen_adjoint_norm_sq_tight",
+        "HyperbolicTensorSpectrum.LOCCPostselection.strassenKraus_isSeparableOp",
+        "HyperbolicTensorSpectrum.LOCCPostselection.strassen_ghz7_to_k3Two_exact_prob",
+        "HyperbolicTensorSpectrum.LOCCPostselection.three_fourths_lt_strassen_rate"
+      ],
+      "paper_only_steps": [
+        "Von Neumann entropy form of Theorem D.1 and non-product Remark 6.1",
+        "Fixed-fidelity interpolation Theorem D.2 and approximate Corollary D.3",
+        "Normalized Fourier-phase stabilizer protocol Theorem D.4",
+        "Asymptotic composition and phase transition Theorem D.5(ii),(iv)"
+      ]
+    },
+    {
+      "id": "thm:E",
+      "label": "Theorem E (Lemma 7.2, Corollary 7.3, Remarks 7.5-7.6)",
+      "section": "7",
+      "title": "Characteristic-Free Laminar Tree Spectral Points, Char-3 Counterexample, and Beyond-Cut Separation",
+      "summary": "Balanced-radix integer filtration proof of laminar small-rank obstruction, monotonicity, spectral points for metric trees over every field, char-3 Croot-Lev-Pach breakdown witness, and unbounded r/2 beyond-all-flattening-ranks separation.",
+      "lean_declarations": [
+        "HyperbolicTensorSpectrum.QuotTree.laminar_small_rank_obstruction",
+        "HyperbolicTensorSpectrum.LaminarDecomposition.laminar_siteTensor_decomposition_obstruction",
+        "HyperbolicTensorSpectrum.LaminarMonotonicity.laminar_monomial_sum_mono",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.laminar_crofton_strassen_theorem",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.laminar_crofton_strassen_ghz_and_wire",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.star_tree_spectralPoint_exists",
+        "HyperbolicTensorSpectrum.CharPAbelianCounterexample.char3_abelian_code_breaks_laminar_obstruction",
+        "HyperbolicTensorSpectrum.CharPAbelianCounterexample.zmod3_abelian_code_breaks_laminar_obstruction",
+        "HyperbolicTensorSpectrum.uEq_flatteningRank_eq",
+        "HyperbolicTensorSpectrum.uEq_starTree_linear_separation",
+        "HyperbolicTensorSpectrum.LaminarCroftonStrassen.unconditional_linear_beyond_all_cuts_strict_separation"
+      ],
+      "paper_only_steps": [
+        "Finite R-tree hull reduction and ambient/intrinsic Steiner identification of Corollary 7.3",
+        "General char-p extension of Remark 7.5 and exact upper limit r/2 in Remark 7.6"
+      ]
+    }
+  ]
+}

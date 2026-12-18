@@ -998,7 +998,8 @@ theorem b3Extremizer_not_in_cutCone {ι : Type*} [Fintype ι] (w : ι → ℝ) (
 
 /-- Exact optimality of `x = 2√2` over the symmetric 1-parameter family `6x / (3√(1 + x²) - 1)`:
 `∀ x > 0, 6x / (3√(1 + x²) - 1) ≤ 3 / √2`, with equality at `x = 2√2`!
-(The global CAT(0) bound over all 5-point configurations is proved analytically in the paper.) -/
+(See `CAT0FivePoint.cat0_five_point_elliptic_bound` for the full global CAT(0) bound over all
+5-point configurations.) -/
 theorem b3_extremizer_optimal_over_all_x (x : ℝ) (hx : 0 < x) :
     (6 * x) / (3 * Real.sqrt (1 + x ^ 2) - 1) ≤ 3 / Real.sqrt 2 := by
   have hpos2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)

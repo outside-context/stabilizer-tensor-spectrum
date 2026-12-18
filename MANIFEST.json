@@ -1,0 +1,216 @@
+{
+  "schema": "whetstone-bundle-manifest/v1",
+  "bundle": "stabilizer-tensor-spectrum-v2",
+  "version": "v2",
+  "supersedes": "hexagon:2612.02354v1",
+  "title": "Stabilizer Restrictions, Operational Postselection, and Geometric Obstructions in the Asymptotic Spectrum of Tensors",
+  "author": "whetstone-math",
+  "date": "2026-12",
+  "references": [
+    "arXiv:1603.03964",
+    "arXiv:1807.05130",
+    "arXiv:2008.11108",
+    "arXiv:2307.07394",
+    "arXiv:2309.11429",
+    "arXiv:2604.18283",
+    "arXiv:2610.28627",
+    "arXiv:2610.30054",
+    "arXiv:2610.34273",
+    "arXiv:2611.09716",
+    "arXiv:2611.36285",
+    "arXiv:2611.38525",
+    "hexagon:2612.01168",
+    "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24)",
+    "OpenAI, Arithmetic tensor geometry (2026-12-11)",
+    "OpenAI, Matrix Multiplication Nine-Fourths (2026-10-02)",
+    "OpenAI, The matrix multiplication exponent is nine-fourths (2026-11-24)"
+  ],
+  "verification": {
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_module": "HyperbolicTensorSpectrum",
+    "lean_library_modules": 20,
+    "lean_total_files": 21,
+    "lean_total_lines": 20830,
+    "lean_audit_targets": 94,
+    "lean_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_sorry_count": 0,
+    "lean_native_decide_count": 0,
+    "pdf_pages": 37,
+    "pdf_warnings": 0,
+    "pdf_overfulls": 0,
+    "theorem_map": "THEOREM_MAP.json",
+    "build_receipt": "BUILD_RECEIPT.log"
+  },
+  "file_count": 33,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 111,
+      "sha256": "1fb9eb5b154857e6174e4a33e02435f1f5dc189859e859f1aa4d68d650571682"
+    },
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 14337,
+      "sha256": "d568a19409525786fc7690c3fa802543f6f2cbe69463514d55527d4e91e8dbb2"
+    },
+    {
+      "path": "HEXAGON_SUBMISSION.md",
+      "bytes": 8511,
+      "sha256": "59f5eebfc4dc79c721cc5975ee88af896a69b3eb2df4874370d12a8ac9e606b9"
+    },
+    {
+      "path": "IDENTITY_COMMITMENT.txt",
+      "bytes": 453,
+      "sha256": "f83311989c91121c1289a627245f6b97ecf856ae2623bff64f351cd0b2c9f4aa"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "4951995b4467224c11bade2f4159f5fb3b102254ea2db810830410a7f0e1a1ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7870,
+      "sha256": "3f805966db300947f389b482d76e60fcb2fbb994c53851692ef7386dff06da96"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 12030,
+      "sha256": "292a68850d07315773403d0c8e9046e3334b973a86e8fdc032f434702770e1b5"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum.lean",
+      "bytes": 933,
+      "sha256": "f840dfb3442ce04887ec4d41e0cfdc2839e7dd47887f48ad35a8efdb0d041418"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/AxiomAudit.lean",
+      "bytes": 9951,
+      "sha256": "9c5fd949ff51b5fdaf21f0726213a2072e1a1ed6535aff1d91e3828698d8f63c"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/Basic.lean",
+      "bytes": 242,
+      "sha256": "f29708beabf54fbe66962de1bd472c1c168d072bd10bb21063ebf123adb26d9e"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/CAT0FivePoint.lean",
+      "bytes": 59339,
+      "sha256": "bbc750712f4fc588872157a98769e76866e974df7cf0690c1a5ed7a30c402c87"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/CharPAbelianCounterexample.lean",
+      "bytes": 21794,
+      "sha256": "7ebc54c5c390d7d1a9af406aab140af3e37626e67299f8e6f2f0090e34f32784"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/FilteredSpace.lean",
+      "bytes": 20781,
+      "sha256": "78ec6c7700d1376a5df70e3a93997eb6f416cf2b5869b3763bcc084cb1d7619b"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/FlatteningRank.lean",
+      "bytes": 35406,
+      "sha256": "0b40f6dba73a480d32814697ca812fd8535f8ad59ce2e83e383cf869b2b4f4db"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/HyperbolicCharPNoGo.lean",
+      "bytes": 64651,
+      "sha256": "cd63c12df17461b0b7479f3cba7be363c54c4c465b7eaad5305c2bc879eb8b1c"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/K23StabilizerCode.lean",
+      "bytes": 58442,
+      "sha256": "22257bd38451fbbab248c874c10153453b7110d61539883f61dccd2779c0635b"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/LOCCPostselection.lean",
+      "bytes": 159375,
+      "sha256": "e2da06d4d1958c6e93a1cd9d00daef527002c96f9fc85851a656c342a4aa8a1a"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/LaminarCroftonStrassen.lean",
+      "bytes": 80079,
+      "sha256": "62bb6633a29cfaf87e82362a45158381e6f9ae887bd049cb2c261f827d76b5c5"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/LaminarDecomposition.lean",
+      "bytes": 56380,
+      "sha256": "41ffba00af714c135af5f4b51befeb368f2e88d6eb33f5ab1a660ec7b4d9645d"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/LaminarMonotonicity.lean",
+      "bytes": 83282,
+      "sha256": "71ace0fc1c9094672fc599a70bf2ad4208825a9c70e1c2650ddfe551446b03de"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/LaminarObstruction.lean",
+      "bytes": 45977,
+      "sha256": "d22863f4655280291a6b1ed001e11b8db37a2f89d524dd6f47c24b63ebad9fcc"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/LaminarWeights.lean",
+      "bytes": 14569,
+      "sha256": "7de430527a37cff8426cea1241a2caed74637e1996863da2b64ed7fbe5f96213"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/MetricGeometry.lean",
+      "bytes": 17743,
+      "sha256": "4a88e0a993d4c31cce82ef6e7d27fa9e2dad2607b937ef0769603575e1b9d3e3"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/OpenBookB3Witness.lean",
+      "bytes": 69054,
+      "sha256": "295d5a958d15b459f444f62609b963aa7bd339eac0a625cd228415c52325a98b"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/SiteTensor.lean",
+      "bytes": 63486,
+      "sha256": "0624ae39ce7236578a743af99beebefe16e0dd6a0103d9eb7271858cf2807a4a"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/StrassenExtension.lean",
+      "bytes": 169492,
+      "sha256": "407b0b4fac48b54e96b5d92ee3bccc078b43822b78feea90fc5197ce46f74319"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/TensorNetwork.lean",
+      "bytes": 32224,
+      "sha256": "5efed0102030cb3163483b0ea04e446ec2df373b4009c308ce56f0076005315c"
+    },
+    {
+      "path": "lean/HyperbolicTensorSpectrum/UnboundedBeyondCut.lean",
+      "bytes": 57267,
+      "sha256": "4b50dde82dec57747a352010bdb27884d9dce2bc8f5eb86ae0454945ef64894e"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3531,
+      "sha256": "36c66f2cb9bc297d959ed295c46e5a47db73f145e62b2528b65a1f625b4ac9c9"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 372,
+      "sha256": "de520497ceae1df0705bc7803069119b40c92b7054294798eaf3c99ae7942343"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 959246,
+      "sha256": "fa75040c4063d9abfce9a4997cde2726c23731719acddbf53194964ff8e8e824"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 162678,
+      "sha256": "259a7d22823273369bec556ebe0a7e6c2498179f5feac41a61ab3aab40aec4c5"
+    }
+  ]
+}
